@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#2563eb" />
-  <title>صديقي الذكي — رفيق الأطفال التعليمي الكامل (١–٥٠٠٠)</title>
+  <title>صديقي الذكي — رفيق الأطفال التعليمي الكامل (الإصدار الثاني)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
     .cartoon-sticker { position: absolute; font-size: 2.1rem; opacity: 0.26; animation: drift 6.5s ease-in-out infinite; }
     @keyframes drift { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(5deg); } }
 
-    .app-container { max-width: 980px; margin: 0 auto; position: relative; z-index: 1; }
+    .app-container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
     .top-bar { background: var(--card-bg); border: 2.5px solid var(--border); border-radius: var(--radius-lg); padding: 12px 16px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .mascot-badge { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(145deg, var(--accent-2), var(--accent)); display: grid; place-items: center; font-size: 26px; flex-shrink: 0; }
@@ -59,10 +59,10 @@
     .hero-box { text-align: center; padding: 6px 4px 10px; }
     .hero-character { width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 28px; background: linear-gradient(145deg, var(--bg-grad-1), var(--accent-2)); border: 3px solid var(--border); display: grid; place-items: center; font-size: 50px; }
     .hero-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
-    .hero-desc { max-width: 700px; margin: 0 auto 14px; color: var(--muted); font-size: 0.94rem; font-weight: 700; line-height: 1.7; }
+    .hero-desc { max-width: 720px; margin: 0 auto 14px; color: var(--muted); font-size: 0.94rem; font-weight: 700; line-height: 1.7; }
     .section-label { font-size: 0.92rem; font-weight: 900; color: var(--primary); margin: 14px 0 8px; }
 
-    .feature-hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+    .feature-hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 18px; }
     .hub-card { background: var(--surface-soft); border: 2.5px solid var(--border); border-radius: var(--radius-md); padding: 14px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: transform 0.14s ease, border-color 0.2s ease; }
     .hub-card:hover { transform: translateY(-3px); border-color: var(--primary); }
     .hub-icon { font-size: 2.1rem; line-height: 1; }
@@ -80,20 +80,15 @@
     .tab-btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); padding: 6px 11px; border-radius: 999px; font-weight: 800; font-size: 0.79rem; cursor: pointer; }
     .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-    .progress-wrapper { background: var(--surface-soft); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 9px 12px; margin-bottom: 12px; }
-    .progress-meta { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 800; margin-bottom: 6px; }
-    .progress-track { width: 100%; height: 10px; background: var(--bubble-ai); border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--success), var(--primary)); border-radius: 999px; transition: width 0.3s ease; }
-
     .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-soft); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 9px 12px; margin-bottom: 12px; }
-    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-    .filter-chip { border: 2px solid var(--border); background: var(--card-bg); color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-chip { border: 2px solid var(--border); background: var(--card-bg); color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
     .filter-chip.active { background: var(--accent); color: #111827; border-color: var(--accent); }
     .auto-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
 
-    .range-jump-bar { display: none; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; background: var(--surface-soft); border: 2px dashed var(--border); border-radius: var(--radius-md); padding: 9px 12px; margin-bottom: 12px; }
-    .range-jump-bar.show { display: flex; }
-    .range-jump-bar input { border: 2px solid var(--border); border-radius: 10px; padding: 6px 10px; width: 130px; font-weight: 800; text-align: center; background: var(--card-bg); color: var(--text); }
+    .repeat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: rgba(124, 58, 237, 0.08); border: 2px solid var(--purple); border-radius: var(--radius-md); padding: 8px 12px; margin-bottom: 12px; }
+    .repeat-btn { border: 2px solid var(--purple); background: var(--card-bg); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer; }
+    .repeat-btn.active { background: var(--purple); color: #fff; }
 
     .chat-feed { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .chat-bubble { display: flex; align-items: flex-start; gap: 10px; border-radius: var(--radius-md); padding: 12px 14px; border: 2px solid var(--border); }
@@ -104,54 +99,32 @@
     .bubble-tag { font-size: 0.76rem; font-weight: 900; color: var(--primary); margin-bottom: 2px; }
     .ai-speech-text { font-size: 1.02rem; font-weight: 800; line-height: 1.6; }
 
-    .optional-text { display: none; margin-top: 4px; font-size: 0.9rem; color: var(--muted); font-weight: 800; }
-    .inline-optional { display: none; font-size: 0.85rem; color: var(--muted); font-weight: 800; }
-    body.show-writing .optional-text { display: block; }
-    body.show-writing .inline-optional { display: inline; }
-
     .stage-center { text-align: center; padding: 4px 0; }
-    .big-symbol-card { min-width: 190px; max-width: 380px; min-height: 150px; margin: 0 auto 12px; padding: 16px; border-radius: 28px; background: linear-gradient(150deg, var(--card-bg), var(--bubble-ai)); border: 3.5px solid var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
-    .big-symbol { font-size: 3.1rem; font-weight: 900; line-height: 1.15; color: var(--primary); }
-    .count-icons { font-size: 1.2rem; margin-top: 6px; max-width: 250px; }
+    .big-symbol-card { min-width: 190px; max-width: 440px; min-height: 140px; margin: 0 auto 12px; padding: 16px; border-radius: 28px; background: linear-gradient(150deg, var(--card-bg), var(--bubble-ai)); border: 3.5px solid var(--primary); display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
+    .big-symbol { font-size: 3rem; font-weight: 900; line-height: 1.15; color: var(--primary); }
 
-    .two-words-grid { display: grid; grid-template-columns: repeat(2, minmax(130px, 1fr)); gap: 12px; max-width: 540px; margin: 12px auto 14px; }
-    .word-card { background: var(--surface-soft); border: 2.5px solid var(--border); border-radius: var(--radius-md); padding: 16px 10px; cursor: pointer; }
-    .word-card.highlighted { border-color: var(--accent); background: var(--bubble-ai); }
-    .word-emoji { font-size: 3rem; display: block; margin-bottom: 6px; }
-    .word-label { font-size: 1.1rem; font-weight: 900; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .vocab-card { background: var(--surface-soft); border: 2.5px solid var(--border); border-radius: var(--radius-md); padding: 14px; text-align: center; display: flex; flex-direction: column; gap: 6px; transition: transform 0.14s ease, border-color 0.2s ease; }
+    .vocab-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .vocab-emoji { font-size: 2.6rem; line-height: 1.1; }
+    .vocab-word { font-size: 1.15rem; font-weight: 900; color: var(--primary); }
+    .vocab-ar-hint { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .vocab-sentence { background: var(--card-bg); border: 1.5px dashed var(--border); border-radius: 12px; padding: 8px; font-size: 0.85rem; font-weight: 800; line-height: 1.55; }
+    .vocab-sentence.ltr { direction: ltr; text-align: left; }
+    .color-swatch { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto; border: 3px solid var(--border); }
 
+    .tashkeel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+    .tashkeel-card { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 16px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .tashkeel-card:hover { border-color: var(--primary); background: var(--bubble-ai); }
+    .tashkeel-char { font-size: 2.1rem; font-weight: 900; color: var(--primary); line-height: 1.25; }
+    .tashkeel-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+
+    .math-card { max-width: 500px; margin: 12px auto; background: var(--surface-soft); border: 3px solid var(--success); border-radius: 24px; padding: 22px; text-align: center; }
+    .math-eq { font-size: 2.6rem; font-weight: 900; color: var(--primary); margin: 10px 0; direction: ltr; }
     .options-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0; }
-    .choice-chip { border: 2.5px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 16px; padding: 9px 16px; min-height: 44px; font-size: 1.02rem; font-weight: 900; cursor: pointer; }
-    .choice-chip.correct { background: rgba(5, 150, 105, 0.2); border-color: var(--success); }
-    .choice-chip.wrong { background: rgba(220, 38, 38, 0.2); border-color: var(--danger); }
-
-    .self-intro-panel { max-width: 720px; margin: 10px auto 0; background: var(--surface-soft); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 14px; text-align: right; }
-    .self-intro-panel.ltr { direction: ltr; text-align: left; }
-    .quick-replies-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-    .reply-pill { border: 2px solid var(--border); background: var(--card-bg); color: var(--text); border-radius: 999px; padding: 7px 12px; font-size: 0.85rem; font-weight: 800; cursor: pointer; }
-    .dialogue-log, .story-box { margin-top: 10px; background: var(--card-bg); border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; font-size: 0.9rem; font-weight: 800; line-height: 1.75; }
-
-    /* Quran */
-    .quran-player-card { background: linear-gradient(135deg, rgba(5, 150, 105, 0.14), rgba(37, 99, 235, 0.1)); border: 2.5px solid var(--success); border-radius: var(--radius-md); padding: 16px; text-align: center; margin-bottom: 14px; }
-    .quran-player-card audio { width: 100%; max-width: 580px; margin: 10px auto; display: block; }
-    .surah-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; padding: 4px; }
-    .surah-btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; }
-    .surah-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
-    .surah-btn small { font-size: 0.72rem; opacity: 0.85; }
-
-    /* Stories & Support */
-    .story-card { background: var(--surface-soft); border: 2.5px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 12px; text-align: right; }
-    .story-card.ltr { direction: ltr; text-align: left; }
-    .story-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
-    .story-title { font-size: 1.12rem; font-weight: 900; color: var(--primary); }
-    .story-body { font-size: 0.96rem; font-weight: 700; line-height: 1.9; margin-bottom: 10px; }
-    .story-moral { background: rgba(245, 158, 11, 0.16); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px; font-size: 0.88rem; font-weight: 800; }
-
-    .support-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(124, 58, 237, 0.16)); border: 2.5px solid var(--accent); border-radius: var(--radius-md); padding: 18px; margin-top: 12px; text-align: right; }
-    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
-    .price-card { background: var(--card-bg); border: 2.5px solid var(--purple); border-radius: var(--radius-md); padding: 14px; text-align: center; }
-    .contact-number-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-bg); border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
-    .phone-num { font-size: 1.15rem; font-weight: 900; color: var(--primary); direction: ltr; }
+    .choice-chip { border: 2.5px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 16px; padding: 9px 18px; min-height: 46px; font-size: 1.1rem; font-weight: 900; cursor: pointer; }
+    .choice-chip.correct { background: rgba(5, 150, 105, 0.22); border-color: var(--success); }
+    .choice-chip.wrong { background: rgba(220, 38, 38, 0.22); border-color: var(--danger); }
 
     .voice-input-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
     .voice-input-row input, textarea.form-field, input.form-field { border: 2px solid var(--border); border-radius: 14px; padding: 9px 14px; font-size: 0.92rem; font-weight: 700; background: var(--surface-soft); color: var(--text); width: 100%; }
@@ -159,31 +132,23 @@
 
     .controls-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; }
     .status-pill { background: var(--bubble-ai); color: var(--text); border: 1.5px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
-    .quick-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 14px; padding-top: 12px; border-top: 2px dashed var(--border); }
-    .mini-chip { min-width: 40px; height: 36px; padding: 0 8px; border-radius: 10px; border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); font-weight: 800; font-size: 0.84rem; cursor: pointer; }
-    .mini-chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .mini-chip.done { border-color: var(--success); background: rgba(5, 150, 105, 0.16); }
+
+    .quran-player-card { background: linear-gradient(135deg, rgba(5, 150, 105, 0.14), rgba(37, 99, 235, 0.1)); border: 2.5px solid var(--success); border-radius: var(--radius-md); padding: 16px; text-align: center; margin-bottom: 14px; }
+    .quran-player-card audio { width: 100%; max-width: 580px; margin: 10px auto; display: block; }
+    .surah-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; padding: 4px; }
+    .surah-btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; }
+    .surah-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
+
+    .support-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(124, 58, 237, 0.16)); border: 2.5px solid var(--accent); border-radius: var(--radius-md); padding: 18px; margin-top: 12px; text-align: right; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .price-card { background: var(--card-bg); border: 2.5px solid var(--purple); border-radius: var(--radius-md); padding: 14px; text-align: center; }
+    .contact-number-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-bg); border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+    .phone-num { font-size: 1.15rem; font-weight: 900; color: var(--primary); direction: ltr; }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 60; align-items: center; justify-content: center; padding: 14px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: var(--card-bg); color: var(--text); border-radius: var(--radius-lg); padding: 20px; max-width: 460px; width: 100%; border: 2.5px solid var(--border); max-height: 90vh; overflow-y: auto; }
     .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 0.9rem; }
-    .summary-box { background: var(--surface-soft); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin: 12px 0; text-align: right; font-weight: 700; line-height: 1.8; }
-
-    .bot-fab { position: fixed; bottom: 18px; left: 18px; z-index: 55; border: 3px solid #fff; background: linear-gradient(135deg, var(--primary), var(--purple)); color: #fff; border-radius: 999px; padding: 12px 18px; font-weight: 900; font-size: 0.95rem; cursor: pointer; box-shadow: 0 10px 24px rgba(37, 99, 235, 0.45); display: flex; align-items: center; gap: 8px; animation: bounceSoft 2.8s ease-in-out infinite; }
-    @keyframes bounceSoft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-    .bot-drawer { display: none; position: fixed; bottom: 82px; left: 18px; width: min(380px, calc(100vw - 28px)); height: min(530px, calc(100vh - 110px)); background: var(--card-bg); border: 2.5px solid var(--primary); border-radius: 24px; box-shadow: 0 18px 40px rgba(2, 6, 23, 0.35); z-index: 56; flex-direction: column; overflow: hidden; }
-    .bot-drawer.open { display: flex; }
-    .bot-header { background: linear-gradient(135deg, var(--primary), var(--purple)); color: #fff; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; font-weight: 900; }
-    .bot-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; background: var(--surface-soft); }
-    .bot-msg { padding: 10px 12px; border-radius: 16px; font-size: 0.85rem; font-weight: 700; line-height: 1.65; max-width: 92%; border: 1.5px solid var(--border); }
-    .bot-msg.ai { background: var(--card-bg); align-self: flex-start; border-bottom-right-radius: 4px; }
-    .bot-msg.user { background: var(--primary); color: #fff; border-color: var(--primary); align-self: flex-end; border-bottom-left-radius: 4px; }
-    .bot-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-    .bot-quick-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 10px; background: var(--card-bg); border-top: 1px solid var(--border); }
-    .bot-chip { border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 999px; padding: 4px 10px; font-size: 0.73rem; font-weight: 800; cursor: pointer; }
-    .bot-input-row { display: flex; gap: 6px; padding: 10px; background: var(--card-bg); border-top: 1.5px solid var(--border); }
-    .bot-input-row input { flex: 1; border: 2px solid var(--border); border-radius: 999px; padding: 8px 12px; font-size: 0.86rem; font-weight: 700; background: var(--surface-soft); color: var(--text); }
 
     .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--success); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 900; font-size: 0.9rem; z-index: 90; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
@@ -199,12 +164,12 @@
         <div class="mascot-badge" id="headerMascot">🚀</div>
         <div>
           <div class="brand-title">صديقي الذكي للأطفال</div>
-          <div class="brand-sub" id="progressSummaryText">الفضاء والكواكب • المستوى ١ • إنجازات: ٠</div>
+          <div class="brand-sub" id="progressSummaryText">العربي والإنجليزي مجاني • الألماني والفرنسي للمشتركين</div>
         </div>
       </div>
       <div class="top-controls">
         <button type="button" class="btn btn-purple" onclick="openPaidLanguagesGate()">🔐 الألمانية والفرنسية</button>
-        <button type="button" class="btn btn-accent" onclick="showScreen('screen-support')">💝 الاشتراك والمقترحات</button>
+        <button type="button" class="btn btn-accent" onclick="showScreen('screen-support')">💝 الاشتراك</button>
         <button type="button" class="btn btn-soft" id="dayNightBtn" onclick="toggleDayNight()">🌙 ليلي</button>
         <button type="button" class="btn btn-soft" onclick="openParentGate()">🔒 الأهل</button>
       </div>
@@ -217,311 +182,222 @@
           <div class="hero-character" id="welcomeAvatar">🤖</div>
           <h1 class="hero-title">أهلاً بك يا بطل! أنا صديقك الذكي</h1>
           <p class="hero-desc">
-            منصة تعليمية شاملة للأطفال: <strong>حروف وأرقام (١–٥٠٠٠)</strong>، و<strong>جزء عم الحصري المعلم</strong> بصوت الشيخ مشاري راشد، و<strong>تعريف النفس</strong> (العربي والإنجليزي مجاني، والألماني والفرنسي للمشتركين)، و<strong>حواديت قصيرة</strong>، و<strong>قسم اشتراك الألمانية والفرنسية</strong>!
+            تعليم شامل للأطفال: <strong>الحروف بالتشكيل</strong>، <strong>جمع الأرقام</strong>، <strong>الأسرة والعائلة</strong>، <strong>الحيوانات</strong>، <strong>الألوان</strong>، <strong>أدوات المطبخ</strong>، و<strong>الأثاث والمنزل</strong> — مع <strong>جمل توضيحية</strong> و<strong>تكرار الكلمات (١، ٢، ٥، ١٠ مرات)</strong>!<br>
+            العربي والإنجليزي <strong>مجاني</strong>، والألمانية والفرنسية <strong>للمشتركين فقط</strong>.
           </p>
 
-          <div class="section-label">الأقسام التعليمية:</div>
+          <div class="section-label">الأقسام المجانية (عربي وإنجليزي):</div>
           <div class="feature-hub-grid">
-            <div class="hub-card" onclick="openQuranSection('teacher')"><div class="hub-icon">🎙️</div><div class="hub-title">جزء عم المعلم</div><div class="hub-sub">ترديد وسرعة وتكرار</div></div>
-            <div class="hub-card" onclick="openQuranSection('listen')"><div class="hub-icon">📖</div><div class="hub-title">القرآن (جزء عم)</div><div class="hub-sub">الشيخ مشاري راشد</div></div>
-            <div class="hub-card" onclick="goToLevel(1)"><div class="hub-icon">🔤</div><div class="hub-title">الحروف والأرقام</div><div class="hub-sub">عربي وإنجليزي ١–٥٠٠٠</div></div>
-            <div class="hub-card" onclick="goToLevel(2)"><div class="hub-icon">🍎</div><div class="hub-title">كلمتان لكل حرف</div><div class="hub-sub">صور ونطق تفاعلي</div></div>
-            <div class="hub-card" onclick="openMultiIntroSection()"><div class="hub-icon">🗣️</div><div class="hub-title">تعريف النفس</div><div class="hub-sub">عربي • EN • (DE/FR اشتراك)</div></div>
-            <div class="hub-card" onclick="openStoriesSection('ar')"><div class="hub-icon">📚</div><div class="hub-title">حواديت عربي وإنجليزي</div><div class="hub-sub">قصص قصيرة ناطقة</div></div>
-            <div class="hub-card vip" onclick="openPaidLanguagesGate()"><div class="hub-icon">🔐</div><div class="hub-title">الألمانية والفرنسية</div><div class="hub-sub">للمشتركين (١٠٠ج / شهرين)</div></div>
-            <div class="hub-card promo" onclick="showScreen('screen-support')"><div class="hub-icon">💝</div><div class="hub-title">الاشتراك والمقترحات</div><div class="hub-sub">حدوتة باسم طفلك (٥٠ج)</div></div>
+            <div class="hub-card" onclick="openFreeVocab('ar','family')"><div class="hub-icon">👨‍👩‍👧‍👦</div><div class="hub-title">موسوعة الكلمات (عربي/EN)</div><div class="hub-sub">أسرة • عائلة • حيوانات • ألوان • مطبخ • أثاث</div></div>
+            <div class="hub-card" onclick="openTashkeelSection()"><div class="hub-icon">أَُِْ</div><div class="hub-title">الحروف بالتشكيل</div><div class="hub-sub">فتحة • ضمة • كسرة • سكون</div></div>
+            <div class="hub-card" onclick="openMathAddSection()"><div class="hub-icon">➕</div><div class="hub-title">جمع الأرقام</div><div class="hub-sub">تمارين جمع تفاعلية</div></div>
+            <div class="hub-card" onclick="openQuranSection('teacher')"><div class="hub-icon">🎙️</div><div class="hub-title">جزء عم المعلم</div><div class="hub-sub">الشيخ مشاري راشد</div></div>
+            <div class="hub-card vip" onclick="openPaidLanguagesGate()"><div class="hub-icon">🔐</div><div class="hub-title">الألمانية والفرنسية</div><div class="hub-sub">كل الأقسام + كتابة وتحدث (مشتركين)</div></div>
+            <div class="hub-card promo" onclick="showScreen('screen-support')"><div class="hub-icon">💝</div><div class="hub-title">الاشتراك والتواصل</div><div class="hub-sub">١٠٠ج / شهرين • حدوتة ٥٠ج</div></div>
           </div>
 
-          <div class="section-label">اختر عالمك الكرتوني المفضل:</div>
+          <div class="section-label">اختر عالمك الكرتوني:</div>
           <div class="scene-picker-row">
-            <button type="button" class="scene-choice selected" data-scene-btn="space" onclick="setScene('space')">🚀 الفضاء والكواكب</button>
-            <button type="button" class="scene-choice" data-scene-btn="forest" onclick="setScene('forest')">🦋 الغابة والزهور</button>
-            <button type="button" class="scene-choice" data-scene-btn="ocean" onclick="setScene('ocean')">🐠 عالم البحر</button>
-            <button type="button" class="scene-choice" data-scene-btn="candy" onclick="setScene('candy')">🍭 غيوم الحلوى</button>
-          </div>
-
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
-            <button type="button" class="btn btn-accent" onclick="startPlacementTest()">🎮 ابدأ الاختبار السريع</button>
-            <button type="button" class="btn btn-primary" onclick="goToLevel(1)">💬 ادخل لدردشة التعلم</button>
+            <button type="button" class="scene-choice selected" data-scene-btn="space" onclick="setScene('space')">🚀 الفضاء</button>
+            <button type="button" class="scene-choice" data-scene-btn="forest" onclick="setScene('forest')">🦋 الغابة</button>
+            <button type="button" class="scene-choice" data-scene-btn="ocean" onclick="setScene('ocean')">🐠 البحر</button>
+            <button type="button" class="scene-choice" data-scene-btn="candy" onclick="setScene('candy')">🍭 الحلوى</button>
           </div>
         </div>
       </section>
 
-      <!-- ==================== PLACEMENT ==================== -->
-      <section class="screen" id="screen-placement">
+      <!-- ==================== FREE VOCABULARY (AR & EN) ==================== -->
+      <section class="screen" id="screen-vocab-free">
         <div class="level-top">
-          <span class="status-pill" id="placementStepBadge">الاختبار السريع • خطوة ١ من ٣</span>
+          <span class="status-pill">📚 موسوعة الكلمات والجمل (عربي & English — مجاني)</span>
           <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
         </div>
-        <div class="chat-feed">
-          <div class="chat-bubble ai-bubble">
-            <div class="bubble-avatar">🤖</div>
-            <div class="bubble-content"><div class="bubble-tag">صديقي الذكي • سؤال تفاعلي</div><div class="ai-speech-text" id="placementPromptText">جاري تجهيز السؤال...</div><div class="optional-text" id="placementOptionalText"></div></div>
-            <button type="button" class="btn btn-soft" onclick="speakCurrentPlacement()">🔊</button>
+
+        <div class="repeat-bar">
+          <div style="font-size:0.86rem; font-weight:900; color:var(--purple);">🔁 عدد مرات تكرار النطق:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="repeat-btn active" data-rep="1" onclick="setRepeatCount(1)">١ مرة</button>
+            <button type="button" class="repeat-btn" data-rep="2" onclick="setRepeatCount(2)">٢ مرتين</button>
+            <button type="button" class="repeat-btn" data-rep="5" onclick="setRepeatCount(5)">٥ مرات</button>
+            <button type="button" class="repeat-btn" data-rep="10" onclick="setRepeatCount(10)">١٠ مرات</button>
+            <button type="button" class="btn btn-soft" style="min-height:32px; padding:2px 10px; font-size:0.78rem;" onclick="stopSpeaking()">⏹️ إيقاف</button>
           </div>
         </div>
-        <div class="stage-center" id="placementVisualArea"></div>
-        <div class="controls-footer" id="placementActionsArea"></div>
+
+        <div class="filter-bar">
+          <div class="filter-chips">
+            <button type="button" class="filter-chip active" id="fvLang-ar" onclick="setFreeVocabLang('ar')">🇸🇦 عربي</button>
+            <button type="button" class="filter-chip" id="fvLang-en" onclick="setFreeVocabLang('en')">🇺🇸 English</button>
+          </div>
+          <div class="filter-chips" id="freeVocabCatChips"></div>
+        </div>
+
+        <div class="filter-bar">
+          <label class="auto-toggle"><input type="checkbox" id="showSentenceModeFree" checked onchange="renderFreeVocabGrid()" /> إظهار كل كلمة داخل جملة</label>
+          <span class="status-pill" id="freeVocabCountPill">0 كلمة</span>
+        </div>
+
+        <div class="vocab-grid" id="freeVocabGrid"></div>
       </section>
 
-      <!-- ==================== LEARN (L1, L2, L3) ==================== -->
-      <section class="screen" id="screen-learn">
+      <!-- ==================== ARABIC TASHKEEL ==================== -->
+      <section class="screen" id="screen-tashkeel">
         <div class="level-top">
-          <div class="level-tabs">
-            <button type="button" class="tab-btn active" id="tab-l1" onclick="goToLevel(1)">١. حروف وأرقام</button>
-            <button type="button" class="tab-btn" id="tab-l2" onclick="goToLevel(2)">٢. كلمتان</button>
-            <button type="button" class="tab-btn" id="tab-l3" onclick="goToLevel(3)">٣. تعريف النفس عربي</button>
-            <button type="button" class="tab-btn" onclick="openMultiIntroSection()">🌍 تعريف النفس</button>
-            <button type="button" class="tab-btn" onclick="openQuranSection('teacher')">🎙️ جزء عم المعلم</button>
-            <button type="button" class="tab-btn" onclick="openPaidLanguagesGate()">🔐 DE / FR</button>
-          </div>
-          <div style="display:flex; gap:6px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-accent" style="min-height:34px; padding:5px 10px; font-size:0.8rem;" onclick="triggerQuickChallenge()">⚡ تحدّي</button>
-            <button type="button" class="btn btn-soft" style="min-height:34px; padding:5px 10px; font-size:0.8rem;" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
-          </div>
+          <span class="status-pill">أَُِْ الحروف العربية بالتشكيل (مجاني)</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
         </div>
 
-        <div class="progress-wrapper">
-          <div class="progress-meta"><span id="progressLabelText">إنجازات القسم (٠ منجز)</span><span id="progressPercentText">٠٪</span></div>
-          <div class="progress-track"><div class="progress-fill" id="progressFillBar" style="width:0%;"></div></div>
-        </div>
-
-        <div class="filter-bar" id="subFilterBar">
-          <div class="filter-chips" id="subFilterChips"></div>
-          <label class="auto-toggle"><input type="checkbox" id="autoNextCheckbox" checked onchange="toggleAutoNext()" /> انتقال تلقائي</label>
-        </div>
-
-        <div class="range-jump-bar" id="numberJumpBar">
-          <span style="font-size:0.84rem; font-weight:800;">رقم (1–5000):</span>
-          <input type="number" id="jumpNumberInput" min="1" max="5000" placeholder="مثلاً 250" onkeydown="if(event.key==='Enter') jumpToNumberValue()" />
-          <button type="button" class="btn btn-soft" style="min-height:36px; padding:6px 12px; font-size:0.84rem;" onclick="jumpToNumberValue()">🔢 انتقال</button>
-        </div>
-
-        <div class="chat-feed">
-          <div class="chat-bubble ai-bubble">
-            <div class="bubble-avatar" id="chatAiAvatar">🤖</div>
-            <div class="bubble-content"><div class="bubble-tag" id="chatStatusTag">صديقي الذكي • جاهز للمساعدة</div><div class="ai-speech-text" id="learnSpeechText">أهلاً بك! هيا نبدأ.</div><div class="optional-text" id="learnOptionalText"></div></div>
-            <button type="button" class="btn btn-soft" onclick="speakCurrentLearn()">🔊</button>
-          </div>
-          <div class="chat-bubble child-bubble" id="childReplyBubble" style="display:none;">
-            <div class="bubble-avatar">🧒</div>
-            <div class="bubble-content"><div class="bubble-tag">رد البطل الصغير</div><div id="childBubbleText"></div></div>
+        <div class="repeat-bar">
+          <div style="font-size:0.86rem; font-weight:900; color:var(--purple);">🔁 عدد مرات التكرار:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="repeat-btn active" data-rep="1" onclick="setRepeatCount(1)">١ مرة</button>
+            <button type="button" class="repeat-btn" data-rep="2" onclick="setRepeatCount(2)">٢ مرتين</button>
+            <button type="button" class="repeat-btn" data-rep="5" onclick="setRepeatCount(5)">٥ مرات</button>
+            <button type="button" class="repeat-btn" data-rep="10" onclick="setRepeatCount(10)">١٠ مرات</button>
+            <button type="button" class="btn btn-soft" style="min-height:32px; padding:2px 10px; font-size:0.78rem;" onclick="stopSpeaking()">⏹️ إيقاف</button>
           </div>
         </div>
 
-        <div class="stage-center" id="learnStageArea"></div>
-
-        <div class="voice-input-row">
-          <input type="text" id="childAnswerInput" placeholder="اكتب أو انطق ردك هنا..." onkeydown="if(event.key==='Enter') submitChildTextAnswer()" />
-          <button type="button" class="btn btn-success" onclick="submitChildTextAnswer()">➤ إرسال</button>
-          <button type="button" class="btn btn-soft" id="micBtn" onclick="toggleSpeechRecognition()">🎤 تحدث</button>
+        <div class="filter-bar">
+          <div class="filter-chips" id="tashkeelLetterChips" style="max-height:110px; overflow-y:auto;"></div>
         </div>
 
-        <div class="controls-footer">
-          <button type="button" class="btn btn-soft" onclick="prevItem()">⬅️ السابق</button>
-          <span class="status-pill" id="itemCounterPill">١ / ٢٨</span>
-          <button type="button" class="btn btn-primary" onclick="nextItem()">التالي ➡️</button>
-          <button type="button" class="btn btn-accent" onclick="showSummaryScreen()">⭐ إنهاء</button>
-        </div>
-        <div class="quick-grid" id="quickJumpGrid"></div>
+        <div class="tashkeel-grid" id="tashkeelCardsGrid"></div>
       </section>
 
-      <!-- ==================== QURAN JUZ AMMA + TEACHER MODE ==================== -->
+      <!-- ==================== MATH ADDITION ==================== -->
+      <section class="screen" id="screen-math-add">
+        <div class="level-top">
+          <span class="status-pill">➕ قسم جمع الأرقام للأطفال (مجاني)</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-chips">
+            <button type="button" class="filter-chip active" id="mathDiff-10" onclick="setMathMax(10)">سهل (حتى ١٠)</button>
+            <button type="button" class="filter-chip" id="mathDiff-20" onclick="setMathMax(20)">متوسط (حتى ٢٠)</button>
+            <button type="button" class="filter-chip" id="mathDiff-50" onclick="setMathMax(50)">متقدم (حتى ٥٠)</button>
+          </div>
+          <span class="status-pill" id="mathScorePill">النتيجة: ٠</span>
+        </div>
+        <div class="math-card">
+          <div style="font-weight:800; color:var(--muted);">احسب ناتج الجمع التالي:</div>
+          <div class="math-eq" id="mathEquationText">2 + 3 = ?</div>
+          <div id="mathVisualDots" style="font-size:1.3rem; margin-bottom:10px; min-height:28px;"></div>
+          <div class="options-row" id="mathOptionsRow"></div>
+          <div id="mathFeedback" style="font-weight:900; margin-top:8px; min-height:26px;"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-primary" onclick="nextMathQuestion()">سؤال جديد ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== QURAN ==================== -->
       <section class="screen" id="screen-quran">
         <div class="level-top">
           <span class="status-pill">📖 جزء عم الحصري المعلم • الشيخ مشاري راشد العفاسي</span>
           <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
         </div>
-
-        <div class="filter-bar">
-          <div class="filter-chips">
-            <button type="button" class="filter-chip active" id="qModeTeacher" onclick="setQuranMode('teacher')">🎙️ وضع المعلم (ترديد وتكرار)</button>
-            <button type="button" class="filter-chip" id="qModeListen" onclick="setQuranMode('listen')">🎧 استماع متصل</button>
-          </div>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <span style="font-size:0.8rem; font-weight:800;">السرعة:</span>
-            <button type="button" class="mini-chip" onclick="setQuranRate(0.75)">0.75x</button>
-            <button type="button" class="mini-chip active" id="rate1Btn" onclick="setQuranRate(1)">1x</button>
-            <button type="button" class="mini-chip" onclick="setQuranRate(1.25)">1.25x</button>
-          </div>
-        </div>
-
         <div class="quran-player-card">
           <div style="font-size:2.4rem;">🎙️📖</div>
           <h2 id="currentSurahTitle" style="font-size:1.35rem; font-weight:900; color:var(--success); margin:4px 0;">سورة النبأ</h2>
-          <div id="currentSurahMeta" style="font-size:0.86rem; font-weight:700; color:var(--muted);">وضع المعلم نشط — ردد بعد الشيخ</div>
           <audio id="quranAudioPlayer" controls preload="none"></audio>
           <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px;">
             <button type="button" class="btn btn-soft" onclick="prevSurah()">⬅️ السابقة</button>
             <button type="button" class="btn btn-accent" onclick="repeatCurrentSurah()">🔁 تكرار السورة</button>
             <button type="button" class="btn btn-success" onclick="nextSurah()">التالية ➡️</button>
-            <label class="auto-toggle" style="background:var(--card-bg); padding:6px 12px; border-radius:999px; border:2px solid var(--border);">
-              <input type="checkbox" id="quranAutoNext" checked /> تشغيل تلقائي
-            </label>
           </div>
         </div>
-
-        <div class="section-label">اختر سورة من جزء عم (٣٧ سورة):</div>
         <div class="surah-grid" id="surahGrid"></div>
-      </section>
-
-      <!-- ==================== MULTI-LANGUAGE SELF INTRO (AR & EN FREE, DE & FR SUBSCRIBERS) ==================== -->
-      <section class="screen" id="screen-multi-intro">
-        <div class="level-top">
-          <span class="status-pill">🌍 تعليم تعريف النفس (عربي/إنجليزي مجاني • ألماني/فرنسي للمشتركين)</span>
-          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-chips">
-            <button type="button" class="filter-chip active" id="introLang-ar" onclick="setIntroLang('ar')">🇸🇦 عربي (مجاني)</button>
-            <button type="button" class="filter-chip" id="introLang-en" onclick="setIntroLang('en')">🇺🇸 English (Free)</button>
-            <button type="button" class="filter-chip" id="introLang-de" onclick="setIntroLang('de')">🔐🇩🇪 Deutsch (اشتراك)</button>
-            <button type="button" class="filter-chip" id="introLang-fr" onclick="setIntroLang('fr')">🔐🇫🇷 Français (اشتراك)</button>
-          </div>
-          <span class="status-pill" id="introCounter">١ / ٩</span>
-        </div>
-
-        <div id="multiIntroStage"></div>
-        <div class="controls-footer">
-          <button type="button" class="btn btn-soft" onclick="prevIntroTopic()">⬅️ السابق</button>
-          <button type="button" class="btn btn-primary" onclick="nextIntroTopic()">التالي ➡️</button>
-          <button type="button" class="btn btn-accent" onclick="speakIntroFullStory()">📖 اسمع قصتي كاملة</button>
-        </div>
       </section>
 
       <!-- ==================== PAID LANGUAGES: GERMAN & FRENCH (SUBSCRIBERS ONLY) ==================== -->
       <section class="screen" id="screen-paid-langs">
         <div class="level-top">
-          <span class="status-pill">🔐 قسم المشتركين — الألمانية والفرنسية (حروف • أرقام • كلمتان • تعريف النفس)</span>
+          <span class="status-pill">🔐 قسم المشتركين — الألمانية والفرنسية (كل الأقسام + كتابة وتحدث)</span>
           <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+
+        <div class="repeat-bar">
+          <div style="font-size:0.86rem; font-weight:900; color:var(--purple);">🔁 عدد مرات تكرار النطق:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="repeat-btn active" data-rep="1" onclick="setRepeatCount(1)">١ مرة</button>
+            <button type="button" class="repeat-btn" data-rep="2" onclick="setRepeatCount(2)">٢ مرتين</button>
+            <button type="button" class="repeat-btn" data-rep="5" onclick="setRepeatCount(5)">٥ مرات</button>
+            <button type="button" class="repeat-btn" data-rep="10" onclick="setRepeatCount(10)">١٠ مرات</button>
+            <button type="button" class="btn btn-soft" style="min-height:32px; padding:2px 10px; font-size:0.78rem;" onclick="stopSpeaking()">⏹️ إيقاف</button>
+          </div>
         </div>
 
         <div class="filter-bar">
           <div class="filter-chips">
             <button type="button" class="filter-chip active" id="paidLangDeBtn" onclick="setPaidLang('de')">🇩🇪 الألمانية (Deutsch)</button>
             <button type="button" class="filter-chip" id="paidLangFrBtn" onclick="setPaidLang('fr')">🇫🇷 الفرنسية (Français)</button>
-            <button type="button" class="filter-chip" id="paidModeLetters" onclick="setPaidMode('letters')">حروف</button>
-            <button type="button" class="filter-chip" id="paidModeNumbers" onclick="setPaidMode('numbers')">أرقام (١–١٠٠)</button>
-            <button type="button" class="filter-chip" id="paidModeTwo" onclick="setPaidMode('two')">كلمتان لكل حرف</button>
-            <button type="button" class="filter-chip" id="paidModeIntro" onclick="setPaidMode('intro')">تعريف النفس</button>
           </div>
           <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:0.8rem;" onclick="logoutPaidLangs()">🚪 خروج</button>
         </div>
 
-        <div id="paidLangStage" class="stage-center"></div>
-        <div class="controls-footer">
-          <button type="button" class="btn btn-soft" onclick="prevPaidItem()">⬅️ السابق</button>
-          <span class="status-pill" id="paidCounterPill">١ / ٢٦</span>
-          <button type="button" class="btn btn-primary" onclick="nextPaidItem()">التالي ➡️</button>
-        </div>
-      </section>
-
-      <!-- ==================== STORIES ==================== -->
-      <section class="screen" id="screen-stories">
-        <div class="level-top">
-          <span class="status-pill">📚 قصص وحواديت قصيرة للأطفال (عربي & English)</span>
-          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
-        </div>
         <div class="filter-bar">
-          <div class="filter-chips">
-            <button type="button" class="filter-chip active" id="storiesArBtn" onclick="renderStories('ar')">🇸🇦 حواديت عربي</button>
-            <button type="button" class="filter-chip" id="storiesEnBtn" onclick="renderStories('en')">🇺🇸 English Stories</button>
+          <div class="filter-chips" id="paidModeChips">
+            <button type="button" class="filter-chip active" id="paidCat-family" onclick="setPaidCat('family')">الأسرة</button>
+            <button type="button" class="filter-chip" id="paidCat-extended" onclick="setPaidCat('extended')">العائلة</button>
+            <button type="button" class="filter-chip" id="paidCat-animals" onclick="setPaidCat('animals')">الحيوانات</button>
+            <button type="button" class="filter-chip" id="paidCat-colors" onclick="setPaidCat('colors')">الألوان</button>
+            <button type="button" class="filter-chip" id="paidCat-kitchen" onclick="setPaidCat('kitchen')">أدوات المطبخ</button>
+            <button type="button" class="filter-chip" id="paidCat-home" onclick="setPaidCat('home')">الأثاث والمنزل</button>
+            <button type="button" class="filter-chip" id="paidCat-sentences" onclick="setPaidCat('sentences')">كل كلمة في جملة</button>
           </div>
-          <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:0.8rem;" onclick="stopSpeaking()">⏹️ إيقاف الصوت</button>
         </div>
-        <div id="storiesList"></div>
-        <div class="support-banner" style="text-align:center;">
-          <div style="font-size:1.1rem; font-weight:900; color:var(--primary);">✨ هل تريد حدوتة باسم طفلك بالعربي والإنجليزي؟</div>
-          <p style="font-size:0.9rem; font-weight:700; color:var(--muted); margin:6px 0 10px;">مقابل <strong>٥٠ جنيه فقط</strong> لفترة محدودة لدعم تطوير الموقع!</p>
-          <button type="button" class="btn btn-accent" onclick="showScreen('screen-support')">💝 تفاصيل الاشتراك والمقترحات</button>
+
+        <!-- Write or Speak box for the child in German & French -->
+        <div class="chat-feed">
+          <div class="chat-bubble child-bubble" id="paidChildBubble" style="display:none;">
+            <div class="bubble-avatar">🧒</div>
+            <div class="bubble-content">
+              <div class="bubble-tag">رد الطفل (<span id="paidChildLangTag">DE</span>)</div>
+              <div id="paidChildText" style="font-weight:800; direction:ltr; text-align:left;"></div>
+            </div>
+          </div>
         </div>
+        <div class="voice-input-row" style="margin-bottom:14px;">
+          <input type="text" id="paidChildInput" placeholder="اكتب كلمة أو جملة بالألمانية أو الفرنسية..." onkeydown="if(event.key==='Enter') submitPaidChildText()" style="direction:ltr; text-align:left;" />
+          <button type="button" class="btn btn-success" onclick="submitPaidChildText()">➤ إرسال ونطق</button>
+          <button type="button" class="btn btn-purple" id="paidMicBtn" onclick="togglePaidSpeechRecognition()">🎤 تحدث</button>
+        </div>
+
+        <div class="vocab-grid" id="paidVocabGrid"></div>
       </section>
 
-      <!-- ==================== SUPPORT, SUBSCRIPTIONS & SUGGESTIONS ==================== -->
+      <!-- ==================== SUPPORT ==================== -->
       <section class="screen" id="screen-support">
         <div class="level-top">
-          <span class="status-pill">💝 الاشتراكات، أرقام التواصل، ومقترحات الإدارة</span>
+          <span class="status-pill">💝 الاشتراكات، أرقام التواصل</span>
           <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
         </div>
-
         <div class="support-banner">
-          <h2 style="font-size:1.3rem; font-weight:900; color:var(--primary); text-align:center;">باقات الاشتراك والدعم (لفترة محدودة)</h2>
+          <h2 style="font-size:1.3rem; font-weight:900; color:var(--primary); text-align:center;">باقات الاشتراك والدعم</h2>
           <div class="pricing-grid">
-            <div class="price-card">
-              <div style="font-size:1.6rem;">🎁📚</div>
-              <div style="font-weight:900;">حدوتة باسم طفلك</div>
-              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">عربي + إنجليزي داخل الموقع</div>
-              <div style="font-size:1.3rem; font-weight:900; color:var(--danger); margin:6px 0;">٥٠ جنيه</div>
-            </div>
-            <div class="price-card">
-              <div style="font-size:1.6rem;">🇩🇪</div>
-              <div style="font-weight:900;">اشتراك اللغة الألمانية</div>
-              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">حروف • أرقام • تعريف النفس (شهرين)</div>
-              <div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه</div>
-            </div>
-            <div class="price-card">
-              <div style="font-size:1.6rem;">🇫🇷</div>
-              <div style="font-weight:900;">اشتراك اللغة الفرنسية</div>
-              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">حروف • أرقام • تعريف النفس (شهرين)</div>
-              <div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه</div>
-            </div>
+            <div class="price-card"><div style="font-size:1.6rem;">🎁📚</div><div style="font-weight:900;">حدوتة باسم طفلك</div><div style="font-size:1.3rem; font-weight:900; color:var(--danger); margin:6px 0;">٥٠ جنيه</div></div>
+            <div class="price-card"><div style="font-size:1.6rem;">🇩🇪🇫🇷</div><div style="font-weight:900;">اشتراك الألمانية والفرنسية</div><div style="font-size:0.82rem; color:var(--muted); font-weight:700;">كل الأقسام + الجمل + التكرار + الكتابة والتحدث (شهرين)</div><div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه / لغة</div></div>
           </div>
-
           <div class="contact-number-box">
-            <div>
-              <div style="font-size:0.8rem; font-weight:800; color:var(--muted);">💳 محفظة وخدمة العملاء (للاشتراك والتحويل):</div>
-              <div class="phone-num">01011998109</div>
-            </div>
-            <button type="button" class="btn btn-success" onclick="copyText('01011998109', 'تم نسخ رقم خدمة العملاء 01011998109')">📋 نسخ الرقم</button>
+            <div><div style="font-size:0.8rem; font-weight:800; color:var(--muted);">💳 محفظة وخدمة العملاء:</div><div class="phone-num">01011998109</div></div>
+            <button type="button" class="btn btn-success" onclick="copyText('01011998109', 'تم نسخ 01011998109')">📋 نسخ الرقم</button>
           </div>
-
           <div class="contact-number-box">
-            <div>
-              <div style="font-size:0.8rem; font-weight:800; color:var(--muted);">📲 مراسلة إدارة الموقع (لإرسال الإيصال أو اسم الطفل):</div>
-              <div class="phone-num">01141754681</div>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-soft" onclick="copyText('01141754681', 'تم نسخ رقم إدارة الموقع 01141754681')">📋 نسخ</button>
-              <a class="btn btn-primary" href="https://wa.me/201141754681?text=مرحباً%20إدارة%20موقع%20صديقي%20الذكي" target="_blank" rel="noopener">💬 واتساب الإدارة</a>
-            </div>
-          </div>
-
-          <div class="story-box" style="margin-top:16px;">
-            <div style="font-size:1rem; font-weight:900; color:var(--primary); margin-bottom:8px;">💡 إرسال مقترح لإدارة الموقع (أقسام تتمنون إضافتها الفترة الجاية):</div>
-            <input type="text" class="form-field" id="suggestionNameInput" placeholder="اسم ولي الأمر أو الطفل (اختياري)" style="margin-bottom:8px;" />
-            <textarea class="form-field" id="suggestionTextInput" rows="3" placeholder="اكتب مقترحك هنا... مثلاً: إضافة ألعاب تلوين أو جداول ضرب أو أناشيد إسلامية"></textarea>
-            <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:10px;">
-              <button type="button" class="btn btn-success" onclick="saveAndSendSuggestion(false)">💾 حفظ المقترح</button>
-              <button type="button" class="btn btn-primary" onclick="saveAndSendSuggestion(true)">📤 حفظ وإرسال لواتساب الإدارة</button>
-            </div>
-            <div id="savedSuggestionsList" style="margin-top:12px; font-size:0.85rem; color:var(--muted);"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ==================== SUMMARY ==================== -->
-      <section class="screen" id="screen-summary">
-        <div class="hero-box">
-          <div class="hero-character">🏆</div>
-          <h2 class="hero-title">برافو عليك يا بطل! أنهيت الجلسة بنجاح</h2>
-          <p class="hero-desc">تم حفظ تقدمك تلقائياً لتكمل من حيث توقفت في أي وقت.</p>
-          <div class="summary-box" id="summaryStatsBox"></div>
-          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px;">
-            <button type="button" class="btn btn-primary" onclick="goToLevel(state.currentLevel)">▶️ استكمال التعلم</button>
-            <button type="button" class="btn btn-accent" onclick="startPlacementTest()">🔄 إعادة الاختبار</button>
+            <div><div style="font-size:0.8rem; font-weight:800; color:var(--muted);">📲 إدارة الموقع (واتساب):</div><div class="phone-num">01141754681</div></div>
+            <div style="display:flex; gap:6px;"><button type="button" class="btn btn-soft" onclick="copyText('01141754681', 'تم نسخ 01141754681')">📋 نسخ</button><a class="btn btn-primary" href="https://wa.me/201141754681" target="_blank" rel="noopener">💬 واتساب</a></div>
           </div>
         </div>
       </section>
     </main>
   </div>
 
-  <!-- ==================== PAID LANGUAGES LOGIN MODAL ==================== -->
+  <!-- ==================== PAID LOGIN MODAL ==================== -->
   <div class="modal-backdrop" id="paidLoginModal">
     <div class="modal-card">
       <h3>🔐 دخول المشتركين — الألمانية والفرنسية</h3>
       <p style="color:var(--muted); font-size:0.86rem; font-weight:700; margin:6px 0 12px;">
-        يشمل: الحروف، الأرقام، الكلمتان، و<strong>تعريف النفس بالألمانية والفرنسية</strong>. رسوم كل لغة: <strong>١٠٠ج لمدة شهرين</strong> عبر خدمة العملاء <strong>01011998109</strong>.
+        للمشتركين فقط: جميع الأقسام (الأسرة، العائلة، الحيوانات، الألوان، المطبخ، الأثاث والمنزل)، الجمل، التكرار، وخانة الكتابة والتحدث.
       </p>
       <input type="text" class="form-field" id="paidUserInput" placeholder="اسم المستخدم (kids)" style="margin-bottom:8px;" />
       <input type="password" class="form-field" id="paidPassInput" placeholder="كلمة المرور" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter') verifyPaidLogin()" />
@@ -536,62 +412,123 @@
   <!-- ==================== PARENT GATE MODAL ==================== -->
   <div class="modal-backdrop" id="parentModal">
     <div class="modal-card">
-      <h3>🔒 بوابة الأهل والإعدادات</h3>
-      <p style="color:var(--muted); font-size:0.88rem; font-weight:700; margin-bottom:10px;" id="parentGatePrompt">للتحقق أنك من الكبار: ما ناتج ٣ + ٢؟</p>
-      <div id="parentChallengeBox">
-        <div style="display:flex; gap:8px; margin-bottom:12px;">
-          <input type="number" id="parentMathInput" placeholder="اكتب الناتج (٥)" style="flex:1; padding:9px; border-radius:10px; border:2px solid var(--border); font-weight:800; background:var(--surface-soft); color:var(--text);" />
-          <button type="button" class="btn btn-primary" onclick="verifyParentGate()">دخول</button>
-        </div>
+      <h3>🔒 بوابة الأهل</h3>
+      <p style="color:var(--muted); font-size:0.88rem; font-weight:700; margin-bottom:10px;">ما ناتج ٣ + ٢؟</p>
+      <div id="parentChallengeBox" style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="number" id="parentMathInput" placeholder="٥" style="flex:1; padding:9px; border-radius:10px; border:2px solid var(--border); font-weight:800; background:var(--surface-soft); color:var(--text);" />
+        <button type="button" class="btn btn-primary" onclick="verifyParentGate()">دخول</button>
       </div>
       <div id="parentSettingsBox" style="display:none;">
-        <div class="setting-row"><span>الكتابة الاختيارية</span><button type="button" class="btn btn-soft" id="toggleWritingBtn" onclick="toggleWriting()">مخفية</button></div>
-        <div class="setting-row"><span>المؤثرات الصوتية</span><button type="button" class="btn btn-soft" id="toggleSoundBtn" onclick="toggleSoundEffects()">مفعّلة</button></div>
         <div class="setting-row"><span>النظام النهاري / الليلي</span><button type="button" class="btn btn-soft" onclick="toggleDayNight()">تبديل</button></div>
-        <div class="setting-row"><span>فتح قسم الألمانية والفرنسية</span><button type="button" class="btn btn-purple" onclick="unlockPaidFromParent()">تفعيل الدخول</button></div>
-        <div class="setting-row">
-          <span>المستوى</span>
-          <div style="display:flex; gap:6px;">
-            <button type="button" class="btn btn-soft" onclick="setLevelManual(1)">١</button>
-            <button type="button" class="btn btn-soft" onclick="setLevelManual(2)">٢</button>
-            <button type="button" class="btn btn-soft" onclick="setLevelManual(3)">٣</button>
-          </div>
-        </div>
-        <div style="margin-top:14px; display:flex; justify-content:space-between; gap:8px;">
-          <button type="button" class="btn btn-soft" onclick="resetProgress()">🗑️ تصفير</button>
-          <button type="button" class="btn btn-primary" onclick="closeParentGate()">إغلاق</button>
-        </div>
+        <div class="setting-row"><span>فتح قسم الألمانية والفرنسية</span><button type="button" class="btn btn-purple" onclick="paidAuthenticated=true;closeParentGate();openPaidLanguagesGate();">تفعيل</button></div>
       </div>
-      <div style="margin-top:10px; text-align:left;" id="parentCancelRow"><button type="button" class="btn btn-soft" onclick="closeParentGate()">إلغاء</button></div>
+      <div style="margin-top:10px; text-align:left;"><button type="button" class="btn btn-soft" onclick="closeParentGate()">إغلاق</button></div>
     </div>
   </div>
 
-  <!-- ==================== FLOATING BOT ==================== -->
-  <button type="button" class="bot-fab" onclick="toggleBotDrawer()">🤖 اسألني</button>
-  <aside class="bot-drawer" id="botDrawer">
-    <div class="bot-header"><span>🤖 مساعد موقع صديقي الذكي</span><button type="button" onclick="toggleBotDrawer()" style="background:none;border:none;color:#fff;font-size:1.2rem;cursor:pointer;font-weight:900;">✖</button></div>
-    <div class="bot-messages" id="botMessages"></div>
-    <div class="bot-quick-chips">
-      <button type="button" class="bot-chip" onclick="sendBotQuick('جزء عم المعلم')">🎙️ جزء عم المعلم</button>
-      <button type="button" class="bot-chip" onclick="sendBotQuick('اشتراك الالمانية والفرنسية')">🔐 DE/FR (100ج)</button>
-      <button type="button" class="bot-chip" onclick="sendBotQuick('حدوتة باسم طفلي')">💝 حدوتة (50ج)</button>
-      <button type="button" class="bot-chip" onclick="sendBotQuick('رقم خدمة العملاء')">💳 المحفظة</button>
-      <button type="button" class="bot-chip" onclick="sendBotQuick('رقم ادارة الموقع')">📲 الإدارة</button>
-      <button type="button" class="bot-chip" onclick="sendBotQuick('مقترحات الادارة')">💡 المقترحات</button>
-    </div>
-    <div class="bot-input-row">
-      <input type="text" id="botInput" placeholder="اسأل عن أي قسم أو اشتراك..." onkeydown="if(event.key==='Enter') handleBotSubmit()" />
-      <button type="button" class="btn btn-primary" style="min-height:36px;padding:6px 12px;" onclick="handleBotSubmit()">إرسال</button>
-    </div>
-  </aside>
-
   <script>
     const CARTOON_SCENES = {
-      space: { label: "الفضاء والكواكب", mascot: "🚀", avatar: "🤖", stickers: [{ emoji: "🪐", top: "7%", left: "5%", delay: "0s" }, { emoji: "⭐", top: "18%", right: "6%", delay: "1.1s" }, { emoji: "🌙", top: "55%", left: "4%", delay: "2s" }, { emoji: "🛸", bottom: "10%", right: "5%", delay: "1.4s" }] },
-      forest: { label: "الغابة والزهور", mascot: "🦋", avatar: "🦊", stickers: [{ emoji: "🌸", top: "8%", left: "5%", delay: "0.3s" }, { emoji: "🌿", top: "20%", right: "6%", delay: "1.2s" }, { emoji: "🐞", top: "56%", left: "4%", delay: "2.2s" }, { emoji: "🍄", bottom: "10%", right: "6%", delay: "0.8s" }] },
-      ocean: { label: "عالم البحر", mascot: "🐠", avatar: "🐬", stickers: [{ emoji: "🐙", top: "8%", left: "5%", delay: "0.2s" }, { emoji: "🐚", top: "20%", right: "6%", delay: "1.4s" }, { emoji: "🦀", top: "56%", left: "4%", delay: "2.1s" }, { emoji: "🌊", bottom: "10%", right: "5%", delay: "1.1s" }] },
-      candy: { label: "غيوم الحلوى", mascot: "🍭", avatar: "🦄", stickers: [{ emoji: "🧁", top: "8%", left: "5%", delay: "0.4s" }, { emoji: "🌈", top: "18%", right: "6%", delay: "1.2s" }, { emoji: "🍩", top: "56%", left: "4%", delay: "2.3s" }, { emoji: "✨", bottom: "10%", right: "6%", delay: "0.9s" }] }
+      space: { mascot: "🚀", avatar: "🤖", stickers: [{ emoji: "🪐", top: "7%", left: "5%", delay: "0s" }, { emoji: "⭐", top: "18%", right: "6%", delay: "1.1s" }] },
+      forest: { mascot: "🦋", avatar: "🦊", stickers: [{ emoji: "🌸", top: "8%", left: "5%", delay: "0.3s" }, { emoji: "🌿", top: "20%", right: "6%", delay: "1.2s" }] },
+      ocean: { mascot: "🐠", avatar: "🐬", stickers: [{ emoji: "🐙", top: "8%", left: "5%", delay: "0.2s" }, { emoji: "🐚", top: "20%", right: "6%", delay: "1.4s" }] },
+      candy: { mascot: "🍭", avatar: "🦄", stickers: [{ emoji: "🧁", top: "8%", left: "5%", delay: "0.4s" }, { emoji: "🌈", top: "18%", right: "6%", delay: "1.2s" }] }
     };
+
+    const VOCAB_CATEGORIES = [
+      { id: "family", label: "الأسرة", emoji: "👨‍👩‍👧‍👦" },
+      { id: "extended", label: "العائلة", emoji: "🌳" },
+      { id: "animals", label: "الحيوانات", emoji: "🦁" },
+      { id: "colors", label: "الألوان", emoji: "🎨" },
+      { id: "kitchen", label: "أدوات المطبخ", emoji: "🍳" },
+      { id: "home", label: "الأثاث والمنزل", emoji: "🛋️" }
+    ];
+
+    const VOCAB_DB = {
+      family: [
+        { e: "👨", ar: "الأب", ars: "أنا أحب أبي كثيراً.", en: "Father", ens: "I love my father very much.", de: "der Vater", des: "Ich liebe meinen Vater sehr.", fr: "le père", frs: "J'aime beaucoup mon père." },
+        { e: "👩", ar: "الأم", ars: "أمي تطبخ طعاماً لذيذاً.", en: "Mother", ens: "My mother cooks delicious food.", de: "die Mutter", des: "Meine Mutter kocht leckeres Essen.", fr: "la mère", frs: "Ma mère prépare de bons plats." },
+        { e: "👦", ar: "الأخ", ars: "أخي يلعب معي بالكرة.", en: "Brother", ens: "My brother plays ball with me.", de: "der Bruder", des: "Mein Bruder spielt Ball mit mir.", fr: "le frère", frs: "Mon frère joue au ballon avec moi." },
+        { e: "👧", ar: "الأخت", ars: "أختي تحب الرسم والتلوين.", en: "Sister", ens: "My sister loves drawing.", de: "die Schwester", des: "Meine Schwester malt sehr gern.", fr: "la sœur", frs: "Ma sœur aime beaucoup dessiner." }
+      ],
+      extended: [
+        { e: "👴", ar: "الجد", ars: "جدي يحكي لي قصصاً جميلة.", en: "Grandfather", ens: "My grandfather tells nice stories.", de: "der Opa", des: "Mein Opa erzählt schöne Geschichten.", fr: "le grand-père", frs: "Mon grand-père raconte de belles histoires." },
+        { e: "👵", ar: "الجدة", ars: "جدتي حنونة وطيبة.", en: "Grandmother", ens: "My grandmother is very kind.", de: "die Oma", des: "Meine Oma ist sehr lieb.", fr: "la grand-mère", frs: "Ma grand-mère est très gentille." },
+        { e: "🧔", ar: "الخال", ars: "خالي يزورنا يوم الجمعة.", en: "Uncle (maternal)", ens: "My uncle visits us on Friday.", de: "der Onkel (mütterlicherseits)", des: "Mein Onkel besucht uns am Freitag.", fr: "l'oncle (maternel)", frs: "Mon oncle nous rend visite vendredi." },
+        { e: "👩", ar: "الخالة", ars: "خالتي تبتسم دائماً.", en: "Aunt (maternal)", ens: "My aunt always smiles.", de: "die Tante (mütterlicherseits)", des: "Meine Tante lächelt immer.", fr: "la tante (maternelle)", frs: "Ma tante sourit toujours." },
+        { e: "👨", ar: "العم", ars: "عمي يعمل طبيباً.", en: "Uncle (paternal)", ens: "My uncle is a doctor.", de: "der Onkel (väterlicherseits)", des: "Mein Onkel ist Arzt.", fr: "l'oncle (paternel)", frs: "Mon oncle est médecin." },
+        { e: "👩", ar: "العمة", ars: "عمتي تحضر لي هدايا.", en: "Aunt (paternal)", ens: "My aunt brings me gifts.", de: "die Tante (väterlicherseits)", des: "Meine Tante bringt mir Geschenke.", fr: "la tante (paternelle)", frs: "Ma tante m'apporte des cadeaux." },
+        { e: "👦", ar: "ابن الخال", ars: "ابن خالي صديقي المفضل.", en: "Cousin (uncle's son)", ens: "My cousin is my best friend.", de: "der Cousin (Sohn des Onkels)", des: "Mein Cousin ist mein bester Freund.", fr: "le cousin (fils de l'oncle)", frs: "Mon cousin est mon meilleur ami." },
+        { e: "👦", ar: "ابن الخالة", ars: "ابن خالتي يدرس معي.", en: "Cousin (aunt's son)", ens: "My cousin studies with me.", de: "der Cousin (Sohn der Tante)", des: "Mein Cousin lernt mit mir.", fr: "le cousin (fils de la tante)", frs: "Mon cousin étudie avec moi." },
+        { e: "👧", ar: "ابنة الخال", ars: "ابنة خالي ترسم وردة.", en: "Cousin (uncle's daughter)", ens: "My cousin draws a flower.", de: "die Cousine (Tochter des Onkels)", des: "Meine Cousine malt eine Blume.", fr: "la cousine (fille de l'oncle)", frs: "Ma cousine dessine une fleur." },
+        { e: "👧", ar: "ابنة الخالة", ars: "ابنة خالتي تقرأ قصة.", en: "Cousin (aunt's daughter)", ens: "My cousin reads a story.", de: "die Cousine (Tochter der Tante)", des: "Meine Cousine liest eine Geschichte.", fr: "la cousine (fille de la tante)", frs: "Ma cousine lit une histoire." },
+        { e: "👦", ar: "ابن العم", ars: "ابن عمي يجري بسرعة.", en: "Cousin (paternal uncle's son)", ens: "My cousin runs fast.", de: "der Cousin (Vetter)", des: "Mein Cousin läuft schnell.", fr: "le cousin (paternel)", frs: "Mon cousin court vite." },
+        { e: "👦", ar: "ابن العمة", ars: "ابن عمتي يحب كرة القدم.", en: "Cousin (paternal aunt's son)", ens: "My cousin loves football.", de: "der Cousin", des: "Mein Cousin mag Fußball.", fr: "le cousin", frs: "Mon cousin aime le football." },
+        { e: "👧", ar: "ابنة العم", ars: "ابنة عمي ذكية جداً.", en: "Cousin (paternal uncle's daughter)", ens: "My cousin is very smart.", de: "die Cousine", des: "Meine Cousine ist sehr klug.", fr: "la cousine", frs: "Ma cousine est très intelligente." },
+        { e: "👧", ar: "ابنة العمة", ars: "ابنة عمتي تحب الموسيقى.", en: "Cousin (paternal aunt's daughter)", ens: "My cousin loves music.", de: "die Cousine", des: "Meine Cousine mag Musik.", fr: "la cousine", frs: "Ma cousine aime la musique." }
+      ],
+      animals: [
+        { e: "🐱", ar: "قطة", ars: "القطة تشرب الحليب.", en: "Cat", ens: "The cat drinks milk.", de: "die Katze", des: "Die Katze trinkt Milch.", fr: "le chat", frs: "Le chat boit du lait." },
+        { e: "🐶", ar: "كلب", ars: "الكلب يحرس البيت.", en: "Dog", ens: "The dog guards the house.", de: "der Hund", des: "Der Hund bewacht das Haus.", fr: "le chien", frs: "Le chien garde la maison." },
+        { e: "🦁", ar: "أسد", ars: "الأسد هو ملك الغابة.", en: "Lion", ens: "The lion is the king of the jungle.", de: "der Löwe", des: "Der Löwe ist der König der Tiere.", fr: "le lion", frs: "Le lion est le roi de la jungle." },
+        { e: "🐯", ar: "نمر", ars: "النمر يجري بسرعة كبيرة.", en: "Tiger", ens: "The tiger runs very fast.", de: "der Tiger", des: "Der Tiger läuft sehr schnell.", fr: "le tigre", frs: "Le tigre court très vite." },
+        { e: "🐻", ar: "دب", ars: "الدب يحب أكل العسل.", en: "Bear", ens: "The bear likes to eat honey.", de: "der Bär", des: "Der Bär isst gern Honig.", fr: "l'ours", frs: "L'ours aime manger du miel." },
+        { e: "🐊", ar: "تمساح", ars: "التمساح يعيش في النهر.", en: "Crocodile", ens: "The crocodile lives in the river.", de: "das Krokodil", des: "Das Krokodil lebt im Fluss.", fr: "le crocodile", frs: "Le crocodile vit dans la rivière." },
+        { e: "🐘", ar: "فيل", ars: "الفيل حيوان كبير جداً.", en: "Elephant", ens: "The elephant is a big animal.", de: "der Elefant", des: "Der Elefant ist ein großes Tier.", fr: "l'éléphant", frs: "L'éléphant est un grand animal." },
+        { e: "🦒", ar: "زرافة", ars: "الزرافة لها رقبة طويلة.", en: "Giraffe", ens: "The giraffe has a long neck.", de: "die Giraffe", des: "Die Giraffe hat einen langen Hals.", fr: "la girafe", frs: "La girafe a un long cou." },
+        { e: "🐵", ar: "قرد", ars: "القرد يقفز على الشجرة.", en: "Monkey", ens: "The monkey jumps on the tree.", de: "der Affe", des: "Der Affe klettert auf den Baum.", fr: "le singe", frs: "Le singe grimpe à l'arbre." },
+        { e: "🐴", ar: "حصان", ars: "الحصان يركض في الحقل.", en: "Horse", ens: "The horse runs in the field.", de: "das Pferd", des: "Das Pferd läuft auf dem Feld.", fr: "le cheval", frs: "Le cheval court dans le champ." },
+        { e: "🐰", ar: "أرنب", ars: "الأرنب يأكل الجزر.", en: "Rabbit", ens: "The rabbit eats carrots.", de: "der Hase", des: "Der Hase frisst Karotten.", fr: "le lapin", frs: "Le lapin mange des carottes." },
+        { e: "🐑", ar: "خروف", ars: "الخروف يعطينا الصوف.", en: "Sheep", ens: "The sheep gives us wool.", de: "das Schaf", des: "Das Schaf gibt uns Wolle.", fr: "le mouton", frs: "Le mouton nous donne de la laine." },
+        { e: "🐮", ar: "بقرة", ars: "البقرة تعطينا الحليب.", en: "Cow", ens: "The cow gives us milk.", de: "die Kuh", des: "Die Kuh gibt uns Milch.", fr: "la vache", frs: "La vache nous donne du lait." },
+        { e: "🦊", ar: "ثعلب", ars: "الثعلب حيوان ذكي.", en: "Fox", ens: "The fox is a clever animal.", de: "der Fuchs", des: "Der Fuchs ist ein kluges Tier.", fr: "le renard", frs: "Le renard est un animal malin." },
+        { e: "🐺", ar: "ذئب", ars: "الذئب يعيش في الجبل.", en: "Wolf", ens: "The wolf lives in the mountain.", de: "der Wolf", des: "Der Wolf lebt im Wald.", fr: "le loup", frs: "Le loup vit dans la forêt." },
+        { e: "🐧", ar: "بطريق", ars: "البطريق يحب الثلج والماء.", en: "Penguin", ens: "The penguin loves snow and water.", de: "der Pinguin", des: "Der Pinguin liebt Schnee und Wasser.", fr: "le pingouin", frs: "Le pingouin aime la neige et l'eau." }
+      ],
+      colors: [
+        { c: "#ef4444", ar: "أحمر", ars: "التفاحة لونها أحمر.", en: "Red", ens: "The apple is red.", de: "Rot", des: "Der Apfel ist rot.", fr: "Rouge", frs: "La pomme est rouge." },
+        { c: "#3b82f6", ar: "أزرق", ars: "السماء لونها أزرق.", en: "Blue", ens: "The sky is blue.", de: "Blau", des: "Der Himmel ist blau.", fr: "Bleu", frs: "Le ciel est bleu." },
+        { c: "#22c55e", ar: "أخضر", ars: "أوراق الشجر خضراء.", en: "Green", ens: "The tree leaves are green.", de: "Grün", des: "Die Blätter sind grün.", fr: "Vert", frs: "Les feuilles sont vertes." },
+        { c: "#eab308", ar: "أصفر", ars: "الشمس لونها أصفر.", en: "Yellow", ens: "The sun is yellow.", de: "Gelb", des: "Die Sonne ist gelb.", fr: "Jaune", frs: "Le soleil est jaune." },
+        { c: "#f97316", ar: "برتقالي", ars: "البرتقالة لونها برتقالي.", en: "Orange", ens: "The orange is orange.", de: "Orange", des: "Die Orange ist orange.", fr: "Orange", frs: "L'orange est orange." },
+        { c: "#ec4899", ar: "وردي", ars: "الوردة لونها وردي.", en: "Pink", ens: "The flower is pink.", de: "Rosa", des: "Die Blume ist rosa.", fr: "Rose", frs: "La fleur est rose." },
+        { c: "#8b5cf6", ar: "بنفسجي", ars: "العنب لونه بنفسجي.", en: "Purple", ens: "The grapes are purple.", de: "Lila", des: "Die Trauben sind lila.", fr: "Violet", frs: "Le raisin est violet." },
+        { c: "#111827", ar: "أسود", ars: "الليل لونه أسود.", en: "Black", ens: "The night is black.", de: "Schwarz", des: "Die Nacht ist schwarz.", fr: "Noir", frs: "La nuit est noire." },
+        { c: "#f8fafc", ar: "أبيض", ars: "الثلج لونه أبيض.", en: "White", ens: "The snow is white.", de: "Weiß", des: "Der Schnee ist weiß.", fr: "Blanc", frs: "La neige est blanche." },
+        { c: "#92400e", ar: "بني", ars: "الدب لونه بني.", en: "Brown", ens: "The bear is brown.", de: "Braun", des: "Der Bär ist braun.", fr: "Marron", frs: "L'ours est marron." }
+      ],
+      kitchen: [
+        { e: "🍽️", ar: "طبق", ars: "أضع الطعام في الطبق.", en: "Plate", ens: "I put food on the plate.", de: "der Teller", des: "Ich lege Essen auf den Teller.", fr: "l'assiette", frs: "Je mets la nourriture dans l'assiette." },
+        { e: "🥤", ar: "كوب", ars: "أشرب الماء في الكوب.", en: "Cup / Glass", ens: "I drink water from the cup.", de: "die Tasse", des: "Ich trinke Wasser aus der Tasse.", fr: "la tasse", frs: "Je bois de l'eau dans la tasse." },
+        { e: "🥄", ar: "ملعقة", ars: "آكل الشوربة بالملعقة.", en: "Spoon", ens: "I eat soup with a spoon.", de: "der Löffel", des: "Ich esse Suppe mit dem Löffel.", fr: "la cuillère", frs: "Je mange la soupe avec une cuillère." },
+        { e: "🍴", ar: "شوكة", ars: "أستخدم الشوكة في الأكل.", en: "Fork", ens: "I use a fork to eat.", de: "die Gabel", des: "Ich esse mit der Gabel.", fr: "la fourchette", frs: "J'utilise une fourchette pour manger." },
+        { e: "🔪", ar: "سكين", ars: "نقطع الفاكهة بالسكين بحذر.", en: "Knife", ens: "We cut fruit carefully with a knife.", de: "das Messer", des: "Wir schneiden Obst mit dem Messer.", fr: "le couteau", frs: "On coupe les fruits avec le couteau." },
+        { e: "🍲", ar: "حلة / قدر", ars: "ماما تطبخ في الحلة.", en: "Pot", ens: "Mom cooks in the pot.", de: "der Topf", des: "Mama kocht im Topf.", fr: "la casserole", frs: "Maman cuisine dans la casserole." },
+        { e: "🍳", ar: "مقلاة", ars: "نقلي البيض في المقلاة.", en: "Pan", ens: "We fry eggs in the pan.", de: "die Pfanne", des: "Wir braten Eier in der Pfanne.", fr: "la poêle", frs: "On fait cuire des œufs dans la poêle." },
+        { e: "🫖", ar: "إبريق", ars: "الإبريق على الطاولة.", en: "Teapot", ens: "The teapot is on the table.", de: "die Kanne", des: "Die Kanne steht auf dem Tisch.", fr: "la théière", frs: "La théière est sur la table." }
+      ],
+      home: [
+        { e: "🛏️", ar: "سرير", ars: "أنام في سريري المريح.", en: "Bed", ens: "I sleep in my comfortable bed.", de: "das Bett", des: "Ich schlafe in meinem Bett.", fr: "le lit", frs: "Je dors dans mon lit confortable." },
+        { e: "🪑", ar: "كرسي", ars: "أجلس على الكرسي.", en: "Chair", ens: "I sit on the chair.", de: "der Stuhl", des: "Ich sitze auf dem Stuhl.", fr: "la chaise", frs: "Je m'assois sur la chaise." },
+        { e: "🛋️", ar: "أريكة / كنبة", ars: "نجلس على الأريكة في الصالة.", en: "Sofa", ens: "We sit on the sofa.", de: "das Sofa", des: "Wir sitzen auf dem Sofa.", fr: "le canapé", frs: "Nous sommes assis sur le canapé." },
+        { e: "🚪", ar: "باب", ars: "أغلق الباب بهدوء.", en: "Door", ens: "I close the door quietly.", de: "die Tür", des: "Ich schließe die Tür leise.", fr: "la porte", frs: "Je ferme la porte doucement." },
+        { e: "🪟", ar: "شباك / نافذة", ars: "أفتح الشباك للهواء النقي.", en: "Window", ens: "I open the window for fresh air.", de: "das Fenster", des: "Ich öffne das Fenster.", fr: "la fenêtre", frs: "J'ouvre la fenêtre pour l'air frais." },
+        { e: "💡", ar: "مصباح", ars: "المصباح ينير الغرفة.", en: "Lamp", ens: "The lamp lights the room.", de: "die Lampe", des: "Die Lampe macht Licht.", fr: "la lampe", frs: "La lampe éclaire la chambre." },
+        { e: "⏰", ar: "ساعة", ars: "الساعة على الحائط.", en: "Clock", ens: "The clock is on the wall.", de: "die Uhr", des: "Die Uhr hängt an der Wand.", fr: "l'horloge", frs: "L'horloge est sur le mur." },
+        { e: "🪞", ar: "مرآة", ars: "أنظر في المرآة صباحاً.", en: "Mirror", ens: "I look in the mirror in the morning.", de: "der Spiegel", des: "Ich schaue in den Spiegel.", fr: "le miroir", frs: "Je me regarde dans le miroir." }
+      ]
+    };
+
+    const AR_LETTERS_BASE = ["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+    const TASHKEEL_MARKS = [
+      { mark: "\u064E", label: "فتحة (أَ)" },
+      { mark: "\u064F", label: "ضمة (أُ)" },
+      { mark: "\u0650", label: "كسرة (إِ)" },
+      { mark: "\u0652", label: "سكون (أْ)" },
+      { mark: "\u064B", label: "تنوين بالفتح" },
+      { mark: "\u064C", label: "تنوين بالضم" },
+      { mark: "\u064D", label: "تنوين بالكسر" },
+      { mark: "\u0651\u064E", label: "شدة مع فتحة" }
+    ];
 
     const JUZ_AMMA_SURAHS = [
       { n: 78, name: "النبأ", a: 40 }, { n: 79, name: "النازعات", a: 46 }, { n: 80, name: "عبس", a: 42 }, { n: 81, name: "التكوير", a: 29 }, { n: 82, name: "الانفطار", a: 19 }, { n: 83, name: "المطففين", a: 36 },
@@ -603,493 +540,282 @@
       { n: 114, name: "الناس", a: 6 }
     ];
 
-    const AR_LETTERS = [
-      { sym: "أ", name: "ألف", w1: { label: "أَرْنَب", emoji: "🐰" }, w2: { label: "أَسَد", emoji: "🦁" } }, { sym: "ب", name: "باء", w1: { label: "بَطّة", emoji: "🦆" }, w2: { label: "بِطّيخ", emoji: "🍉" } },
-      { sym: "ت", name: "تاء", w1: { label: "تُفّاح", emoji: "🍎" }, w2: { label: "تِمساح", emoji: "🐊" } }, { sym: "ث", name: "ثاء", w1: { label: "ثَعلب", emoji: "🦊" }, w2: { label: "ثَلج", emoji: "❄️" } },
-      { sym: "ج", name: "جيم", w1: { label: "جَمَل", emoji: "🐪" }, w2: { label: "جَزَر", emoji: "🥕" } }, { sym: "ح", name: "حاء", w1: { label: "حِصان", emoji: "🐴" }, w2: { label: "حُوت", emoji: "🐋" } },
-      { sym: "خ", name: "خاء", w1: { label: "خَروف", emoji: "🐑" }, w2: { label: "خُبز", emoji: "🍞" } }, { sym: "د", name: "دال", w1: { label: "دُبّ", emoji: "🧸" }, w2: { label: "دَرّاجة", emoji: "🚲" } },
-      { sym: "ذ", name: "ذال", w1: { label: "ذُرة", emoji: "🌽" }, w2: { label: "ذِئب", emoji: "🐺" } }, { sym: "ر", name: "راء", w1: { label: "رُمّان", emoji: "🍎" }, w2: { label: "رِيشة", emoji: "🪶" } },
-      { sym: "ز", name: "زاي", w1: { label: "زَرافة", emoji: "🦒" }, w2: { label: "زَهرة", emoji: "🌻" } }, { sym: "س", name: "سين", w1: { label: "سَمَكة", emoji: "🐟" }, w2: { label: "سَيّارة", emoji: "🚗" } },
-      { sym: "ش", name: "شين", w1: { label: "شَمس", emoji: "☀️" }, w2: { label: "شَجَرة", emoji: "🌳" } }, { sym: "ص", name: "صاد", w1: { label: "صَقر", emoji: "🦅" }, w2: { label: "صَاروخ", emoji: "🚀" } },
-      { sym: "ض", name: "ضاد", w1: { label: "ضِفدع", emoji: "🐸" }, w2: { label: "ضَوء", emoji: "💡" } }, { sym: "ط", name: "طاء", w1: { label: "طائِرة", emoji: "✈️" }, w2: { label: "طَبل", emoji: "🥁" } },
-      { sym: "ظ", name: "ظاء", w1: { label: "ظَبي", emoji: "🦌" }, w2: { label: "ظِلّ", emoji: "👤" } }, { sym: "ع", name: "عين", w1: { label: "عَصفور", emoji: "🐦" }, w2: { label: "عَين", emoji: "👁️" } },
-      { sym: "غ", name: "غين", w1: { label: "غَزال", emoji: "🦌" }, w2: { label: "غَيمة", emoji: "☁️" } }, { sym: "ف", name: "فاء", w1: { label: "فِيل", emoji: "🐘" }, w2: { label: "فَرَاشة", emoji: "🦋" } },
-      { sym: "ق", name: "قاف", w1: { label: "قِطّة", emoji: "🐱" }, w2: { label: "قَمَر", emoji: "🌙" } }, { sym: "ك", name: "كاف", w1: { label: "كَلب", emoji: "🐶" }, w2: { label: "كِتاب", emoji: "📖" } },
-      { sym: "ل", name: "لام", w1: { label: "لَيمون", emoji: "🍋" }, w2: { label: "لِسان", emoji: "👅" } }, { sym: "م", name: "ميم", w1: { label: "مَوز", emoji: "🍌" }, w2: { label: "مِفتاح", emoji: "🔑" } },
-      { sym: "ن", name: "نون", w1: { label: "نَجمة", emoji: "⭐" }, w2: { label: "نَملة", emoji: "🐜" } }, { sym: "هـ", name: "هاء", w1: { label: "هِلال", emoji: "🌙" }, w2: { label: "هَدِيّة", emoji: "🎁" } },
-      { sym: "و", name: "واو", w1: { label: "وَردة", emoji: "🌹" }, w2: { label: "وِسادة", emoji: "🛏️" } }, { sym: "ي", name: "ياء", w1: { label: "يَد", emoji: "✋" }, w2: { label: "يَمامة", emoji: "🕊️" } }
-    ];
+    let repeatCount = 1, speakToken = 0;
+    let freeVocabLang = "ar", freeVocabCat = "family";
+    let paidAuthenticated = false, paidLang = "de", paidCat = "family";
+    let tashkeelLetterIdx = 0;
+    let mathMax = 10, mathScore = 0, mathA = 2, mathB = 3;
+    let currentSurahIdx = 0;
+    let paidRec = null, paidListening = false;
 
-    const EN_LETTERS = [
-      { sym: "A", name: "A", w1: { label: "Apple", emoji: "🍎" }, w2: { label: "Ant", emoji: "🐜" } }, { sym: "B", name: "B", w1: { label: "Ball", emoji: "⚽" }, w2: { label: "Bear", emoji: "🧸" } },
-      { sym: "C", name: "C", w1: { label: "Cat", emoji: "🐱" }, w2: { label: "Car", emoji: "🚗" } }, { sym: "D", name: "D", w1: { label: "Dog", emoji: "🐶" }, w2: { label: "Duck", emoji: "🦆" } },
-      { sym: "E", name: "E", w1: { label: "Elephant", emoji: "🐘" }, w2: { label: "Egg", emoji: "🥚" } }, { sym: "F", name: "F", w1: { label: "Fish", emoji: "🐟" }, w2: { label: "Frog", emoji: "🐸" } },
-      { sym: "G", name: "G", w1: { label: "Goat", emoji: "🐐" }, w2: { label: "Grapes", emoji: "🍇" } }, { sym: "H", name: "H", w1: { label: "Hat", emoji: "🎩" }, w2: { label: "Horse", emoji: "🐴" } },
-      { sym: "I", name: "I", w1: { label: "Ice cream", emoji: "🍦" }, w2: { label: "Igloo", emoji: "🧊" } }, { sym: "J", name: "J", w1: { label: "Jam", emoji: "🍓" }, w2: { label: "Jet", emoji: "✈️" } },
-      { sym: "K", name: "K", w1: { label: "Kite", emoji: "🪁" }, w2: { label: "Kangaroo", emoji: "🦘" } }, { sym: "L", name: "L", w1: { label: "Lion", emoji: "🦁" }, w2: { label: "Lemon", emoji: "🍋" } },
-      { sym: "M", name: "M", w1: { label: "Monkey", emoji: "🐵" }, w2: { label: "Moon", emoji: "🌙" } }, { sym: "N", name: "N", w1: { label: "Nest", emoji: "🪺" }, w2: { label: "Nose", emoji: "👃" } },
-      { sym: "O", name: "O", w1: { label: "Orange", emoji: "🍊" }, w2: { label: "Owl", emoji: "🦉" } }, { sym: "P", name: "P", w1: { label: "Panda", emoji: "🐼" }, w2: { label: "Pen", emoji: "🖊️" } },
-      { sym: "Q", name: "Q", w1: { label: "Queen", emoji: "👑" }, w2: { label: "Quilt", emoji: "🛏️" } }, { sym: "R", name: "R", w1: { label: "Rabbit", emoji: "🐰" }, w2: { label: "Rainbow", emoji: "🌈" } },
-      { sym: "S", name: "S", w1: { label: "Sun", emoji: "☀️" }, w2: { label: "Star", emoji: "⭐" } }, { sym: "T", name: "T", w1: { label: "Tree", emoji: "🌳" }, w2: { label: "Tiger", emoji: "🐯" } },
-      { sym: "U", name: "U", w1: { label: "Umbrella", emoji: "☂️" }, w2: { label: "Unicorn", emoji: "🦄" } }, { sym: "V", name: "V", w1: { label: "Van", emoji: "🚐" }, w2: { label: "Violin", emoji: "🎻" } },
-      { sym: "W", name: "W", w1: { label: "Whale", emoji: "🐋" }, w2: { label: "Wolf", emoji: "🐺" } }, { sym: "X", name: "X", w1: { label: "Xylophone", emoji: "🎶" }, w2: { label: "X-ray", emoji: "🦴" } },
-      { sym: "Y", name: "Y", w1: { label: "Yak", emoji: "🐂" }, w2: { label: "Yacht", emoji: "⛵" } }, { sym: "Z", name: "Z", w1: { label: "Zebra", emoji: "🦓" }, w2: { label: "Zoo", emoji: "🦁" } }
-    ];
-
-    const DE_LETTERS = [
-      ...EN_LETTERS,
-      { sym: "Ä", name: "Ä", w1: { label: "Äpfel", emoji: "🍎" }, w2: { label: "Ähre", emoji: "🌾" } },
-      { sym: "Ö", name: "Ö", w1: { label: "Öl", emoji: "🫒" }, w2: { label: "Öse", emoji: "🪡" } },
-      { sym: "Ü", name: "Ü", w1: { label: "Überraschung", emoji: "🎁" }, w2: { label: "Übung", emoji: "✏️" } },
-      { sym: "ß", name: "Eszett", w1: { label: "Straße", emoji: "🛣️" }, w2: { label: "Groß", emoji: "📏" } }
-    ];
-
-    const FR_LETTERS = [
-      ...EN_LETTERS,
-      { sym: "É", name: "É", w1: { label: "École", emoji: "🏫" }, w2: { label: "Étoile", emoji: "⭐" } },
-      { sym: "Ç", name: "Ç", w1: { label: "Garçon", emoji: "👦" }, w2: { label: "Façade", emoji: "🏠" } }
-    ];
-
-    const AR_ONES = ["", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة"];
-    const AR_TEENS = ["عشرة", "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
-    const AR_TENS = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
-    const AR_HUNDREDS = ["", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة"];
-    const AR_THOUSANDS = ["", "ألف", "ألفان", "ثلاثة آلاف", "أربعة آلاف", "خمسة آلاف"];
-    function numberToArabicWords(n) {
-      if (n === 5000) return "خمسة آلاف";
-      const parts = [], th = Math.floor(n / 1000), remTh = n % 1000;
-      if (th > 0) parts.push(AR_THOUSANDS[th]);
-      const hu = Math.floor(remTh / 100), remHu = remTh % 100;
-      if (hu > 0) parts.push(AR_HUNDREDS[hu]);
-      if (remHu >= 10 && remHu <= 19) parts.push(AR_TEENS[remHu - 10]);
-      else { if (remHu % 10 > 0) parts.push(AR_ONES[remHu % 10]); if (Math.floor(remHu / 10) > 0) parts.push(AR_TENS[Math.floor(remHu / 10)]); }
-      return parts.join(" و ");
-    }
-    const EN_ONES = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
-    const EN_TEENS = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
-    const EN_TENS = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
-    function numberToEnglishWords(n) {
-      if (n === 5000) return "Five Thousand";
-      const parts = [], th = Math.floor(n / 1000), remTh = n % 1000;
-      if (th > 0) parts.push(`${EN_ONES[th]} Thousand`);
-      const hu = Math.floor(remTh / 100), remHu = remTh % 100;
-      if (hu > 0) parts.push(`${EN_ONES[hu]} Hundred`);
-      if (remHu >= 10 && remHu <= 19) parts.push(EN_TEENS[remHu - 10]);
-      else { if (Math.floor(remHu / 10) > 0) parts.push(EN_TENS[Math.floor(remHu / 10)]); if (remHu % 10 > 0) parts.push(EN_ONES[remHu % 10]); }
-      return parts.join(" ");
-    }
-    function toArabicIndicDigits(n) { return String(n).replace(/\d/g, (d) => "٠١٢٣٤٥٦٧٨٩"[Number(d)]); }
-
-    const LEVEL_3_QA = [
-      { id: "q_name", topic: "الاسم", emoji: "👋", question: "ما اسمك؟", sampleAnswers: [{ short: "آدم", fullSentence: "أنا اسمي آدم." }, { short: "سارة", fullSentence: "أنا اسمي سارة." }], buildReply(c) { return /اسمي/.test(c) ? c : `أنا اسمي ${c}.`; } },
-      { id: "q_age", topic: "العمر", emoji: "🎂", question: "كم عمرك؟", sampleAnswers: [{ short: "٥ سنين", fullSentence: "أنا عمري خمس سنوات." }, { short: "٦ سنين", fullSentence: "أنا عمري ست سنوات." }], buildReply(c) { return /عمري/.test(c) ? c : `أنا عمري ${c}.`; } },
-      { id: "q_color", topic: "اللون المفضل", emoji: "🎨", question: "ما لونك المفضل؟", sampleAnswers: [{ short: "الأزرق", fullSentence: "لوني المفضل هو الأزرق." }, { short: "الوردي", fullSentence: "لوني المفضل هو الوردي." }], buildReply(c) { return /لون/.test(c) ? c : `لوني المفضل هو ${c}.`; } },
-      { id: "q_toy", topic: "اللعبة المفضلة", emoji: "🧸", question: "ما لعبتك المفضلة؟", sampleAnswers: [{ short: "الكرة", fullSentence: "لعبتي المفضلة هي الكرة." }, { short: "المكعبات", fullSentence: "لعبتي المفضلة هي المكعبات." }], buildReply(c) { return /لعبتي/.test(c) ? c : `لعبتي المفضلة هي ${c}.`; } }
-    ];
-
-    const MULTI_INTRO_TOPICS = [
-      { id: "name", emoji: "👋", ar: { q: "ما اسمك؟", p: "ما اسمك", opts: [{ l: "آدم", s: "أنا اسمي آدم." }, { l: "سارة", s: "أنا اسمي سارة." }] }, en: { q: "What is your name?", p: "وات إز يور نيم", opts: [{ l: "Adam", s: "My name is Adam." }, { l: "Sara", s: "My name is Sara." }] }, de: { q: "Wie heißt du?", p: "في هايسْت دو", opts: [{ l: "Adam", s: "Ich heiße Adam." }, { l: "Sara", s: "Ich heiße Sara." }] }, fr: { q: "Comment tu t'appelles ?", p: "كومون تو تابيل", opts: [{ l: "Adam", s: "Je m'appelle Adam." }, { l: "Sara", s: "Je m'appelle Sara." }] } },
-      { id: "age", emoji: "🎂", ar: { q: "كم عمرك؟", p: "كم عمرك", opts: [{ l: "٥ سنوات", s: "عمري خمس سنوات." }, { l: "٦ سنوات", s: "عمري ست سنوات." }] }, en: { q: "How old are you?", p: "هاو أولد آر يو", opts: [{ l: "5", s: "I am five years old." }, { l: "6", s: "I am six years old." }] }, de: { q: "Wie alt bist du?", p: "في ألت بيست دو", opts: [{ l: "5", s: "Ich bin fünf Jahre alt." }, { l: "6", s: "Ich bin sechs Jahre alt." }] }, fr: { q: "Quel âge as-tu ?", p: "كيل آج آ تو", opts: [{ l: "5", s: "J'ai cinq ans." }, { l: "6", s: "J'ai six ans." }] } },
-      { id: "hobbies", emoji: "🎨", ar: { q: "ما هي هواياتك؟", p: "ما هواياتك", opts: [{ l: "الرسم", s: "أحب الرسم والتلوين." }, { l: "القراءة", s: "أحب قراءة القصص." }] }, en: { q: "What are your hobbies?", p: "وات آر يور هوبيز", opts: [{ l: "Drawing", s: "My hobby is drawing." }, { l: "Reading", s: "My hobby is reading." }] }, de: { q: "Was sind deine Hobbys?", p: "فاس زينت داينه هوبيس", opts: [{ l: "Malen", s: "Mein Hobby ist Malen." }, { l: "Lesen", s: "Mein Hobby ist Lesen." }] }, fr: { q: "Quels sont tes loisirs ?", p: "كيل سون تي لوازير", opts: [{ l: "Dessiner", s: "J'aime dessiner." }, { l: "Lire", s: "J'aime lire." }] } },
-      { id: "color", emoji: "🌈", ar: { q: "ما لونك المفضل؟", p: "ما لونك المفضل", opts: [{ l: "الأزرق", s: "لوني المفضل الأزرق." }, { l: "الأخضر", s: "لوني المفضل الأخضر." }] }, en: { q: "What is your favorite color?", p: "وات إز يور فيفوريت كولر", opts: [{ l: "Blue", s: "My favorite color is blue." }, { l: "Green", s: "My favorite color is green." }] }, de: { q: "Was ist deine Lieblingsfarbe?", p: "فاس إست داينه ليب لينغس فاربه", opts: [{ l: "Blau", s: "Meine Lieblingsfarbe ist Blau." }, { l: "Grün", s: "Meine Lieblingsfarbe ist Grün." }] }, fr: { q: "Quelle est ta couleur préférée ?", p: "كيل إي تا كولور بريفيري", opts: [{ l: "Bleu", s: "Ma couleur préférée est le bleu." }, { l: "Vert", s: "Ma couleur préférée est le vert." }] } },
-      { id: "siblings", emoji: "👨‍👩‍👧‍👦", ar: { q: "كم أخ وأخت لديك؟", p: "كم أخ وأخت لديك", opts: [{ l: "أخ واحد", s: "لدي أخ واحد." }, { l: "أخت واحدة", s: "لدي أخت واحدة." }] }, en: { q: "How many brothers and sisters do you have?", p: "هاو ميني براذرز أند سيسترز", opts: [{ l: "1 brother", s: "I have one brother." }, { l: "1 sister", s: "I have one sister." }] }, de: { q: "Wie viele Geschwister hast du?", p: "في فيله غشفيستر هاست دو", opts: [{ l: "1 Bruder", s: "Ich habe einen Bruder." }, { l: "1 Schwester", s: "Ich habe eine Schwester." }] }, fr: { q: "Combien as-tu de frères et sœurs ?", p: "كومبيان آ تو دو فرير إي سور", opts: [{ l: "1 frère", s: "J'ai un frère." }, { l: "1 sœur", s: "J'ai une sœur." }] } },
-      { id: "job", emoji: "🩺", ar: { q: "ماذا تريد أن تكون؟", p: "ماذا تريد أن تكون", opts: [{ l: "دكتور", s: "أريد أن أكون دكتور." }, { l: "مهندس", s: "أريد أن أكون مهندس." }] }, en: { q: "What do you want to be?", p: "وات دو يو وونت تو بي", opts: [{ l: "Doctor", s: "I want to be a doctor." }, { l: "Engineer", s: "I want to be an engineer." }] }, de: { q: "Was möchtest du werden?", p: "فاس موشتست دو فيردن", opts: [{ l: "Arzt", s: "Ich möchte Arzt werden." }, { l: "Ingenieur", s: "Ich möchte Ingenieur werden." }] }, fr: { q: "Que veux-tu devenir ?", p: "كو فو تو دوفونير", opts: [{ l: "Médecin", s: "Je veux être médecin." }, { l: "Ingénieur", s: "Je veux être ingénieur." }] } },
-      { id: "toy", emoji: "🧸", ar: { q: "ما لعبتك المفضلة؟", p: "ما لعبتك المفضلة", opts: [{ l: "الكرة", s: "لعبتي المفضلة الكرة." }, { l: "السيارة", s: "لعبتي المفضلة السيارة." }] }, en: { q: "What is your favorite toy?", p: "وات إز يور فيفوريت توي", opts: [{ l: "Ball", s: "My favorite toy is a ball." }, { l: "Car", s: "My favorite toy is a car." }] }, de: { q: "Was ist dein Lieblingsspielzeug?", p: "فاس إست داين ليب لينغس شبيلتزويغ", opts: [{ l: "Ball", s: "Mein Lieblingsspielzeug ist der Ball." }, { l: "Auto", s: "Mein Lieblingsspielzeug ist das Auto." }] }, fr: { q: "Quel est ton jouet préféré ?", p: "كيل إي تون جويه بريفيري", opts: [{ l: "Ballon", s: "Mon jouet préféré est le ballon." }, { l: "Voiture", s: "Mon jouet préféré est la voiture." }] } },
-      { id: "dad", emoji: "👨", ar: { q: "ما اسم بابا؟", p: "ما اسم بابا", opts: [{ l: "محمد", s: "اسم بابا محمد." }, { l: "أحمد", s: "اسم بابا أحمد." }] }, en: { q: "What is your dad's name?", p: "وات إز يور دادز نيم", opts: [{ l: "Mohamed", s: "My dad's name is Mohamed." }, { l: "Ahmed", s: "My dad's name is Ahmed." }] }, de: { q: "Wie heißt dein Papa?", p: "في هايسْت داين بابا", opts: [{ l: "Mohamed", s: "Mein Papa heißt Mohamed." }, { l: "Ahmed", s: "Mein Papa heißt Ahmed." }] }, fr: { q: "Comment s'appelle ton papa ?", p: "كومون سابيل تون بابا", opts: [{ l: "Mohamed", s: "Mon papa s'appelle Mohamed." }, { l: "Ahmed", s: "Mon papa s'appelle Ahmed." }] } },
-      { id: "mom", emoji: "👩", ar: { q: "ما اسم ماما؟", p: "ما اسم ماما", opts: [{ l: "سلمى", s: "اسم ماما سلمى." }, { l: "نور", s: "اسم ماما نور." }] }, en: { q: "What is your mom's name?", p: "وات إز يور مامز نيم", opts: [{ l: "Salma", s: "My mom's name is Salma." }, { l: "Nour", s: "My mom's name is Nour." }] }, de: { q: "Wie heißt deine Mama?", p: "في هايسْت داينه ماما", opts: [{ l: "Salma", s: "Meine Mama heißt Salma." }, { l: "Nour", s: "Meine Mama heißt Nour." }] }, fr: { q: "Comment s'appelle ta maman ?", p: "كومون سابيل تا مامان", opts: [{ l: "Salma", s: "Ma maman s'appelle Salma." }, { l: "Nour", s: "Ma maman s'appelle Nour." }] } }
-    ];
-
-    const STORIES_DATA = {
-      ar: [
-        { id: "st_ar_1", emoji: "🐰", title: "الأرنب الصغير والمشاركة", body: "وجد أرنب صغير جزرتين في الحديقة، فشارك صديقه السنجاب وأكلا معاً بسعادة.", moral: "المشاركة تجعل القلوب سعيدة." },
-        { id: "st_ar_2", emoji: "🐜", title: "النملة النشيطة", body: "جمعت النملة طعامها في الصيف فكانت دافئة في الشتاء.", moral: "الاجتهاد يصنع النجاح." }
-      ],
-      en: [
-        { id: "st_en_1", emoji: "🐢", title: "The Kind Turtle", body: "Toby the turtle helped his friend find his ball under a green leaf.", moral: "Kindness brings great friends." },
-        { id: "st_en_2", emoji: "🌟", title: "The Brave Star", body: "A tiny star guided a sleepy bird safely home in the dark night.", moral: "Everyone can shine bright." }
-      ]
-    };
-
-    const STORAGE_KEY = "kids_ai_companion_5000_pro_v3";
-    let autoTimer = null, audioCtx = null, activeRecognition = null, isListening = false;
-    let currentSurahIdx = 0, quranMode = "teacher", quranRate = 1;
-    let introLang = "ar", introIdx = 0, introAnswers = {};
-    let paidAuthenticated = false, paidLang = "de", paidMode = "letters", paidIdx = 0, paidIntroIdx = 0;
-    let pendingIntroPaidLang = null;
-
-    let state = {
-      scene: "space", mode: "day", writingEnabled: false, soundEnabled: true, autoNext: true,
-      currentLevel: 1, subFilterL1: "ar_letters", subFilterL2: "ar_letters",
-      indices: { l1_ar_letters: 0, l1_en_letters: 0, l1_ar_numbers_5000: 0, l1_en_numbers_5000: 0, l2_ar_letters: 0, l2_en_letters: 0, l3: 0 },
-      completed: { l1: [], l2: [], l3: [] }, introAnswers: {}, suggestions: [],
-      placement: { step: 0, score: 0, lastSpoken: "", lastLang: "ar-SA" },
-      lastLearnSpoken: "", lastLearnLang: "ar-SA"
-    };
-
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const p = JSON.parse(saved);
-          state = { ...state, ...p, indices: { ...state.indices, ...(p.indices || {}) }, completed: { ...state.completed, ...(p.completed || {}) }, introAnswers: { ...state.introAnswers, ...(p.introAnswers || {}) }, suggestions: Array.isArray(p.suggestions) ? p.suggestions : [] };
-        }
-      } catch (e) {}
-      applyScene(state.scene); applyDayNightMode(state.mode); applyWritingMode(state.writingEnabled); applySoundMode(state.soundEnabled);
-      document.getElementById("autoNextCheckbox").checked = state.autoNext;
-      updateProgressSummary(); renderSuggestionsList(); initBot();
-    }
-    function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} updateProgressSummary(); }
-    function showToast(t) { const el = document.getElementById("toastMsg"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2500); }
+    function showToast(t) { const el = document.getElementById("toastMsg"); el.textContent = t; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 2400); }
     function copyText(txt, msg) { if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => showToast(msg)); else showToast(msg); }
-
-    function setScene(k) { if (!CARTOON_SCENES[k]) return; state.scene = k; applyScene(k); saveState(); }
-    function applyScene(k) {
-      const cfg = CARTOON_SCENES[k] || CARTOON_SCENES.space;
-      document.body.setAttribute("data-scene", k);
-      document.querySelectorAll("[data-scene-btn]").forEach((b) => b.classList.toggle("selected", b.getAttribute("data-scene-btn") === k));
-      document.getElementById("headerMascot").textContent = cfg.mascot; document.getElementById("welcomeAvatar").textContent = cfg.avatar;
-      const ca = document.getElementById("chatAiAvatar"); if (ca) ca.textContent = cfg.avatar;
-      const layer = document.getElementById("cartoonLayer");
-      if (layer) layer.innerHTML = cfg.stickers.map((s) => `<div class="cartoon-sticker" style="${[s.top ? `top:${s.top}` : "", s.bottom ? `bottom:${s.bottom}` : "", s.left ? `left:${s.left}` : "", s.right ? `right:${s.right}` : "", `animation-delay:${s.delay}`].filter(Boolean).join(";")}">${s.emoji}</div>`).join("");
-    }
-    function toggleDayNight() { state.mode = state.mode === "day" ? "night" : "day"; applyDayNightMode(state.mode); saveState(); }
-    function applyDayNightMode(m) { document.body.setAttribute("data-mode", m); document.getElementById("dayNightBtn").textContent = m === "day" ? "🌙 ليلي" : "☀️ نهاري"; }
-    function clearAutoTimer() { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } }
-    function scheduleAutoNext(ms = 2600) { clearAutoTimer(); if (state.autoNext) autoTimer = setTimeout(() => nextItem(), ms); }
-    function toggleAutoNext() { state.autoNext = document.getElementById("autoNextCheckbox").checked; if (!state.autoNext) clearAutoTimer(); saveState(); }
-    function applyWritingMode(en) { document.body.classList.toggle("show-writing", !!en); const b = document.getElementById("toggleWritingBtn"); if (b) b.textContent = en ? "ظاهرة" : "مخفية"; }
-    function toggleWriting() { state.writingEnabled = !state.writingEnabled; applyWritingMode(state.writingEnabled); saveState(); }
-    function applySoundMode(en) { const b = document.getElementById("toggleSoundBtn"); if (b) b.textContent = en ? "مفعّلة" : "متوقفة"; }
-    function toggleSoundEffects() { state.soundEnabled = !state.soundEnabled; applySoundMode(state.soundEnabled); saveState(); if (state.soundEnabled) playFeedbackTone("success"); }
-    function playFeedbackTone(type = "success") {
-      if (!state.soundEnabled) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
-        if (!audioCtx) audioCtx = new Ctx(); if (audioCtx.state === "suspended") audioCtx.resume();
-        const now = audioCtx.currentTime;
-        (type === "success" ? [523.25, 659.25, 783.99] : [330, 277.18]).forEach((f, i) => {
-          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
-          osc.type = type === "success" ? "triangle" : "sine"; osc.frequency.setValueAtTime(f, now + i * 0.11);
-          g.gain.setValueAtTime(0.001, now + i * 0.11); g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.11 + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.22);
-          osc.connect(g); g.connect(audioCtx.destination); osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.24);
-        });
-      } catch (e) {}
-    }
-
+    function setScene(k) { const cfg = CARTOON_SCENES[k] || CARTOON_SCENES.space; document.body.setAttribute("data-scene", k); document.querySelectorAll("[data-scene-btn]").forEach((b) => b.classList.toggle("selected", b.getAttribute("data-scene-btn") === k)); document.getElementById("headerMascot").textContent = cfg.mascot; document.getElementById("welcomeAvatar").textContent = cfg.avatar; }
+    function toggleDayNight() { const m = document.body.getAttribute("data-mode") === "day" ? "night" : "day"; document.body.setAttribute("data-mode", m); document.getElementById("dayNightBtn").textContent = m === "day" ? "🌙 ليلي" : "☀️ نهاري"; }
     function showScreen(id) {
-      clearAutoTimer(); stopSpeechRecognition();
+      stopSpeaking(); stopPaidSpeech();
       if (id !== "screen-quran") { const qa = document.getElementById("quranAudioPlayer"); if (qa) qa.pause(); }
       document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
       document.getElementById(id).classList.add("active");
     }
 
-    function speak(text, lang = "ar-SA") {
-      if (!text || !("speechSynthesis" in window)) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const map = { ar: "ar-SA", en: "en-US", de: "de-DE", fr: "fr-FR" };
-      u.lang = map[lang] || lang;
-      u.rate = u.lang.startsWith("ar") ? 0.94 : 0.88;
-      window.speechSynthesis.speak(u);
+    function setRepeatCount(n) {
+      repeatCount = n;
+      document.querySelectorAll(".repeat-btn").forEach((b) => b.classList.toggle("active", Number(b.getAttribute("data-rep")) === n));
+      showToast(`تم ضبط التكرار: ${n} ${n === 1 ? "مرة" : n === 2 ? "مرتين" : "مرات"}`);
     }
-    function stopSpeaking() { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 
-    /* ==================== QURAN + TEACHER ==================== */
-    function openQuranSection(mode = quranMode) {
-      stopSpeaking(); quranMode = mode; showScreen("screen-quran");
-      document.getElementById("qModeTeacher").classList.toggle("active", quranMode === "teacher");
-      document.getElementById("qModeListen").classList.toggle("active", quranMode === "listen");
-      renderSurahGrid(); playSurahByIndex(currentSurahIdx, false);
+    function stopSpeaking() {
+      speakToken++;
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
-    function setQuranMode(m) { quranMode = m; document.getElementById("qModeTeacher").classList.toggle("active", m === "teacher"); document.getElementById("qModeListen").classList.toggle("active", m === "listen"); updateQuranMeta(); }
-    function setQuranRate(r) {
-      quranRate = r;
-      const a = document.getElementById("quranAudioPlayer"); if (a) a.playbackRate = r;
-      document.querySelectorAll("#screen-quran .mini-chip").forEach((b) => b.classList.toggle("active", b.textContent === `${r}x`));
+
+    function speakRepeated(text, lang = "ar") {
+      if (!text || !("speechSynthesis" in window)) return;
+      stopSpeaking();
+      const myToken = speakToken;
+      const map = { ar: "ar-SA", en: "en-US", de: "de-DE", fr: "fr-FR" };
+      const fullLang = map[lang] || lang;
+      let left = repeatCount;
+
+      function sayOne() {
+        if (myToken !== speakToken || left <= 0) return;
+        left--;
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = fullLang;
+        u.rate = fullLang.startsWith("ar") ? 0.92 : 0.86;
+        u.onend = () => { if (myToken === speakToken && left > 0) setTimeout(sayOne, 450); };
+        window.speechSynthesis.speak(u);
+      }
+      sayOne();
     }
-    function updateQuranMeta() {
-      const s = JUZ_AMMA_SURAHS[currentSurahIdx];
-      document.getElementById("currentSurahMeta").textContent = `رقم ${toArabicIndicDigits(s.n)} • ${toArabicIndicDigits(s.a)} آية • ${quranMode === "teacher" ? "وضع المعلم (ترديد وتكرار)" : "استماع متصل"} • السرعة ${quranRate}x`;
+
+    /* ==================== FREE VOCABULARY (AR & EN) ==================== */
+    function openFreeVocab(lang = "ar", cat = "family") {
+      freeVocabLang = lang; freeVocabCat = cat;
+      showScreen("screen-vocab-free");
+      renderFreeVocabChips();
+      renderFreeVocabGrid();
     }
+    function setFreeVocabLang(lang) {
+      freeVocabLang = lang;
+      document.getElementById("fvLang-ar").classList.toggle("active", lang === "ar");
+      document.getElementById("fvLang-en").classList.toggle("active", lang === "en");
+      renderFreeVocabGrid();
+    }
+    function setFreeVocabCat(cat) {
+      freeVocabCat = cat;
+      renderFreeVocabChips();
+      renderFreeVocabGrid();
+    }
+    function renderFreeVocabChips() {
+      document.getElementById("freeVocabCatChips").innerHTML = VOCAB_CATEGORIES.map((c) =>
+        `<button type="button" class="filter-chip ${c.id === freeVocabCat ? 'active' : ''}" onclick="setFreeVocabCat('${c.id}')">${c.emoji} ${c.label}</button>`
+      ).join("");
+    }
+    function renderFreeVocabGrid() {
+      const list = VOCAB_DB[freeVocabCat] || [];
+      const showSent = document.getElementById("showSentenceModeFree").checked;
+      const isEn = freeVocabLang === "en";
+      document.getElementById("freeVocabCountPill").textContent = `${list.length} كلمة`;
+      document.getElementById("freeVocabGrid").innerHTML = list.map((it) => {
+        const w = isEn ? it.en : it.ar;
+        const s = isEn ? it.ens : it.ars;
+        const safeW = w.replace(/'/g, "\\'");
+        const safeS = s.replace(/'/g, "\\'");
+        const visual = it.c ? `<div class="color-swatch" style="background:${it.c};"></div>` : `<div class="vocab-emoji">${it.e}</div>`;
+        return `<div class="vocab-card">
+          ${visual}
+          <div class="vocab-word">${w}</div>
+          ${isEn ? `<div class="vocab-ar-hint">${it.ar}</div>` : ""}
+          ${showSent ? `<div class="vocab-sentence ${isEn ? 'ltr' : ''}">${s}</div>` : ""}
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:4px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeW}','${freeVocabLang}')">🔊 الكلمة (×${repeatCount})</button>
+            <button type="button" class="btn btn-accent" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeS}','${freeVocabLang}')">📖 الجملة</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    /* ==================== ARABIC TASHKEEL ==================== */
+    function openTashkeelSection() {
+      showScreen("screen-tashkeel");
+      renderTashkeelChips();
+      renderTashkeelGrid();
+    }
+    function selectTashkeelLetter(i) { tashkeelLetterIdx = i; renderTashkeelChips(); renderTashkeelGrid(); }
+    function renderTashkeelChips() {
+      document.getElementById("tashkeelLetterChips").innerHTML = AR_LETTERS_BASE.map((ch, i) =>
+        `<button type="button" class="filter-chip ${i === tashkeelLetterIdx ? 'active' : ''}" onclick="selectTashkeelLetter(${i})">${ch}</button>`
+      ).join("");
+    }
+    function renderTashkeelGrid() {
+      const ch = AR_LETTERS_BASE[tashkeelLetterIdx];
+      document.getElementById("tashkeelCardsGrid").innerHTML = TASHKEEL_MARKS.map((m) => {
+        const combo = ch + m.mark;
+        return `<div class="tashkeel-card" onclick="speakRepeated('${combo}','ar')">
+          <div class="tashkeel-char">${combo}</div>
+          <div class="tashkeel-label">${m.label}</div>
+        </div>`;
+      }).join("");
+    }
+
+    /* ==================== MATH ADDITION ==================== */
+    function openMathAddSection() { showScreen("screen-math-add"); nextMathQuestion(); }
+    function setMathMax(m) {
+      mathMax = m;
+      [10, 20, 50].forEach((x) => document.getElementById(`mathDiff-${x}`).classList.toggle("active", x === m));
+      nextMathQuestion();
+    }
+    function nextMathQuestion() {
+      const half = Math.max(1, Math.floor(mathMax / 2));
+      mathA = Math.floor(Math.random() * half) + 1;
+      mathB = Math.floor(Math.random() * half) + 1;
+      const ans = mathA + mathB;
+      document.getElementById("mathEquationText").textContent = `${mathA} + ${mathB} = ?`;
+      document.getElementById("mathVisualDots").textContent = (mathA <= 10 && mathB <= 10) ? `${"🍎".repeat(mathA)}  +  ${"🍊".repeat(mathB)}` : "";
+      document.getElementById("mathFeedback").textContent = "";
+      const opts = [ans];
+      while (opts.length < 4) {
+        const r = Math.max(1, ans + Math.floor(Math.random() * 7) - 3);
+        if (!opts.includes(r)) opts.push(r);
+      }
+      opts.sort(() => 0.5 - Math.random());
+      document.getElementById("mathOptionsRow").innerHTML = opts.map((o) =>
+        `<button type="button" class="choice-chip" onclick="checkMathAnswer(${o},${ans},this)">${o}</button>`
+      ).join("");
+    }
+    function checkMathAnswer(picked, ans, btn) {
+      if (picked === ans) {
+        btn.classList.add("correct");
+        mathScore++;
+        document.getElementById("mathScorePill").textContent = `النتيجة: ${mathScore}`;
+        document.getElementById("mathFeedback").textContent = "🎉 ممتاز يا بطل! إجابة صحيحة";
+        speakRepeated(`ممتاز! الإجابة ${ans}`, "ar");
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("mathFeedback").textContent = "حاول مرة أخرى!";
+        speakRepeated("حاول مرة أخرى", "ar");
+      }
+    }
+
+    /* ==================== QURAN ==================== */
+    function openQuranSection() { showScreen("screen-quran"); renderSurahGrid(); playSurahByIndex(currentSurahIdx, false); }
     function renderSurahGrid() {
-      document.getElementById("surahGrid").innerHTML = JUZ_AMMA_SURAHS.map((s, i) => `<button type="button" class="surah-btn ${i === currentSurahIdx ? 'active' : ''}" onclick="playSurahByIndex(${i}, true)"><span>${toArabicIndicDigits(s.n)}. ${s.name}</span><small>${toArabicIndicDigits(s.a)} آية</small></button>`).join("");
+      document.getElementById("surahGrid").innerHTML = JUZ_AMMA_SURAHS.map((s, i) => `<button type="button" class="surah-btn ${i === currentSurahIdx ? 'active' : ''}" onclick="playSurahByIndex(${i}, true)"><span>${s.n}. ${s.name}</span><small>${s.a} آية</small></button>`).join("");
     }
     function playSurahByIndex(idx, autoPlay = true) {
       currentSurahIdx = ((idx % JUZ_AMMA_SURAHS.length) + JUZ_AMMA_SURAHS.length) % JUZ_AMMA_SURAHS.length;
-      const s = JUZ_AMMA_SURAHS[currentSurahIdx], audio = document.getElementById("quranAudioPlayer");
-      audio.src = `https://server8.mp3quran.net/afs/${String(s.n).padStart(3, "0")}.mp3`;
-      audio.playbackRate = quranRate;
+      const s = JUZ_AMMA_SURAHS[currentSurahIdx], a = document.getElementById("quranAudioPlayer");
+      a.src = `https://server8.mp3quran.net/afs/${String(s.n).padStart(3, "0")}.mp3`;
       document.getElementById("currentSurahTitle").textContent = `سورة ${s.name}`;
-      updateQuranMeta();
-      audio.onended = () => { if (document.getElementById("quranAutoNext").checked) nextSurah(); };
-      renderSurahGrid(); if (autoPlay) audio.play().catch(() => {});
+      renderSurahGrid();
+      if (autoPlay) a.play().catch(() => {});
     }
     function repeatCurrentSurah() { const a = document.getElementById("quranAudioPlayer"); a.currentTime = 0; a.play().catch(() => {}); }
     function nextSurah() { playSurahByIndex(currentSurahIdx + 1, true); }
     function prevSurah() { playSurahByIndex(currentSurahIdx - 1, true); }
 
-    /* ==================== MULTI-LANGUAGE INTRO (AR & EN FREE, DE & FR PAID) ==================== */
-    function isPaidIntroLang(lang) { return lang === "de" || lang === "fr"; }
-
-    function openMultiIntroSection() {
-      stopSpeaking();
-      if (isPaidIntroLang(introLang) && !paidAuthenticated) introLang = "ar";
-      showScreen("screen-multi-intro");
-      setIntroLang(introLang);
-    }
-
-    function setIntroLang(lang) {
-      if (isPaidIntroLang(lang) && !paidAuthenticated) {
-        pendingIntroPaidLang = lang;
-        openPaidLanguagesGate();
-        return;
-      }
-      introLang = lang;
-      introIdx = 0;
-      ["ar", "en", "de", "fr"].forEach((k) => document.getElementById(`introLang-${k}`).classList.toggle("active", k === lang));
-      renderMultiIntroStage();
-    }
-
-    function renderMultiIntroStage() {
-      if (isPaidIntroLang(introLang) && !paidAuthenticated) {
-        introLang = "ar";
-        ["ar", "en", "de", "fr"].forEach((k) => document.getElementById(`introLang-${k}`).classList.toggle("active", k === "ar"));
-      }
-      const topic = MULTI_INTRO_TOPICS[introIdx], data = topic[introLang], isLtr = introLang !== "ar";
-      document.getElementById("introCounter").textContent = `${toArabicIndicDigits(introIdx + 1)} / ${toArabicIndicDigits(MULTI_INTRO_TOPICS.length)}`;
-      const saved = introAnswers[`${introLang}_${topic.id}`];
-      const story = MULTI_INTRO_TOPICS.map((t) => introAnswers[`${introLang}_${t.id}`]).filter(Boolean).join(" ");
-      speak(data.q, introLang);
-
-      document.getElementById("multiIntroStage").innerHTML = `
-        <div class="chat-feed"><div class="chat-bubble ai-bubble" style="${isLtr ? 'direction:ltr;text-align:left;' : ''}"><div class="bubble-avatar">🤖</div><div class="bubble-content" style="${isLtr ? 'text-align:left;' : ''}"><div class="bubble-tag">نطق بسيط: ${data.p}</div><div class="ai-speech-text">${data.q}</div></div><button type="button" class="btn btn-soft" onclick="speak('${data.q.replace(/'/g, "\\'")}','${introLang}')">🔊</button></div></div>
-        <div class="big-symbol-card" style="min-height:105px;"><div style="font-size:2.9rem;">${topic.emoji}</div></div>
-        <div class="self-intro-panel ${isLtr ? 'ltr' : ''}">
-          <div class="quick-replies-row">${data.opts.map((o, i) => `<button type="button" class="reply-pill" onclick="pickIntroOption(${i})">💬 ${o.l}</button>`).join("")}</div>
-          <div class="dialogue-log"><strong>الجملة:</strong> ${saved || "اختر إجابة لسماع النطق وتكوين القصة"}</div>
-          <div class="story-box"><strong>قصتي:</strong> <span style="color:var(--muted);">${story || "أجب عن الأسئلة لتكوين قصتك."}</span></div>
-        </div>
-      `;
-    }
-    function pickIntroOption(i) {
-      if (isPaidIntroLang(introLang) && !paidAuthenticated) { pendingIntroPaidLang = introLang; openPaidLanguagesGate(); return; }
-      const topic = MULTI_INTRO_TOPICS[introIdx], opt = topic[introLang].opts[i];
-      introAnswers[`${introLang}_${topic.id}`] = opt.s; playFeedbackTone("success"); speak(opt.s, introLang); renderMultiIntroStage();
-    }
-    function nextIntroTopic() { introIdx = (introIdx + 1) % MULTI_INTRO_TOPICS.length; renderMultiIntroStage(); }
-    function prevIntroTopic() { introIdx = (introIdx - 1 + MULTI_INTRO_TOPICS.length) % MULTI_INTRO_TOPICS.length; renderMultiIntroStage(); }
-    function speakIntroFullStory() {
-      if (isPaidIntroLang(introLang) && !paidAuthenticated) { pendingIntroPaidLang = introLang; openPaidLanguagesGate(); return; }
-      const s = MULTI_INTRO_TOPICS.map((t) => introAnswers[`${introLang}_${t.id}`]).filter(Boolean).join(" ");
-      speak(s || "أجب عن سؤال أولاً", introLang);
-    }
-
     /* ==================== PAID LANGUAGES (DE & FR) ==================== */
     function openPaidLanguagesGate() {
-      if (paidAuthenticated) { finishPaidUnlock(); return; }
-      document.getElementById("paidUserInput").value = ""; document.getElementById("paidPassInput").value = ""; document.getElementById("paidLoginError").textContent = "";
+      if (paidAuthenticated) { showScreen("screen-paid-langs"); renderPaidVocabGrid(); return; }
+      document.getElementById("paidUserInput").value = "";
+      document.getElementById("paidPassInput").value = "";
+      document.getElementById("paidLoginError").textContent = "";
       document.getElementById("paidLoginModal").classList.add("open");
     }
-    function closePaidLoginModal() { pendingIntroPaidLang = null; document.getElementById("paidLoginModal").classList.remove("open"); }
-    function finishPaidUnlock() {
-      if (pendingIntroPaidLang) {
-        const targetLang = pendingIntroPaidLang;
-        pendingIntroPaidLang = null;
-        introLang = targetLang;
-        showScreen("screen-multi-intro");
-        setIntroLang(targetLang);
-        return;
-      }
-      showScreen("screen-paid-langs");
-      renderPaidStage();
-    }
+    function closePaidLoginModal() { document.getElementById("paidLoginModal").classList.remove("open"); }
     function verifyPaidLogin() {
-      const u = (document.getElementById("paidUserInput").value || "").trim(), p = (document.getElementById("paidPassInput").value || "").trim();
+      const u = (document.getElementById("paidUserInput").value || "").trim();
+      const p = (document.getElementById("paidPassInput").value || "").trim();
       if (u === "kids" && p === "208523") {
         paidAuthenticated = true;
         document.getElementById("paidLoginModal").classList.remove("open");
         showToast("تم فتح قسم الألمانية والفرنسية بنجاح");
-        finishPaidUnlock();
+        showScreen("screen-paid-langs");
+        renderPaidVocabGrid();
       } else {
         document.getElementById("paidLoginError").textContent = "بيانات الدخول غير صحيحة. تأكد من اسم المستخدم وكلمة المرور.";
       }
     }
-    function unlockPaidFromParent() { paidAuthenticated = true; closeParentGate(); finishPaidUnlock(); }
-    function logoutPaidLangs() { paidAuthenticated = false; pendingIntroPaidLang = null; if (isPaidIntroLang(introLang)) introLang = "ar"; showScreen("screen-welcome"); showToast("تم تسجيل الخروج من القسم المدفوع"); }
-    function setPaidLang(l) { paidLang = l; paidIdx = 0; paidIntroIdx = 0; renderPaidStage(); }
-    function setPaidMode(m) { paidMode = m; paidIdx = 0; paidIntroIdx = 0; renderPaidStage(); }
-    function nextPaidItem() {
-      if (paidMode === "intro") paidIntroIdx = (paidIntroIdx + 1) % MULTI_INTRO_TOPICS.length;
-      else paidIdx += 1;
-      renderPaidStage();
+    function logoutPaidLangs() { paidAuthenticated = false; stopPaidSpeech(); showScreen("screen-welcome"); showToast("تم تسجيل الخروج"); }
+    function setPaidLang(l) {
+      paidLang = l;
+      document.getElementById("paidLangDeBtn").classList.toggle("active", l === "de");
+      document.getElementById("paidLangFrBtn").classList.toggle("active", l === "fr");
+      document.getElementById("paidChildLangTag").textContent = l.toUpperCase();
+      renderPaidVocabGrid();
     }
-    function prevPaidItem() {
-      if (paidMode === "intro") paidIntroIdx = (paidIntroIdx - 1 + MULTI_INTRO_TOPICS.length) % MULTI_INTRO_TOPICS.length;
-      else paidIdx = Math.max(0, paidIdx - 1);
-      renderPaidStage();
+    function setPaidCat(c) {
+      paidCat = c;
+      document.querySelectorAll("#paidModeChips .filter-chip").forEach((b) => b.classList.toggle("active", b.id === `paidCat-${c}`));
+      renderPaidVocabGrid();
     }
-
-    function pickPaidIntroOption(i) {
-      const topic = MULTI_INTRO_TOPICS[paidIntroIdx], opt = topic[paidLang].opts[i];
-      introAnswers[`${paidLang}_${topic.id}`] = opt.s;
-      playFeedbackTone("success");
-      speak(opt.s, paidLang);
-      renderPaidStage();
-    }
-
-    function renderPaidStage() {
-      document.getElementById("paidLangDeBtn").classList.toggle("active", paidLang === "de");
-      document.getElementById("paidLangFrBtn").classList.toggle("active", paidLang === "fr");
-      document.getElementById("paidModeLetters").classList.toggle("active", paidMode === "letters");
-      document.getElementById("paidModeNumbers").classList.toggle("active", paidMode === "numbers");
-      document.getElementById("paidModeTwo").classList.toggle("active", paidMode === "two");
-      document.getElementById("paidModeIntro").classList.toggle("active", paidMode === "intro");
-      const letters = paidLang === "de" ? DE_LETTERS : FR_LETTERS, stage = document.getElementById("paidLangStage"), counter = document.getElementById("paidCounterPill");
-
-      if (paidMode === "intro") {
-        const topic = MULTI_INTRO_TOPICS[paidIntroIdx], data = topic[paidLang];
-        const saved = introAnswers[`${paidLang}_${topic.id}`];
-        const story = MULTI_INTRO_TOPICS.map((t) => introAnswers[`${paidLang}_${t.id}`]).filter(Boolean).join(" ");
-        counter.textContent = `${paidIntroIdx + 1} / ${MULTI_INTRO_TOPICS.length}`;
-        speak(data.q, paidLang);
-        stage.innerHTML = `
-          <div class="chat-feed"><div class="chat-bubble ai-bubble" style="direction:ltr;text-align:left;"><div class="bubble-avatar">🤖</div><div class="bubble-content" style="text-align:left;"><div class="bubble-tag">نطق بسيط: ${data.p}</div><div class="ai-speech-text">${data.q}</div></div><button type="button" class="btn btn-soft" onclick="speak('${data.q.replace(/'/g, "\\'")}','${paidLang}')">🔊</button></div></div>
-          <div class="big-symbol-card" style="min-height:105px;"><div style="font-size:2.9rem;">${topic.emoji}</div></div>
-          <div class="self-intro-panel ltr">
-            <div class="quick-replies-row">${data.opts.map((o, i) => `<button type="button" class="reply-pill" onclick="pickPaidIntroOption(${i})">💬 ${o.l}</button>`).join("")}</div>
-            <div class="dialogue-log"><strong>الجملة:</strong> ${saved || "اختر إجابة لسماع النطق وتكوين القصة"}</div>
-            <div class="story-box"><strong>قصتي:</strong> <span style="color:var(--muted);">${story || "أجب عن الأسئلة لتكوين قصتك."}</span></div>
-          </div>
-        `;
-      } else if (paidMode === "numbers") {
-        const n = (paidIdx % 100) + 1; counter.textContent = `${n} / 100`; speak(String(n), paidLang);
-        stage.innerHTML = `<div class="big-symbol-card" onclick="speak('${n}','${paidLang}')"><div class="big-symbol">${n}</div><div class="optional-text">اضغط للنطق</div></div>`;
-      } else if (paidMode === "two") {
-        const it = letters[paidIdx % letters.length]; counter.textContent = `${(paidIdx % letters.length) + 1} / ${letters.length}`; speak(`${it.sym}. ${it.w1.label}. ${it.w2.label}`, paidLang);
-        stage.innerHTML = `<div class="big-symbol-card" style="min-height:105px;"><div class="big-symbol" style="font-size:2.5rem;">${it.sym}</div></div><div class="two-words-grid"><div class="word-card" onclick="speak('${it.w1.label}','${paidLang}')"><span class="word-emoji">${it.w1.emoji}</span><div class="word-label">${it.w1.label}</div></div><div class="word-card" onclick="speak('${it.w2.label}','${paidLang}')"><span class="word-emoji">${it.w2.emoji}</span><div class="word-label">${it.w2.label}</div></div></div>`;
+    function renderPaidVocabGrid() {
+      const isDe = paidLang === "de";
+      let list = [];
+      if (paidCat === "sentences") {
+        Object.keys(VOCAB_DB).forEach((k) => { list = list.concat(VOCAB_DB[k]); });
       } else {
-        const it = letters[paidIdx % letters.length]; counter.textContent = `${(paidIdx % letters.length) + 1} / ${letters.length}`; speak(it.name, paidLang);
-        stage.innerHTML = `<div class="big-symbol-card" onclick="speak('${it.name}','${paidLang}')"><div class="big-symbol">${it.sym}</div><div class="optional-text">${it.name}</div></div>`;
+        list = VOCAB_DB[paidCat] || [];
       }
+      document.getElementById("paidVocabGrid").innerHTML = list.map((it) => {
+        const w = isDe ? it.de : it.fr;
+        const s = isDe ? it.des : it.frs;
+        const safeW = w.replace(/'/g, "\\'");
+        const safeS = s.replace(/'/g, "\\'");
+        const visual = it.c ? `<div class="color-swatch" style="background:${it.c};"></div>` : `<div class="vocab-emoji">${it.e}</div>`;
+        return `<div class="vocab-card">
+          ${visual}
+          <div class="vocab-word" style="direction:ltr;">${w}</div>
+          <div class="vocab-ar-hint">${it.ar}</div>
+          <div class="vocab-sentence ltr">${s}</div>
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:4px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeW}','${paidLang}')">🔊 الكلمة (×${repeatCount})</button>
+            <button type="button" class="btn btn-purple" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeS}','${paidLang}')">📖 الجملة</button>
+          </div>
+        </div>`;
+      }).join("");
     }
 
-    /* ==================== STORIES & SUGGESTIONS ==================== */
-    function openStoriesSection(lang = "ar") { stopSpeaking(); showScreen("screen-stories"); renderStories(lang); }
-    function renderStories(lang) {
-      document.getElementById("storiesArBtn").classList.toggle("active", lang === "ar"); document.getElementById("storiesEnBtn").classList.toggle("active", lang === "en");
-      const list = STORIES_DATA[lang] || STORIES_DATA.ar, isEn = lang === "en";
-      document.getElementById("storiesList").innerHTML = list.map((st) => `<div class="story-card ${isEn ? 'ltr' : ''}"><div class="story-header"><div class="story-title">${st.emoji} ${st.title}</div><button type="button" class="btn btn-primary" style="min-height:36px;padding:5px 12px;font-size:0.84rem;" onclick="speakStory('${lang}','${st.id}')">${isEn ? '🔊 Listen' : '🔊 اسمع الحدوتة'}</button></div><div class="story-body">${st.body}</div><div class="story-moral">✨ ${st.moral}</div></div>`).join("");
+    function submitPaidChildText() {
+      const inp = document.getElementById("paidChildInput");
+      const val = (inp.value || "").trim();
+      if (!val) return;
+      inp.value = "";
+      document.getElementById("paidChildText").textContent = val;
+      document.getElementById("paidChildBubble").style.display = "flex";
+      speakRepeated(val, paidLang);
     }
-    function speakStory(lang, id) { const st = (STORIES_DATA[lang] || []).find((x) => x.id === id); if (st) speak(`${st.title}. ${st.body}`, lang); }
-
-    function saveAndSendSuggestion(openWa) {
-      const name = (document.getElementById("suggestionNameInput").value || "ولي أمر").trim(), text = (document.getElementById("suggestionTextInput").value || "").trim();
-      if (!text) { showToast("اكتب مقترحك أولاً"); return; }
-      state.suggestions.unshift({ name, text, date: new Date().toLocaleDateString("ar-EG") }); saveState(); renderSuggestionsList();
-      document.getElementById("suggestionTextInput").value = ""; showToast("تم حفظ مقترحك بنجاح");
-      if (openWa) window.open(`https://wa.me/201141754681?text=${encodeURIComponent(`مقترح جديد من (${name}): ${text}`)}`, "_blank");
+    function stopPaidSpeech() {
+      if (paidRec) { try { paidRec.abort(); } catch (e) {} paidRec = null; }
+      paidListening = false;
+      const b = document.getElementById("paidMicBtn");
+      if (b) b.textContent = "🎤 تحدث";
     }
-    function renderSuggestionsList() {
-      const el = document.getElementById("savedSuggestionsList"); if (!el) return;
-      if (!state.suggestions.length) { el.textContent = "لا توجد مقترحات محفوظة بعد."; return; }
-      el.innerHTML = "<strong>المقترحات المحفوظة:</strong>" + state.suggestions.slice(0, 5).map((s) => `<div>• ${s.name}: ${s.text} <small>(${s.date})</small></div>`).join("");
-    }
-
-    /* ==================== ORIGINAL LEARN LOGIC ==================== */
-    function showChildBubble(t) { const b = document.getElementById("childReplyBubble"), el = document.getElementById("childBubbleText"); if (!b || !el) return; if (!t) { b.style.display = "none"; return; } el.textContent = t; b.style.display = "flex"; }
-    function setAiMessage(msg, tag = "صديقي الذكي", lang = "ar-SA") { document.getElementById("learnSpeechText").textContent = msg; document.getElementById("chatStatusTag").textContent = tag; state.lastLearnSpoken = msg; state.lastLearnLang = lang; speak(msg, lang); }
-    function updateProgressSummary() { const done = state.completed.l1.length + state.completed.l2.length + state.completed.l3.length; document.getElementById("progressSummaryText").textContent = `${CARTOON_SCENES[state.scene]?.label || "الفضاء"} • المستوى ${state.currentLevel} • إنجازات: ${done}`; }
-    function updateProgressBar(ctx) { const done = state.completed[ctx.bucket].length, denom = ctx.total <= 30 ? ctx.total : 100, pct = Math.min(100, Math.round((done / denom) * 100)); document.getElementById("progressLabelText").textContent = `إنجازات القسم (${done} منجز)`; document.getElementById("progressPercentText").textContent = `${toArabicIndicDigits(pct)}٪`; document.getElementById("progressFillBar").style.width = `${pct}%`; }
-    function startPlacementTest() { state.placement = { step: 1, score: 0, lastSpoken: "", lastLang: "ar-SA" }; showScreen("screen-placement"); renderPlacementStep(); }
-    function renderPlacementStep() {
-      const step = state.placement.step, badge = document.getElementById("placementStepBadge"), promptEl = document.getElementById("placementPromptText"), optEl = document.getElementById("placementOptionalText"), visualEl = document.getElementById("placementVisualArea"), actionsEl = document.getElementById("placementActionsArea");
-      if (step === 1) { badge.textContent = "الاختبار السريع • خطوة ١ من ٣"; const m = "بص في الصورة... ده حرف إيه؟"; promptEl.textContent = m; optEl.textContent = "ألف"; speak(m, "ar-SA"); visualEl.innerHTML = `<div class="big-symbol-card" onclick="speak('ألف','ar-SA')"><div class="big-symbol">أ</div></div>`; actionsEl.innerHTML = `<button type="button" class="btn btn-success" onclick="recordPlacementAnswer(2)">أجبت صح</button><button type="button" class="btn btn-soft" onclick="recordPlacementAnswer(0)">مش عارف</button>`; }
-      else if (step === 2) { badge.textContent = "الاختبار السريع • خطوة ٢ من ٣"; const m = "اختار صورة لحرف الباء"; promptEl.textContent = m; speak(m, "ar-SA"); visualEl.innerHTML = `<div class="two-words-grid"><div class="word-card" onclick="recordPlacementAnswer(2)"><span class="word-emoji">🦆</span><div class="word-label optional-text">بَطّة</div></div><div class="word-card" onclick="recordPlacementAnswer(2)"><span class="word-emoji">🍉</span><div class="word-label optional-text">بِطّيخ</div></div></div>`; actionsEl.innerHTML = `<button type="button" class="btn btn-soft" onclick="recordPlacementAnswer(0)">مش عارف</button>`; }
-      else { badge.textContent = "الاختبار السريع • خطوة ٣ من ٣"; const m = "احكي عن نفسك باختصار"; promptEl.textContent = m; speak(m, "ar-SA"); visualEl.innerHTML = `<div class="big-symbol-card"><div style="font-size:3rem;">💬</div></div>`; actionsEl.innerHTML = `<button type="button" class="btn btn-success" onclick="recordPlacementAnswer(2)">جاوبت</button><button type="button" class="btn btn-soft" onclick="recordPlacementAnswer(0)">صمت</button>`; }
-    }
-    function recordPlacementAnswer(pts) { playFeedbackTone("success"); state.placement.score += pts; if (state.placement.step < 3) { state.placement.step += 1; renderPlacementStep(); } else { const lvl = state.placement.score >= 5 ? 3 : state.placement.score >= 3 ? 2 : 1; state.currentLevel = lvl; saveState(); goToLevel(lvl); } }
-    function speakCurrentPlacement() { speak(state.placement.lastSpoken, state.placement.lastLang); }
-    function goToLevel(lvl) { clearAutoTimer(); stopSpeechRecognition(); state.currentLevel = lvl; saveState(); showScreen("screen-learn"); document.getElementById("tab-l1").classList.toggle("active", lvl === 1); document.getElementById("tab-l2").classList.toggle("active", lvl === 2); document.getElementById("tab-l3").classList.toggle("active", lvl === 3); renderSubFilterBar(); renderCurrentLearnStage(); }
-    function setSubFilter(k) { clearAutoTimer(); stopSpeechRecognition(); if (state.currentLevel === 1) state.subFilterL1 = k; else if (state.currentLevel === 2) state.subFilterL2 = k; saveState(); renderSubFilterBar(); renderCurrentLearnStage(); }
-    function renderSubFilterBar() {
-      const chips = document.getElementById("subFilterChips"), jumpBar = document.getElementById("numberJumpBar");
-      if (state.currentLevel === 1) { const f = state.subFilterL1; chips.innerHTML = `<button type="button" class="filter-chip ${f === 'ar_letters' ? 'active' : ''}" onclick="setSubFilter('ar_letters')">عربي (٢٨)</button><button type="button" class="filter-chip ${f === 'en_letters' ? 'active' : ''}" onclick="setSubFilter('en_letters')">English (26)</button><button type="button" class="filter-chip ${f === 'ar_numbers_5000' ? 'active' : ''}" onclick="setSubFilter('ar_numbers_5000')">أرقام ١–٥٠٠٠</button><button type="button" class="filter-chip ${f === 'en_numbers_5000' ? 'active' : ''}" onclick="setSubFilter('en_numbers_5000')">Numbers 1–5000</button>`; jumpBar.classList.toggle("show", f.includes("numbers_5000")); }
-      else if (state.currentLevel === 2) { jumpBar.classList.remove("show"); const f = state.subFilterL2; chips.innerHTML = `<button type="button" class="filter-chip ${f === 'ar_letters' ? 'active' : ''}" onclick="setSubFilter('ar_letters')">كلمتان عربي</button><button type="button" class="filter-chip ${f === 'en_letters' ? 'active' : ''}" onclick="setSubFilter('en_letters')">Two Words EN</button>`; }
-      else { jumpBar.classList.remove("show"); chips.innerHTML = `<span class="status-pill">تعريف النفس بالعربي</span>`; }
-    }
-    function jumpToNumberValue() { const v = parseInt(document.getElementById("jumpNumberInput").value, 10); if (isNaN(v) || v < 1 || v > 5000) return; state.indices[state.subFilterL1] = v - 1; saveState(); renderCurrentLearnStage(); }
-    function triggerQuickChallenge() { const ctx = getActiveContext(); state.indices[ctx.key] = Math.floor(Math.random() * ctx.total); saveState(); renderCurrentLearnStage(); setAiMessage("⚡ تحدّي سريع!", "صديقي الذكي", "ar-SA"); }
-    function getNumberItem(n, mode) { const arW = numberToArabicWords(n), enW = numberToEnglishWords(n), arD = toArabicIndicDigits(n), enD = String(n); return mode === "ar_num_5000" ? { sym: arD, name: arW, spokenName: arW, spokenLang: "ar-SA", secondary: `${enD} (${enW})`, id: `num_ar_${n}` } : { sym: enD, name: enW, spokenName: enW, spokenLang: "en-US", secondary: `${arD} (${arW})`, id: `num_en_${n}` }; }
-    function getActiveContext() {
-      const lvl = state.currentLevel;
-      if (lvl === 1) { const f = state.subFilterL1; if (f === "ar_letters") { const i = state.indices.l1_ar_letters % AR_LETTERS.length; return { mode: "ar_letter", total: AR_LETTERS.length, idx: i, item: AR_LETTERS[i], key: "l1_ar_letters", bucket: "l1" }; } if (f === "en_letters") { const i = state.indices.l1_en_letters % EN_LETTERS.length; return { mode: "en_letter", total: EN_LETTERS.length, idx: i, item: EN_LETTERS[i], key: "l1_en_letters", bucket: "l1" }; } if (f === "ar_numbers_5000") { const i = state.indices.l1_ar_numbers_5000 % 5000; return { mode: "ar_num_5000", total: 5000, idx: i, item: getNumberItem(i + 1, "ar_num_5000"), key: "l1_ar_numbers_5000", bucket: "l1" }; } const i = state.indices.l1_en_numbers_5000 % 5000; return { mode: "en_num_5000", total: 5000, idx: i, item: getNumberItem(i + 1, "en_num_5000"), key: "l1_en_numbers_5000", bucket: "l1" }; }
-      if (lvl === 2) { const f = state.subFilterL2; if (f === "ar_letters") { const i = state.indices.l2_ar_letters % AR_LETTERS.length; return { mode: "ar_two", total: AR_LETTERS.length, idx: i, item: AR_LETTERS[i], key: "l2_ar_letters", bucket: "l2" }; } const i = state.indices.l2_en_letters % EN_LETTERS.length; return { mode: "en_two", total: EN_LETTERS.length, idx: i, item: EN_LETTERS[i], key: "l2_en_letters", bucket: "l2" }; }
-      const i = state.indices.l3 % LEVEL_3_QA.length; return { mode: "self_intro", total: LEVEL_3_QA.length, idx: i, item: LEVEL_3_QA[i], key: "l3", bucket: "l3" };
-    }
-    function jumpToIndex(i) { clearAutoTimer(); const { key, total } = getActiveContext(); state.indices[key] = ((i % total) + total) % total; saveState(); renderCurrentLearnStage(); }
-    function renderQuickJumpGrid(ctx) {
-      const g = document.getElementById("quickJumpGrid"), { mode, total, idx, bucket } = ctx;
-      if (total <= 30) { const list = mode.startsWith("ar") ? AR_LETTERS : mode.startsWith("en") ? EN_LETTERS : LEVEL_3_QA; g.innerHTML = list.map((it, i) => `<button type="button" class="mini-chip ${i === idx ? 'active' : ''} ${state.completed[bucket].includes(`${bucket}_${it.sym || it.id}`) ? 'done' : ''}" onclick="jumpToIndex(${i})">${it.sym || it.topic}</button>`).join(""); }
-      else { const miles = [1, 2, 3, 5, 10, 20, 50, 100, 500, 1000, 2000, 3000, 4000, 5000]; g.innerHTML = miles.map((n) => `<button type="button" class="mini-chip ${n - 1 === idx ? 'active' : ''}" onclick="jumpToIndex(${n - 1})">${mode === "ar_num_5000" ? toArabicIndicDigits(n) : n}</button>`).join(""); }
-    }
-    function renderCurrentLearnStage() {
-      clearAutoTimer(); showChildBubble(""); const optEl = document.getElementById("learnOptionalText"), stageEl = document.getElementById("learnStageArea"), counterEl = document.getElementById("itemCounterPill"), ctx = getActiveContext(), { mode, total, idx, item } = ctx; updateProgressBar(ctx);
-      counterEl.textContent = mode === "ar_num_5000" ? `${toArabicIndicDigits(idx + 1)} / ${toArabicIndicDigits(total)}` : `${idx + 1} / ${total}`;
-      if (state.currentLevel === 1) {
-        if (mode === "ar_letter" || mode === "en_letter") { const list = mode === "ar_letter" ? AR_LETTERS : EN_LETTERS, isEn = mode === "en_letter", lang = isEn ? "en-US" : "ar-SA"; optEl.textContent = `${item.sym} — ${item.name}`; setAiMessage(!isEn ? `ده حرف ${item.name}` : `Letter ${item.sym}`, "صديقي الذكي", lang); const choices = [item, ...list.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 2)].sort(() => 0.5 - Math.random()); stageEl.innerHTML = `<div class="big-symbol-card" onclick="speak('${item.name}','${lang}')"><div class="big-symbol">${item.sym}</div></div><div class="options-row">${choices.map((c) => `<button type="button" class="choice-chip" onclick="handleLevel1Choice('${c.sym}','${item.sym}','${item.name}','l1_${item.sym}','${lang}',this)">${c.sym}</button>`).join("")}</div>`; }
-        else { const nVal = idx + 1; optEl.textContent = `${item.sym} — ${item.name}`; setAiMessage(item.name, "صديقي الذكي", item.spokenLang); const cands = [nVal]; while (cands.length < 3) { const r = Math.floor(Math.random() * 5000) + 1; if (!cands.includes(r)) cands.push(r); } cands.sort(() => 0.5 - Math.random()); stageEl.innerHTML = `<div class="big-symbol-card" onclick="speak('${item.spokenName}','${item.spokenLang}')"><div class="big-symbol">${item.sym}</div>${nVal <= 10 ? `<div class="count-icons">${"⭐".repeat(nVal)}</div>` : ""}</div><div class="options-row">${cands.map((cand) => { const c = getNumberItem(cand, mode); return `<button type="button" class="choice-chip" onclick="handleLevel1Choice('${c.sym}','${item.sym}','${item.name}','${item.id}','${item.spokenLang}',this)">${c.sym}</button>`; }).join("")}</div>`; }
-      } else if (state.currentLevel === 2) { const isEn = mode === "en_two", lang = isEn ? "en-US" : "ar-SA"; optEl.textContent = `${item.sym} : ${item.w1.label} • ${item.w2.label}`; setAiMessage(`${item.w1.label} - ${item.w2.label}`, "صديقي الذكي", lang); stageEl.innerHTML = `<div class="big-symbol-card" style="min-height:110px;"><div class="big-symbol" style="font-size:2.6rem;">${item.sym}</div></div><div class="two-words-grid"><div class="word-card" id="wCard1" onclick="handleWordCardPick('l2_${item.sym}',1,'${item.sym}','${item.w1.label}','${item.w2.label}','${lang}')"><span class="word-emoji">${item.w1.emoji}</span><div class="word-label optional-text">${item.w1.label}</div></div><div class="word-card" id="wCard2" onclick="handleWordCardPick('l2_${item.sym}',2,'${item.sym}','${item.w2.label}','${item.w1.label}','${lang}')"><span class="word-emoji">${item.w2.emoji}</span><div class="word-label optional-text">${item.w2.label}</div></div></div>`; }
-      else { const saved = state.introAnswers[item.id]; setAiMessage(item.question, "صديقي الذكي", "ar-SA"); stageEl.innerHTML = `<div class="big-symbol-card" style="min-height:120px;"><div style="font-size:3rem;">${item.emoji}</div></div><div class="self-intro-panel"><div class="quick-replies-row">${item.sampleAnswers.map((a, si) => `<button type="button" class="reply-pill" onclick="selectSelfIntroSample('${item.id}',${si})">💬 ${a.short}</button>`).join("")}</div><div class="dialogue-log" id="introDialogueLog">${saved ? saved.full : "اختر إجابة"}</div></div>`; }
-      renderQuickJumpGrid(ctx);
-    }
-    function selectSelfIntroSample(id, si) { const t = LEVEL_3_QA.find((x) => x.id === id), a = t.sampleAnswers[si]; playFeedbackTone("success"); markCompleted("l3", `l3_${t.id}`); state.introAnswers[t.id] = { short: a.short, full: a.fullSentence }; saveState(); showChildBubble(a.short); setAiMessage(a.fullSentence, "صديقي الذكي", "ar-SA"); document.getElementById("introDialogueLog").textContent = a.fullSentence; scheduleAutoNext(3200); }
-    function handleLevel1Choice(picked, target, name, id, lang, btn) { showChildBubble(picked); if (picked === target) { btn.classList.add("correct"); playFeedbackTone("success"); markCompleted("l1", id); setAiMessage(`برافو! ${name}`, "صديقي الذكي", lang); updateProgressBar(getActiveContext()); scheduleAutoNext(2200); } else { btn.classList.add("wrong"); playFeedbackTone("tryAgain"); } }
-    function handleWordCardPick(id, slot, sym, picked, other, lang) { document.getElementById("wCard1")?.classList.remove("highlighted"); document.getElementById("wCard2")?.classList.remove("highlighted"); document.getElementById(`wCard${slot}`)?.classList.add("highlighted"); playFeedbackTone("success"); markCompleted("l2", id); showChildBubble(picked); setAiMessage(picked, "صديقي الذكي", lang); scheduleAutoNext(2500); }
-    function submitChildTextAnswer() { const inp = document.getElementById("childAnswerInput"), raw = (inp.value || "").trim(); if (!raw) return; inp.value = ""; showChildBubble(raw); const ctx = getActiveContext(); playFeedbackTone("success"); markCompleted(ctx.bucket, ctx.item.id || `${ctx.bucket}_${ctx.item.sym}`); setAiMessage(`شاطر جداً!`, "صديقي الذكي", "ar-SA"); scheduleAutoNext(2200); }
-    function stopSpeechRecognition() { if (activeRecognition) { try { activeRecognition.abort(); } catch (e) {} activeRecognition = null; } isListening = false; const m = document.getElementById("micBtn"); if (m) m.textContent = "🎤 تحدث"; }
-    function toggleSpeechRecognition() { if (isListening) return stopSpeechRecognition(); const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return; const r = new SR(); activeRecognition = r; isListening = true; document.getElementById("micBtn").textContent = "🎧 إيقاف"; r.onresult = (e) => { const t = e.results?.[0]?.[0]?.transcript || ""; if (t.trim()) { document.getElementById("childAnswerInput").value = t.trim(); submitChildTextAnswer(); } }; r.onend = r.onerror = () => stopSpeechRecognition(); r.start(); }
-    function markCompleted(b, id) { if (!state.completed[b].includes(id)) { state.completed[b].push(id); saveState(); } }
-    function nextItem() { const { key, total } = getActiveContext(); state.indices[key] = (state.indices[key] + 1) % total; saveState(); renderCurrentLearnStage(); }
-    function prevItem() { const { key, total } = getActiveContext(); state.indices[key] = (state.indices[key] - 1 + total) % total; saveState(); renderCurrentLearnStage(); }
-    function speakCurrentLearn() { speak(state.lastLearnSpoken, state.lastLearnLang); }
-    function showSummaryScreen() { clearAutoTimer(); stopSpeechRecognition(); document.getElementById("summaryStatsBox").innerHTML = `<div>• المستوى: ${state.currentLevel}</div><div>• إنجازات المستوى الأول: ${state.completed.l1.length}</div><div>• إنجازات المستوى الثاني: ${state.completed.l2.length}</div><div>• إنجازات المستوى الثالث: ${state.completed.l3.length}</div>`; showScreen("screen-summary"); }
-    function openParentGate() { document.getElementById("parentChallengeBox").style.display = "block"; document.getElementById("parentSettingsBox").style.display = "none"; document.getElementById("parentCancelRow").style.display = "block"; document.getElementById("parentMathInput").value = ""; document.getElementById("parentModal").classList.add("open"); }
-    function verifyParentGate() { if (parseInt(document.getElementById("parentMathInput").value, 10) === 5) { document.getElementById("parentChallengeBox").style.display = "none"; document.getElementById("parentSettingsBox").style.display = "block"; document.getElementById("parentCancelRow").style.display = "none"; } }
-    function closeParentGate() { document.getElementById("parentModal").classList.remove("open"); }
-    function setLevelManual(l) { state.currentLevel = l; saveState(); closeParentGate(); goToLevel(l); }
-    function resetProgress() { state.completed = { l1: [], l2: [], l3: [] }; state.introAnswers = {}; saveState(); closeParentGate(); showScreen("screen-welcome"); }
-
-    /* ==================== BOT ==================== */
-    function initBot() { addBotMsg("ai", "أهلاً بك! أنا مساعد <strong>صديقي الذكي</strong> 🤖. اسألني عن <strong>جزء عم المعلم</strong>، أو <strong>تعريف النفس</strong> (العربي/الإنجليزي مجاني، والألماني/الفرنسي للمشتركين)، أو <strong>اشتراك الألمانية والفرنسية (١٠٠ج)</strong>، أو <strong>حدوتة باسم طفلك (٥٠ج)</strong>!"); }
-    function toggleBotDrawer() { document.getElementById("botDrawer").classList.toggle("open"); }
-    function addBotMsg(role, html, actions = []) {
-      const box = document.getElementById("botMessages"), div = document.createElement("div");
-      div.className = `bot-msg ${role}`;
-      div.innerHTML = html + (actions.length ? `<div class="bot-actions">${actions.map((a) => `<button type="button" class="bot-chip" style="background:var(--primary);color:#fff;border-color:var(--primary);" onclick="${a.fn}">${a.label}</button>`).join("")}</div>` : "");
-      box.appendChild(div); box.scrollTop = box.scrollHeight;
-    }
-    function sendBotQuick(t) { document.getElementById("botInput").value = t; handleBotSubmit(); }
-    function handleBotSubmit() {
-      const inp = document.getElementById("botInput"), q = (inp.value || "").trim(); if (!q) return; inp.value = ""; addBotMsg("user", q);
-      const low = q.toLowerCase();
-      setTimeout(() => {
-        if (/المان|فرنس|208523|kids|اشتراك/.test(low)) {
-          addBotMsg("ai", "🔐 <strong>الألمانية والفرنسية للمشتركين (بما فيها تعريف النفس):</strong><br>• رسوم كل لغة: <strong>١٠٠ جنيه لمدة شهرين كاملين</strong>.<br>• بيانات الدخول: المستخدم <strong>kids</strong> وكلمة المرور <strong>208523</strong>.<br>• خدمة العملاء: <strong>01011998109</strong> | الإدارة: <strong>01141754681</strong>", [{ label: "🔐 فتح الدخول", fn: "openPaidLanguagesGate();toggleBotDrawer();" }]);
-        } else if (/معلم|قران|قرآن|جزء عم/.test(low)) {
-          addBotMsg("ai", "🎙️ <strong>جزء عم الحصري المعلم</strong> بصوت الشيخ مشاري راشد مع ترديد وتكرار وتحكم في السرعة.", [{ label: "🎙️ افتح المعلم", fn: "openQuranSection('teacher');toggleBotDrawer();" }]);
-        } else if (/حدوت|50|٥٠|طفل/.test(low)) {
-          addBotMsg("ai", "💝 حدوتة باسم طفلك (عربي + إنجليزي) مقابل <strong>٥٠ جنيه فقط</strong>. التحويل على <strong>01011998109</strong> ومراسلة الإدارة <strong>01141754681</strong>.", [{ label: "💝 صفحة الاشتراك", fn: "showScreen('screen-support');toggleBotDrawer();" }]);
-        } else if (/مقترح|ادارة|إدارة|011/.test(low)) {
-          addBotMsg("ai", "💡 يمكنك إرسال مقترحاتك للإدارة (<strong>01141754681</strong>) من صفحة الاشتراك والمقترحات.", [{ label: "💡 إرسال مقترح", fn: "showScreen('screen-support');toggleBotDrawer();" }]);
-        } else if (/خدمة|محفظ|010/.test(low)) {
-          addBotMsg("ai", "💳 رقم خدمة العملاء والمحفظة: <strong>01011998109</strong>", [{ label: "📋 نسخ", fn: "copyText('01011998109','تم النسخ')" }]);
-        } else {
-          addBotMsg("ai", "أقدر أفتح لك: <strong>جزء عم المعلم</strong>، <strong>تعريف النفس (عربي/إنجليزي مجاني، وألماني/فرنسي باشتراك)</strong>، <strong>قسم المشتركين (DE/FR)</strong>، أو <strong>الاشتراكات والمقترحات</strong>.", [{ label: "🌍 تعريف النفس", fn: "openMultiIntroSection();toggleBotDrawer();" }, { label: "💝 الاشتراك", fn: "showScreen('screen-support');toggleBotDrawer();" }]);
+    function togglePaidSpeechRecognition() {
+      if (paidListening) return stopPaidSpeech();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { showToast("المتصفح لا يدعم التعرّف الصوتي"); return; }
+      const r = new SR();
+      r.lang = paidLang === "de" ? "de-DE" : "fr-FR";
+      paidRec = r; paidListening = true;
+      document.getElementById("paidMicBtn").textContent = "🎧 إيقاف";
+      r.onresult = (e) => {
+        const t = e.results?.[0]?.[0]?.transcript || "";
+        if (t.trim()) {
+          document.getElementById("paidChildInput").value = t.trim();
+          submitPaidChildText();
         }
-      }, 220);
+      };
+      r.onend = r.onerror = () => stopPaidSpeech();
+      r.start();
     }
 
-    loadState();
+    /* ==================== PARENT GATE ==================== */
+    function openParentGate() { document.getElementById("parentChallengeBox").style.display = "flex"; document.getElementById("parentSettingsBox").style.display = "none"; document.getElementById("parentMathInput").value = ""; document.getElementById("parentModal").classList.add("open"); }
+    function verifyParentGate() { if (parseInt(document.getElementById("parentMathInput").value, 10) === 5) { document.getElementById("parentChallengeBox").style.display = "none"; document.getElementById("parentSettingsBox").style.display = "block"; } }
+    function closeParentGate() { document.getElementById("parentModal").classList.remove("open"); }
   </script>
 </body>
 </html>
