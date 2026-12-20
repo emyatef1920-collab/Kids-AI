@@ -217,7 +217,7 @@
           <div class="hero-character" id="welcomeAvatar">🤖</div>
           <h1 class="hero-title">أهلاً بك يا بطل! أنا صديقك الذكي</h1>
           <p class="hero-desc">
-            منصة تعليمية شاملة للأطفال: <strong>حروف وأرقام (١–٥٠٠٠)</strong>، و<strong>جزء عم الحصري المعلم</strong> بصوت الشيخ مشاري راشد، و<strong>تعريف النفس الشامل بـ ٤ لغات</strong>، و<strong>حواديت قصيرة</strong>، و<strong>قسم اشتراك الألمانية والفرنسية</strong>!
+            منصة تعليمية شاملة للأطفال: <strong>حروف وأرقام (١–٥٠٠٠)</strong>، و<strong>جزء عم الحصري المعلم</strong> بصوت الشيخ مشاري راشد، و<strong>تعريف النفس</strong> (العربي والإنجليزي مجاني، والألماني والفرنسي للمشتركين)، و<strong>حواديت قصيرة</strong>، و<strong>قسم اشتراك الألمانية والفرنسية</strong>!
           </p>
 
           <div class="section-label">الأقسام التعليمية:</div>
@@ -226,7 +226,7 @@
             <div class="hub-card" onclick="openQuranSection('listen')"><div class="hub-icon">📖</div><div class="hub-title">القرآن (جزء عم)</div><div class="hub-sub">الشيخ مشاري راشد</div></div>
             <div class="hub-card" onclick="goToLevel(1)"><div class="hub-icon">🔤</div><div class="hub-title">الحروف والأرقام</div><div class="hub-sub">عربي وإنجليزي ١–٥٠٠٠</div></div>
             <div class="hub-card" onclick="goToLevel(2)"><div class="hub-icon">🍎</div><div class="hub-title">كلمتان لكل حرف</div><div class="hub-sub">صور ونطق تفاعلي</div></div>
-            <div class="hub-card" onclick="openMultiIntroSection()"><div class="hub-icon">🗣️</div><div class="hub-title">تعريف النفس (٤ لغات)</div><div class="hub-sub">عربي • EN • DE • FR</div></div>
+            <div class="hub-card" onclick="openMultiIntroSection()"><div class="hub-icon">🗣️</div><div class="hub-title">تعريف النفس</div><div class="hub-sub">عربي • EN • (DE/FR اشتراك)</div></div>
             <div class="hub-card" onclick="openStoriesSection('ar')"><div class="hub-icon">📚</div><div class="hub-title">حواديت عربي وإنجليزي</div><div class="hub-sub">قصص قصيرة ناطقة</div></div>
             <div class="hub-card vip" onclick="openPaidLanguagesGate()"><div class="hub-icon">🔐</div><div class="hub-title">الألمانية والفرنسية</div><div class="hub-sub">للمشتركين (١٠٠ج / شهرين)</div></div>
             <div class="hub-card promo" onclick="showScreen('screen-support')"><div class="hub-icon">💝</div><div class="hub-title">الاشتراك والمقترحات</div><div class="hub-sub">حدوتة باسم طفلك (٥٠ج)</div></div>
@@ -271,7 +271,7 @@
             <button type="button" class="tab-btn active" id="tab-l1" onclick="goToLevel(1)">١. حروف وأرقام</button>
             <button type="button" class="tab-btn" id="tab-l2" onclick="goToLevel(2)">٢. كلمتان</button>
             <button type="button" class="tab-btn" id="tab-l3" onclick="goToLevel(3)">٣. تعريف النفس عربي</button>
-            <button type="button" class="tab-btn" onclick="openMultiIntroSection()">🌍 تعريف النفس ٤ لغات</button>
+            <button type="button" class="tab-btn" onclick="openMultiIntroSection()">🌍 تعريف النفس</button>
             <button type="button" class="tab-btn" onclick="openQuranSection('teacher')">🎙️ جزء عم المعلم</button>
             <button type="button" class="tab-btn" onclick="openPaidLanguagesGate()">🔐 DE / FR</button>
           </div>
@@ -365,21 +365,21 @@
         <div class="surah-grid" id="surahGrid"></div>
       </section>
 
-      <!-- ==================== MULTI-LANGUAGE SELF INTRO (AR, EN, DE, FR) ==================== -->
+      <!-- ==================== MULTI-LANGUAGE SELF INTRO (AR & EN FREE, DE & FR SUBSCRIBERS) ==================== -->
       <section class="screen" id="screen-multi-intro">
         <div class="level-top">
-          <span class="status-pill">🌍 تعليم تعريف النفس بسلاسة (عربي • إنجليزي • ألماني • فرنسي)</span>
+          <span class="status-pill">🌍 تعليم تعريف النفس (عربي/إنجليزي مجاني • ألماني/فرنسي للمشتركين)</span>
           <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
         </div>
 
         <div class="filter-bar">
           <div class="filter-chips">
-            <button type="button" class="filter-chip active" id="introLang-ar" onclick="setIntroLang('ar')">🇸🇦 عربي</button>
-            <button type="button" class="filter-chip" id="introLang-en" onclick="setIntroLang('en')">🇺🇸 English (KG1/KG2)</button>
-            <button type="button" class="filter-chip" id="introLang-de" onclick="setIntroLang('de')">🇩🇪 Deutsch</button>
-            <button type="button" class="filter-chip" id="introLang-fr" onclick="setIntroLang('fr')">🇫🇷 Français</button>
+            <button type="button" class="filter-chip active" id="introLang-ar" onclick="setIntroLang('ar')">🇸🇦 عربي (مجاني)</button>
+            <button type="button" class="filter-chip" id="introLang-en" onclick="setIntroLang('en')">🇺🇸 English (Free)</button>
+            <button type="button" class="filter-chip" id="introLang-de" onclick="setIntroLang('de')">🔐🇩🇪 Deutsch (اشتراك)</button>
+            <button type="button" class="filter-chip" id="introLang-fr" onclick="setIntroLang('fr')">🔐🇫🇷 Français (اشتراك)</button>
           </div>
-          <span class="status-pill" id="introCounter">١ / ١٠</span>
+          <span class="status-pill" id="introCounter">١ / ٩</span>
         </div>
 
         <div id="multiIntroStage"></div>
@@ -393,7 +393,7 @@
       <!-- ==================== PAID LANGUAGES: GERMAN & FRENCH (SUBSCRIBERS ONLY) ==================== -->
       <section class="screen" id="screen-paid-langs">
         <div class="level-top">
-          <span class="status-pill">🔐 قسم المشتركين — الألمانية والفرنسية (حروف • أرقام • كلمتان)</span>
+          <span class="status-pill">🔐 قسم المشتركين — الألمانية والفرنسية (حروف • أرقام • كلمتان • تعريف النفس)</span>
           <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
         </div>
 
@@ -404,6 +404,7 @@
             <button type="button" class="filter-chip" id="paidModeLetters" onclick="setPaidMode('letters')">حروف</button>
             <button type="button" class="filter-chip" id="paidModeNumbers" onclick="setPaidMode('numbers')">أرقام (١–١٠٠)</button>
             <button type="button" class="filter-chip" id="paidModeTwo" onclick="setPaidMode('two')">كلمتان لكل حرف</button>
+            <button type="button" class="filter-chip" id="paidModeIntro" onclick="setPaidMode('intro')">تعريف النفس</button>
           </div>
           <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:0.8rem;" onclick="logoutPaidLangs()">🚪 خروج</button>
         </div>
@@ -456,13 +457,13 @@
             <div class="price-card">
               <div style="font-size:1.6rem;">🇩🇪</div>
               <div style="font-weight:900;">اشتراك اللغة الألمانية</div>
-              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">لمدة شهرين كاملين • دخول: kids / 208523</div>
+              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">حروف • أرقام • تعريف النفس (شهرين)</div>
               <div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه</div>
             </div>
             <div class="price-card">
               <div style="font-size:1.6rem;">🇫🇷</div>
               <div style="font-weight:900;">اشتراك اللغة الفرنسية</div>
-              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">لمدة شهرين كاملين • دخول: kids / 208523</div>
+              <div style="font-size:0.82rem; color:var(--muted); font-weight:700;">حروف • أرقام • تعريف النفس (شهرين)</div>
               <div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه</div>
             </div>
           </div>
@@ -520,7 +521,7 @@
     <div class="modal-card">
       <h3>🔐 دخول المشتركين — الألمانية والفرنسية</h3>
       <p style="color:var(--muted); font-size:0.86rem; font-weight:700; margin:6px 0 12px;">
-        رسوم الاشتراك: <strong>١٠٠ج للألمانية</strong> و<strong>١٠٠ج للفرنسية</strong> لمدة شهرين كاملين عبر خدمة العملاء <strong>01011998109</strong>.
+        يشمل: الحروف، الأرقام، الكلمتان، و<strong>تعريف النفس بالألمانية والفرنسية</strong>. رسوم كل لغة: <strong>١٠٠ج لمدة شهرين</strong> عبر خدمة العملاء <strong>01011998109</strong>.
       </p>
       <input type="text" class="form-field" id="paidUserInput" placeholder="اسم المستخدم (kids)" style="margin-bottom:8px;" />
       <input type="password" class="form-field" id="paidPassInput" placeholder="كلمة المرور" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter') verifyPaidLogin()" />
@@ -713,7 +714,8 @@
     let autoTimer = null, audioCtx = null, activeRecognition = null, isListening = false;
     let currentSurahIdx = 0, quranMode = "teacher", quranRate = 1;
     let introLang = "ar", introIdx = 0, introAnswers = {};
-    let paidAuthenticated = false, paidLang = "de", paidMode = "letters", paidIdx = 0;
+    let paidAuthenticated = false, paidLang = "de", paidMode = "letters", paidIdx = 0, paidIntroIdx = 0;
+    let pendingIntroPaidLang = null;
 
     let state = {
       scene: "space", mode: "day", writingEnabled: false, soundEnabled: true, autoNext: true,
@@ -826,14 +828,33 @@
     function nextSurah() { playSurahByIndex(currentSurahIdx + 1, true); }
     function prevSurah() { playSurahByIndex(currentSurahIdx - 1, true); }
 
-    /* ==================== MULTI-LANGUAGE INTRO ==================== */
-    function openMultiIntroSection() { stopSpeaking(); showScreen("screen-multi-intro"); setIntroLang(introLang); }
+    /* ==================== MULTI-LANGUAGE INTRO (AR & EN FREE, DE & FR PAID) ==================== */
+    function isPaidIntroLang(lang) { return lang === "de" || lang === "fr"; }
+
+    function openMultiIntroSection() {
+      stopSpeaking();
+      if (isPaidIntroLang(introLang) && !paidAuthenticated) introLang = "ar";
+      showScreen("screen-multi-intro");
+      setIntroLang(introLang);
+    }
+
     function setIntroLang(lang) {
-      introLang = lang; introIdx = 0;
+      if (isPaidIntroLang(lang) && !paidAuthenticated) {
+        pendingIntroPaidLang = lang;
+        openPaidLanguagesGate();
+        return;
+      }
+      introLang = lang;
+      introIdx = 0;
       ["ar", "en", "de", "fr"].forEach((k) => document.getElementById(`introLang-${k}`).classList.toggle("active", k === lang));
       renderMultiIntroStage();
     }
+
     function renderMultiIntroStage() {
+      if (isPaidIntroLang(introLang) && !paidAuthenticated) {
+        introLang = "ar";
+        ["ar", "en", "de", "fr"].forEach((k) => document.getElementById(`introLang-${k}`).classList.toggle("active", k === "ar"));
+      }
       const topic = MULTI_INTRO_TOPICS[introIdx], data = topic[introLang], isLtr = introLang !== "ar";
       document.getElementById("introCounter").textContent = `${toArabicIndicDigits(introIdx + 1)} / ${toArabicIndicDigits(MULTI_INTRO_TOPICS.length)}`;
       const saved = introAnswers[`${introLang}_${topic.id}`];
@@ -851,34 +872,70 @@
       `;
     }
     function pickIntroOption(i) {
+      if (isPaidIntroLang(introLang) && !paidAuthenticated) { pendingIntroPaidLang = introLang; openPaidLanguagesGate(); return; }
       const topic = MULTI_INTRO_TOPICS[introIdx], opt = topic[introLang].opts[i];
       introAnswers[`${introLang}_${topic.id}`] = opt.s; playFeedbackTone("success"); speak(opt.s, introLang); renderMultiIntroStage();
     }
     function nextIntroTopic() { introIdx = (introIdx + 1) % MULTI_INTRO_TOPICS.length; renderMultiIntroStage(); }
     function prevIntroTopic() { introIdx = (introIdx - 1 + MULTI_INTRO_TOPICS.length) % MULTI_INTRO_TOPICS.length; renderMultiIntroStage(); }
     function speakIntroFullStory() {
+      if (isPaidIntroLang(introLang) && !paidAuthenticated) { pendingIntroPaidLang = introLang; openPaidLanguagesGate(); return; }
       const s = MULTI_INTRO_TOPICS.map((t) => introAnswers[`${introLang}_${t.id}`]).filter(Boolean).join(" ");
       speak(s || "أجب عن سؤال أولاً", introLang);
     }
 
     /* ==================== PAID LANGUAGES (DE & FR) ==================== */
     function openPaidLanguagesGate() {
-      if (paidAuthenticated) { showScreen("screen-paid-langs"); renderPaidStage(); return; }
+      if (paidAuthenticated) { finishPaidUnlock(); return; }
       document.getElementById("paidUserInput").value = ""; document.getElementById("paidPassInput").value = ""; document.getElementById("paidLoginError").textContent = "";
       document.getElementById("paidLoginModal").classList.add("open");
     }
-    function closePaidLoginModal() { document.getElementById("paidLoginModal").classList.remove("open"); }
+    function closePaidLoginModal() { pendingIntroPaidLang = null; document.getElementById("paidLoginModal").classList.remove("open"); }
+    function finishPaidUnlock() {
+      if (pendingIntroPaidLang) {
+        const targetLang = pendingIntroPaidLang;
+        pendingIntroPaidLang = null;
+        introLang = targetLang;
+        showScreen("screen-multi-intro");
+        setIntroLang(targetLang);
+        return;
+      }
+      showScreen("screen-paid-langs");
+      renderPaidStage();
+    }
     function verifyPaidLogin() {
       const u = (document.getElementById("paidUserInput").value || "").trim(), p = (document.getElementById("paidPassInput").value || "").trim();
-      if (u === "kids" && p === "208523") { paidAuthenticated = true; closePaidLoginModal(); showScreen("screen-paid-langs"); renderPaidStage(); showToast("تم فتح قسم الألمانية والفرنسية بنجاح"); }
-      else { document.getElementById("paidLoginError").textContent = "بيانات الدخول غير صحيحة. تأكد من اسم المستخدم وكلمة المرور."; }
+      if (u === "kids" && p === "208523") {
+        paidAuthenticated = true;
+        document.getElementById("paidLoginModal").classList.remove("open");
+        showToast("تم فتح قسم الألمانية والفرنسية بنجاح");
+        finishPaidUnlock();
+      } else {
+        document.getElementById("paidLoginError").textContent = "بيانات الدخول غير صحيحة. تأكد من اسم المستخدم وكلمة المرور.";
+      }
     }
-    function unlockPaidFromParent() { paidAuthenticated = true; closeParentGate(); showScreen("screen-paid-langs"); renderPaidStage(); }
-    function logoutPaidLangs() { paidAuthenticated = false; showScreen("screen-welcome"); showToast("تم تسجيل الخروج من القسم المدفوع"); }
-    function setPaidLang(l) { paidLang = l; paidIdx = 0; renderPaidStage(); }
-    function setPaidMode(m) { paidMode = m; paidIdx = 0; renderPaidStage(); }
-    function nextPaidItem() { paidIdx += 1; renderPaidStage(); }
-    function prevPaidItem() { paidIdx = Math.max(0, paidIdx - 1); renderPaidStage(); }
+    function unlockPaidFromParent() { paidAuthenticated = true; closeParentGate(); finishPaidUnlock(); }
+    function logoutPaidLangs() { paidAuthenticated = false; pendingIntroPaidLang = null; if (isPaidIntroLang(introLang)) introLang = "ar"; showScreen("screen-welcome"); showToast("تم تسجيل الخروج من القسم المدفوع"); }
+    function setPaidLang(l) { paidLang = l; paidIdx = 0; paidIntroIdx = 0; renderPaidStage(); }
+    function setPaidMode(m) { paidMode = m; paidIdx = 0; paidIntroIdx = 0; renderPaidStage(); }
+    function nextPaidItem() {
+      if (paidMode === "intro") paidIntroIdx = (paidIntroIdx + 1) % MULTI_INTRO_TOPICS.length;
+      else paidIdx += 1;
+      renderPaidStage();
+    }
+    function prevPaidItem() {
+      if (paidMode === "intro") paidIntroIdx = (paidIntroIdx - 1 + MULTI_INTRO_TOPICS.length) % MULTI_INTRO_TOPICS.length;
+      else paidIdx = Math.max(0, paidIdx - 1);
+      renderPaidStage();
+    }
+
+    function pickPaidIntroOption(i) {
+      const topic = MULTI_INTRO_TOPICS[paidIntroIdx], opt = topic[paidLang].opts[i];
+      introAnswers[`${paidLang}_${topic.id}`] = opt.s;
+      playFeedbackTone("success");
+      speak(opt.s, paidLang);
+      renderPaidStage();
+    }
 
     function renderPaidStage() {
       document.getElementById("paidLangDeBtn").classList.toggle("active", paidLang === "de");
@@ -886,9 +943,25 @@
       document.getElementById("paidModeLetters").classList.toggle("active", paidMode === "letters");
       document.getElementById("paidModeNumbers").classList.toggle("active", paidMode === "numbers");
       document.getElementById("paidModeTwo").classList.toggle("active", paidMode === "two");
+      document.getElementById("paidModeIntro").classList.toggle("active", paidMode === "intro");
       const letters = paidLang === "de" ? DE_LETTERS : FR_LETTERS, stage = document.getElementById("paidLangStage"), counter = document.getElementById("paidCounterPill");
 
-      if (paidMode === "numbers") {
+      if (paidMode === "intro") {
+        const topic = MULTI_INTRO_TOPICS[paidIntroIdx], data = topic[paidLang];
+        const saved = introAnswers[`${paidLang}_${topic.id}`];
+        const story = MULTI_INTRO_TOPICS.map((t) => introAnswers[`${paidLang}_${t.id}`]).filter(Boolean).join(" ");
+        counter.textContent = `${paidIntroIdx + 1} / ${MULTI_INTRO_TOPICS.length}`;
+        speak(data.q, paidLang);
+        stage.innerHTML = `
+          <div class="chat-feed"><div class="chat-bubble ai-bubble" style="direction:ltr;text-align:left;"><div class="bubble-avatar">🤖</div><div class="bubble-content" style="text-align:left;"><div class="bubble-tag">نطق بسيط: ${data.p}</div><div class="ai-speech-text">${data.q}</div></div><button type="button" class="btn btn-soft" onclick="speak('${data.q.replace(/'/g, "\\'")}','${paidLang}')">🔊</button></div></div>
+          <div class="big-symbol-card" style="min-height:105px;"><div style="font-size:2.9rem;">${topic.emoji}</div></div>
+          <div class="self-intro-panel ltr">
+            <div class="quick-replies-row">${data.opts.map((o, i) => `<button type="button" class="reply-pill" onclick="pickPaidIntroOption(${i})">💬 ${o.l}</button>`).join("")}</div>
+            <div class="dialogue-log"><strong>الجملة:</strong> ${saved || "اختر إجابة لسماع النطق وتكوين القصة"}</div>
+            <div class="story-box"><strong>قصتي:</strong> <span style="color:var(--muted);">${story || "أجب عن الأسئلة لتكوين قصتك."}</span></div>
+          </div>
+        `;
+      } else if (paidMode === "numbers") {
         const n = (paidIdx % 100) + 1; counter.textContent = `${n} / 100`; speak(String(n), paidLang);
         stage.innerHTML = `<div class="big-symbol-card" onclick="speak('${n}','${paidLang}')"><div class="big-symbol">${n}</div><div class="optional-text">اضغط للنطق</div></div>`;
       } else if (paidMode === "two") {
@@ -964,7 +1037,7 @@
       counterEl.textContent = mode === "ar_num_5000" ? `${toArabicIndicDigits(idx + 1)} / ${toArabicIndicDigits(total)}` : `${idx + 1} / ${total}`;
       if (state.currentLevel === 1) {
         if (mode === "ar_letter" || mode === "en_letter") { const list = mode === "ar_letter" ? AR_LETTERS : EN_LETTERS, isEn = mode === "en_letter", lang = isEn ? "en-US" : "ar-SA"; optEl.textContent = `${item.sym} — ${item.name}`; setAiMessage(!isEn ? `ده حرف ${item.name}` : `Letter ${item.sym}`, "صديقي الذكي", lang); const choices = [item, ...list.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 2)].sort(() => 0.5 - Math.random()); stageEl.innerHTML = `<div class="big-symbol-card" onclick="speak('${item.name}','${lang}')"><div class="big-symbol">${item.sym}</div></div><div class="options-row">${choices.map((c) => `<button type="button" class="choice-chip" onclick="handleLevel1Choice('${c.sym}','${item.sym}','${item.name}','l1_${item.sym}','${lang}',this)">${c.sym}</button>`).join("")}</div>`; }
-        else { const nVal = idx + 1, isEnNum = mode === "en_num_5000"; optEl.textContent = `${item.sym} — ${item.name}`; setAiMessage(item.name, "صديقي الذكي", item.spokenLang); const cands = [nVal]; while (cands.length < 3) { const r = Math.floor(Math.random() * 5000) + 1; if (!cands.includes(r)) cands.push(r); } cands.sort(() => 0.5 - Math.random()); stageEl.innerHTML = `<div class="big-symbol-card" onclick="speak('${item.spokenName}','${item.spokenLang}')"><div class="big-symbol">${item.sym}</div>${nVal <= 10 ? `<div class="count-icons">${"⭐".repeat(nVal)}</div>` : ""}</div><div class="options-row">${cands.map((cand) => { const c = getNumberItem(cand, mode); return `<button type="button" class="choice-chip" onclick="handleLevel1Choice('${c.sym}','${item.sym}','${item.name}','${item.id}','${item.spokenLang}',this)">${c.sym}</button>`; }).join("")}</div>`; }
+        else { const nVal = idx + 1; optEl.textContent = `${item.sym} — ${item.name}`; setAiMessage(item.name, "صديقي الذكي", item.spokenLang); const cands = [nVal]; while (cands.length < 3) { const r = Math.floor(Math.random() * 5000) + 1; if (!cands.includes(r)) cands.push(r); } cands.sort(() => 0.5 - Math.random()); stageEl.innerHTML = `<div class="big-symbol-card" onclick="speak('${item.spokenName}','${item.spokenLang}')"><div class="big-symbol">${item.sym}</div>${nVal <= 10 ? `<div class="count-icons">${"⭐".repeat(nVal)}</div>` : ""}</div><div class="options-row">${cands.map((cand) => { const c = getNumberItem(cand, mode); return `<button type="button" class="choice-chip" onclick="handleLevel1Choice('${c.sym}','${item.sym}','${item.name}','${item.id}','${item.spokenLang}',this)">${c.sym}</button>`; }).join("")}</div>`; }
       } else if (state.currentLevel === 2) { const isEn = mode === "en_two", lang = isEn ? "en-US" : "ar-SA"; optEl.textContent = `${item.sym} : ${item.w1.label} • ${item.w2.label}`; setAiMessage(`${item.w1.label} - ${item.w2.label}`, "صديقي الذكي", lang); stageEl.innerHTML = `<div class="big-symbol-card" style="min-height:110px;"><div class="big-symbol" style="font-size:2.6rem;">${item.sym}</div></div><div class="two-words-grid"><div class="word-card" id="wCard1" onclick="handleWordCardPick('l2_${item.sym}',1,'${item.sym}','${item.w1.label}','${item.w2.label}','${lang}')"><span class="word-emoji">${item.w1.emoji}</span><div class="word-label optional-text">${item.w1.label}</div></div><div class="word-card" id="wCard2" onclick="handleWordCardPick('l2_${item.sym}',2,'${item.sym}','${item.w2.label}','${item.w1.label}','${lang}')"><span class="word-emoji">${item.w2.emoji}</span><div class="word-label optional-text">${item.w2.label}</div></div></div>`; }
       else { const saved = state.introAnswers[item.id]; setAiMessage(item.question, "صديقي الذكي", "ar-SA"); stageEl.innerHTML = `<div class="big-symbol-card" style="min-height:120px;"><div style="font-size:3rem;">${item.emoji}</div></div><div class="self-intro-panel"><div class="quick-replies-row">${item.sampleAnswers.map((a, si) => `<button type="button" class="reply-pill" onclick="selectSelfIntroSample('${item.id}',${si})">💬 ${a.short}</button>`).join("")}</div><div class="dialogue-log" id="introDialogueLog">${saved ? saved.full : "اختر إجابة"}</div></div>`; }
       renderQuickJumpGrid(ctx);
@@ -987,7 +1060,7 @@
     function resetProgress() { state.completed = { l1: [], l2: [], l3: [] }; state.introAnswers = {}; saveState(); closeParentGate(); showScreen("screen-welcome"); }
 
     /* ==================== BOT ==================== */
-    function initBot() { addBotMsg("ai", "أهلاً بك! أنا مساعد <strong>صديقي الذكي</strong> 🤖. اسألني عن <strong>جزء عم المعلم</strong>، أو <strong>تعريف النفس بـ ٤ لغات</strong>، أو <strong>اشتراك الألمانية والفرنسية (١٠٠ج)</strong>، أو <strong>حدوتة باسم طفلك (٥٠ج)</strong>!"); }
+    function initBot() { addBotMsg("ai", "أهلاً بك! أنا مساعد <strong>صديقي الذكي</strong> 🤖. اسألني عن <strong>جزء عم المعلم</strong>، أو <strong>تعريف النفس</strong> (العربي/الإنجليزي مجاني، والألماني/الفرنسي للمشتركين)، أو <strong>اشتراك الألمانية والفرنسية (١٠٠ج)</strong>، أو <strong>حدوتة باسم طفلك (٥٠ج)</strong>!"); }
     function toggleBotDrawer() { document.getElementById("botDrawer").classList.toggle("open"); }
     function addBotMsg(role, html, actions = []) {
       const box = document.getElementById("botMessages"), div = document.createElement("div");
@@ -1001,7 +1074,7 @@
       const low = q.toLowerCase();
       setTimeout(() => {
         if (/المان|فرنس|208523|kids|اشتراك/.test(low)) {
-          addBotMsg("ai", "🔐 <strong>الألمانية والفرنسية للمشتركين:</strong><br>• رسوم كل لغة: <strong>١٠٠ جنيه لمدة شهرين كاملين</strong>.<br>• بيانات الدخول: المستخدم <strong>kids</strong> وكلمة المرور <strong>208523</strong>.<br>• خدمة العملاء: <strong>01011998109</strong> | الإدارة: <strong>01141754681</strong>", [{ label: "🔐 فتح الدخول", fn: "openPaidLanguagesGate();toggleBotDrawer();" }]);
+          addBotMsg("ai", "🔐 <strong>الألمانية والفرنسية للمشتركين (بما فيها تعريف النفس):</strong><br>• رسوم كل لغة: <strong>١٠٠ جنيه لمدة شهرين كاملين</strong>.<br>• بيانات الدخول: المستخدم <strong>kids</strong> وكلمة المرور <strong>208523</strong>.<br>• خدمة العملاء: <strong>01011998109</strong> | الإدارة: <strong>01141754681</strong>", [{ label: "🔐 فتح الدخول", fn: "openPaidLanguagesGate();toggleBotDrawer();" }]);
         } else if (/معلم|قران|قرآن|جزء عم/.test(low)) {
           addBotMsg("ai", "🎙️ <strong>جزء عم الحصري المعلم</strong> بصوت الشيخ مشاري راشد مع ترديد وتكرار وتحكم في السرعة.", [{ label: "🎙️ افتح المعلم", fn: "openQuranSection('teacher');toggleBotDrawer();" }]);
         } else if (/حدوت|50|٥٠|طفل/.test(low)) {
@@ -1011,7 +1084,7 @@
         } else if (/خدمة|محفظ|010/.test(low)) {
           addBotMsg("ai", "💳 رقم خدمة العملاء والمحفظة: <strong>01011998109</strong>", [{ label: "📋 نسخ", fn: "copyText('01011998109','تم النسخ')" }]);
         } else {
-          addBotMsg("ai", "أقدر أفتح لك: <strong>جزء عم المعلم</strong>، <strong>تعريف النفس (عربي/إنجليزي/ألماني/فرنسي)</strong>، <strong>قسم المشتركين (DE/FR)</strong>، أو <strong>الاشتراكات والمقترحات</strong>.", [{ label: "🌍 تعريف النفس", fn: "openMultiIntroSection();toggleBotDrawer();" }, { label: "💝 الاشتراك", fn: "showScreen('screen-support');toggleBotDrawer();" }]);
+          addBotMsg("ai", "أقدر أفتح لك: <strong>جزء عم المعلم</strong>، <strong>تعريف النفس (عربي/إنجليزي مجاني، وألماني/فرنسي باشتراك)</strong>، <strong>قسم المشتركين (DE/FR)</strong>، أو <strong>الاشتراكات والمقترحات</strong>.", [{ label: "🌍 تعريف النفس", fn: "openMultiIntroSection();toggleBotDrawer();" }, { label: "💝 الاشتراك", fn: "showScreen('screen-support');toggleBotDrawer();" }]);
         }
       }, 220);
     }
