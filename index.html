@@ -144,6 +144,21 @@
     .toast.show { display: block; animation: fadeIn 0.2s ease; }
     .toast.warn { background: #b45309; }
   </style>
+  <!-- Google Analytics 4 (GA4) — استبدل G-XXXXXXXXXX بمعرف القياس الخاص بموقعك -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: true });
+    function trackKidEvent(name, params = {}) {
+      try {
+        if (typeof gtag === 'function' && !document.documentElement.innerHTML.includes('G-XXXXXXXXXX')) {
+          gtag('event', name, params);
+        }
+      } catch (e) {}
+    }
+  </script>
 </head>
 <body data-scene="space" data-mode="day">
   <div class="cartoon-layer" id="cartoonLayer" aria-hidden="true"></div>
@@ -370,6 +385,16 @@
         </div>
         <div class="support-banner">
           <h2 style="font-size:1.3rem; font-weight:900; color:var(--primary); text-align:center;">باقات الاشتراك والدعم</h2>
+          <div class="contact-number-box" style="flex-direction:column; align-items:stretch; background:rgba(37,99,235,0.06);">
+            <div style="font-weight:900; color:var(--primary);">📊 تفعيل إحصاءات الزوار الدقيقة (GA4)</div>
+            <div style="font-size:0.82rem; color:var(--muted); font-weight:700; margin:4px 0 8px;">
+              الرابط المختصر <code>share.google</code> لا يسمح بتعديل الكود أو تتبع الزوار بدقة. ارفع هذا الملف على استضافة HTTPS (مثل GitHub Pages أو Cloudflare Pages أو Netlify)، ثم أدخل معرف GA4 (مثال: <code>G-ABC1234XYZ</code>) لتوليد نسخة جاهزة للرفع.
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="gaMeasurementInput" class="form-field" placeholder="أدخل Measurement ID مثل G-XXXXXXXXXX" style="flex:1 1 220px; width:auto; direction:ltr; text-align:left;" />
+              <button type="button" class="btn btn-primary" onclick="applyGaIdAndDownload()">⬇️ تحميل نسخة مفعّلة بـ GA4</button>
+            </div>
+          </div>
           <div class="pricing-grid">
             <div class="price-card"><div style="font-size:1.6rem;">🎁📚</div><div style="font-weight:900;">حدوتة باسم طفلك</div><div style="font-size:1.3rem; font-weight:900; color:var(--danger); margin:6px 0;">٥٠ جنيه</div></div>
             <div class="price-card"><div style="font-size:1.6rem;">🇩🇪🇫🇷</div><div style="font-weight:900;">اشتراك الألمانية والفرنسية</div><div style="font-size:0.82rem; color:var(--muted); font-weight:700;">كل الأقسام + الجمل + التكرار + الكتابة والتحدث (شهرين)</div><div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه / لغة</div></div>
@@ -862,5 +887,41 @@
     function verifyParentGate() { if (parseInt(document.getElementById("parentMathInput").value, 10) === 5) { document.getElementById("parentChallengeBox").style.display = "none"; document.getElementById("parentSettingsBox").style.display = "block"; } }
     function closeParentGate() { document.getElementById("parentModal").classList.remove("open"); }
   </script>
+
+  <!-- بديل خفيف للخصوصية: GoatCounter (يُفعّل بعد ربطه على استضافة HTTPS) -->
+  <script data-goatcounter="https://sadeeqi-al-thaki.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+    (function() {
+      const origShowScreen = window.showScreen;
+      if (typeof origShowScreen === 'function') {
+        window.showScreen = function(id) {
+          origShowScreen(id);
+          if (typeof trackKidEvent === 'function') trackKidEvent('screen_view', { screen_name: id });
+        };
+      }
+    })();
+  </script>
+<script>
+    function applyGaIdAndDownload() {
+      const inp = document.getElementById("gaMeasurementInput");
+      const id = (inp?.value || "").trim().toUpperCase();
+      if (!/^G-[A-Z0-9]+$/.test(id)) {
+        showToast("اكتب معرف GA4 صحيح يبدأ بـ G- مثل G-1A2B3C4D", true);
+        return;
+      }
+      const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const updated = rawHtml.replace(/G-XXXXXXXXXX/g, id);
+      const blob = new Blob([updated], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sadeeqi-al-thaki-ga4.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("تم تجهيز وتحميل النسخة المفعّلة بـ " + id);
+    }
+</script>
 </body>
 </html>
