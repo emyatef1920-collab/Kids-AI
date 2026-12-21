@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2563eb" />
+  <title>صديقي الذكي — رفيق الأطفال التعليمي الكامل (الإصدار الثالث)</title>
+  <!-- أيقونة الموقع (Favicon) تظهر في تبويب المتصفح والإشارات المرجعية -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧒</text></svg>">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧒</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-grad-1: #bae6fd; --bg-grad-2: #e0f2fe; --bg-grad-3: #ddd6fe;
+      --card-bg: rgba(255, 255, 255, 0.96); --surface-soft: #f4f9ff;
+      --bubble-ai: #eaf3ff; --bubble-child: #fff3dc;
+      --primary: #2563eb; --primary-dark: #1d4ed8;
+      --accent: #f59e0b; --accent-2: #fde68a;
+      --success: #059669; --danger: #dc2626; --purple: #7c3aed;
+      --text: #0f172a; --muted: #475569; --border: #93c5fd;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+      --radius-lg: 26px; --radius-md: 18px; --radius-sm: 14px;
+    }
+    body[data-scene="forest"][data-mode="day"] { --bg-grad-1: #bbf7d0; --bg-grad-2: #ecfdf5; --bg-grad-3: #fef9c3; --primary: #15803d; --primary-dark: #166534; --accent: #ec4899; --accent-2: #fbcfe8; --border: #86efac; }
+    body[data-scene="ocean"][data-mode="day"] { --bg-grad-1: #99f6e4; --bg-grad-2: #f0fdfa; --bg-grad-3: #bae6fd; --primary: #0284c7; --primary-dark: #0369a1; --accent: #f97316; --accent-2: #fed7aa; --border: #67e8f9; }
+    body[data-scene="candy"][data-mode="day"] { --bg-grad-1: #fbcfe8; --bg-grad-2: #fdf2f8; --bg-grad-3: #fae8ff; --primary: #db2777; --primary-dark: #9d174d; --accent: #8b5cf6; --accent-2: #ddd6fe; --border: #f9a8d4; }
+    body[data-mode="night"] { --card-bg: rgba(17, 24, 39, 0.95); --surface-soft: #1f2937; --bubble-ai: #1e293b; --bubble-child: #2e233b; --text: #f8fafc; --muted: #cbd5e1; --shadow: 0 14px 32px rgba(2, 6, 23, 0.65); }
+    body[data-scene="space"][data-mode="night"] { --bg-grad-1: #090d1f; --bg-grad-2: #121b3b; --bg-grad-3: #1e1b4b; --primary: #60a5fa; --primary-dark: #3b82f6; --accent: #fbbf24; --accent-2: #f59e0b; --border: #3b4d82; }
+    body[data-scene="forest"][data-mode="night"] { --bg-grad-1: #071b16; --bg-grad-2: #0f2e25; --bg-grad-3: #182b3a; --primary: #34d399; --primary-dark: #10b981; --accent: #f472b6; --accent-2: #ec4899; --border: #2b594b; }
+    body[data-scene="ocean"][data-mode="night"] { --bg-grad-1: #041626; --bg-grad-2: #092742; --bg-grad-3: #0c3547; --primary: #38bdf8; --primary-dark: #0ea5e9; --accent: #fb923c; --accent-2: #f97316; --border: #255275; }
+    body[data-scene="candy"][data-mode="night"] { --bg-grad-1: #1f0d24; --bg-grad-2: #2e1336; --bg-grad-3: #22163b; --primary: #f472b6; --primary-dark: #ec4899; --accent: #a78bfa; --accent-2: #8b5cf6; --border: #5c2d69; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { min-height: 100vh; background: linear-gradient(135deg, var(--bg-grad-1) 0%, var(--bg-grad-2) 52%, var(--bg-grad-3) 100%); color: var(--text); padding: 14px 14px 96px; transition: background 0.35s ease, color 0.25s ease; position: relative; overflow-x: hidden; }
+    .cartoon-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .cartoon-sticker { position: absolute; font-size: 2.1rem; opacity: 0.26; animation: drift 6.5s ease-in-out infinite; }
+    @keyframes drift { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-9px) rotate(5deg); } }
+
+    .app-container { max-width: 1000px; margin: 0 auto; position: relative; z-index: 1; }
+    .top-bar { background: var(--card-bg); border: 2.5px solid var(--border); border-radius: var(--radius-lg); padding: 12px 16px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .mascot-badge { width: 48px; height: 48px; border-radius: 16px; background: linear-gradient(145deg, var(--accent-2), var(--accent)); display: grid; place-items: center; font-size: 26px; flex-shrink: 0; }
+    .brand-title { font-size: 1.15rem; font-weight: 900; line-height: 1.2; }
+    .brand-sub { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+    .top-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+    .btn { border: none; border-radius: var(--radius-sm); padding: 8px 13px; min-height: 40px; font-weight: 800; font-size: 0.88rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: transform 0.12s ease; text-decoration: none; }
+    .btn:active { transform: translateY(2px); }
+    .btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 0 var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #111827; box-shadow: 0 4px 0 #b45309; }
+    .btn-success { background: var(--success); color: #fff; box-shadow: 0 4px 0 #047857; }
+    .btn-purple { background: var(--purple); color: #fff; box-shadow: 0 4px 0 #5b21b6; }
+    .btn-soft { background: var(--surface-soft); color: var(--text); border: 2px solid var(--border); box-shadow: 0 2px 0 var(--border); }
+
+    .main-card { background: var(--card-bg); border: 2.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow); }
+    .screen { display: none; animation: fadeIn 0.25s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .hero-box { text-align: center; padding: 6px 4px 10px; }
+    .hero-character { width: 96px; height: 96px; margin: 0 auto 10px; border-radius: 28px; background: linear-gradient(145deg, var(--bg-grad-1), var(--accent-2)); border: 3px solid var(--border); display: grid; place-items: center; font-size: 50px; }
+    .hero-title { font-size: 1.6rem; font-weight: 900; margin-bottom: 6px; }
+    .hero-desc { max-width: 720px; margin: 0 auto 14px; color: var(--muted); font-size: 0.94rem; font-weight: 700; line-height: 1.7; }
+    .section-label { font-size: 0.92rem; font-weight: 900; color: var(--primary); margin: 14px 0 8px; }
+
+    .feature-hub-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 12px 0 18px; }
+    .hub-card { background: var(--surface-soft); border: 2.5px solid var(--border); border-radius: var(--radius-md); padding: 14px 10px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; transition: transform 0.14s ease, border-color 0.2s ease; }
+    .hub-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .hub-icon { font-size: 2.1rem; line-height: 1; }
+    .hub-title { font-size: 0.9rem; font-weight: 900; }
+    .hub-sub { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-align: center; }
+    .hub-card.vip { background: linear-gradient(135deg, rgba(124, 58, 237, 0.18), rgba(37, 99, 235, 0.14)); border-color: var(--purple); }
+    .hub-card.promo { background: linear-gradient(135deg, rgba(245, 158, 11, 0.18), rgba(124, 58, 237, 0.14)); border-color: var(--accent); }
+
+    .scene-picker-row { display: grid; grid-template-columns: repeat(2, minmax(140px, 1fr)); gap: 8px; max-width: 640px; margin: 0 auto 14px; }
+    .scene-choice { border: 2.5px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: var(--radius-md); padding: 9px 10px; min-height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: 0.88rem; }
+    .scene-choice.selected { border-color: var(--primary); background: var(--bubble-ai); }
+
+    .level-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px dashed var(--border); }
+    .filter-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: var(--surface-soft); border: 2px solid var(--border); border-radius: var(--radius-md); padding: 9px 12px; margin-bottom: 12px; }
+    .filter-chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .filter-chip { border: 2px solid var(--border); background: var(--card-bg); color: var(--text); padding: 6px 11px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
+    .filter-chip.active { background: var(--accent); color: #111827; border-color: var(--accent); }
+    .auto-toggle { display: inline-flex; align-items: center; gap: 6px; font-size: 0.82rem; font-weight: 800; cursor: pointer; }
+
+    .repeat-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; background: rgba(124, 58, 237, 0.08); border: 2px solid var(--purple); border-radius: var(--radius-md); padding: 8px 12px; margin-bottom: 12px; }
+    .repeat-btn { border: 2px solid var(--purple); background: var(--card-bg); color: var(--text); border-radius: 999px; padding: 4px 11px; font-size: 0.8rem; font-weight: 900; cursor: pointer; }
+    .repeat-btn.active { background: var(--purple); color: #fff; }
+
+    .chat-feed { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .chat-bubble { display: flex; align-items: flex-start; gap: 10px; border-radius: var(--radius-md); padding: 12px 14px; border: 2px solid var(--border); }
+    .child-bubble { background: var(--bubble-child); margin-right: 18px; }
+    .bubble-avatar { width: 38px; height: 38px; border-radius: 12px; background: var(--card-bg); border: 2px solid var(--border); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+    .bubble-content { flex: 1; text-align: right; }
+    .bubble-tag { font-size: 0.76rem; font-weight: 900; color: var(--primary); margin-bottom: 2px; }
+
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; margin-top: 10px; }
+    .vocab-card { background: var(--surface-soft); border: 2.5px solid var(--border); border-radius: var(--radius-md); padding: 14px; text-align: center; display: flex; flex-direction: column; gap: 6px; transition: transform 0.14s ease, border-color 0.2s ease; }
+    .vocab-card:hover { transform: translateY(-2px); border-color: var(--primary); }
+    .vocab-emoji { font-size: 2.6rem; line-height: 1.1; }
+    .vocab-word { font-size: 1.15rem; font-weight: 900; color: var(--primary); }
+    .vocab-ar-hint { font-size: 0.82rem; font-weight: 700; color: var(--muted); }
+    .vocab-sentence { background: var(--card-bg); border: 1.5px dashed var(--border); border-radius: 12px; padding: 8px; font-size: 0.85rem; font-weight: 800; line-height: 1.55; }
+    .vocab-sentence.ltr { direction: ltr; text-align: left; }
+    .color-swatch { width: 54px; height: 54px; border-radius: 50%; margin: 0 auto; border: 3px solid var(--border); }
+
+    .tashkeel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 10px; }
+    .tashkeel-card { background: var(--surface-soft); border: 2px solid var(--border); border-radius: 16px; padding: 10px 6px; text-align: center; cursor: pointer; }
+    .tashkeel-card:hover { border-color: var(--primary); background: var(--bubble-ai); }
+    .tashkeel-char { font-size: 2.1rem; font-weight: 900; color: var(--primary); line-height: 1.25; }
+    .tashkeel-label { font-size: 0.78rem; font-weight: 800; color: var(--muted); }
+
+    .math-card { max-width: 500px; margin: 12px auto; background: var(--surface-soft); border: 3px solid var(--success); border-radius: 24px; padding: 22px; text-align: center; }
+    .math-eq { font-size: 2.6rem; font-weight: 900; color: var(--primary); margin: 10px 0; direction: ltr; }
+    .options-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 12px 0; }
+    .choice-chip { border: 2.5px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 16px; padding: 9px 18px; min-height: 46px; font-size: 1.1rem; font-weight: 900; cursor: pointer; }
+    .choice-chip.correct { background: rgba(5, 150, 105, 0.22); border-color: var(--success); }
+    .choice-chip.wrong { background: rgba(220, 38, 38, 0.22); border-color: var(--danger); }
+
+    .voice-input-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+    .voice-input-row input, input.form-field { border: 2px solid var(--border); border-radius: 14px; padding: 9px 14px; font-size: 0.92rem; font-weight: 700; background: var(--surface-soft); color: var(--text); width: 100%; }
+    .voice-input-row input { border-radius: 999px; flex: 1 1 200px; max-width: 420px; width: auto; min-height: 42px; }
+
+    .status-pill { background: var(--bubble-ai); color: var(--text); border: 1.5px solid var(--border); padding: 6px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+    .audio-tip { background: rgba(245, 158, 11, 0.14); border: 1.5px solid var(--accent); border-radius: 12px; padding: 8px 12px; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px; line-height: 1.6; }
+
+    .quran-player-card { background: linear-gradient(135deg, rgba(5, 150, 105, 0.14), rgba(37, 99, 235, 0.1)); border: 2.5px solid var(--success); border-radius: var(--radius-md); padding: 16px; text-align: center; margin-bottom: 14px; }
+    .quran-player-card audio { width: 100%; max-width: 580px; margin: 10px auto; display: block; }
+    .surah-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(122px, 1fr)); gap: 8px; max-height: 360px; overflow-y: auto; padding: 4px; }
+    .surah-btn { border: 2px solid var(--border); background: var(--surface-soft); color: var(--text); border-radius: 14px; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 800; }
+    .surah-btn.active { background: var(--success); color: #fff; border-color: var(--success); }
+
+    .support-banner { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(124, 58, 237, 0.16)); border: 2.5px solid var(--accent); border-radius: var(--radius-md); padding: 18px; margin-top: 12px; text-align: right; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .price-card { background: var(--card-bg); border: 2.5px solid var(--purple); border-radius: var(--radius-md); padding: 14px; text-align: center; }
+    .contact-number-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; background: var(--card-bg); border: 2px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+    .phone-num { font-size: 1.15rem; font-weight: 900; color: var(--primary); direction: ltr; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 60; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--card-bg); color: var(--text); border-radius: var(--radius-lg); padding: 20px; max-width: 460px; width: 100%; border: 2.5px solid var(--border); max-height: 90vh; overflow-y: auto; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); font-weight: 800; font-size: 0.9rem; }
+
+    .toast { position: fixed; top: 18px; left: 50%; transform: translateX(-50%); background: var(--success); color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 900; font-size: 0.88rem; z-index: 90; display: none; box-shadow: 0 8px 20px rgba(0,0,0,0.2); max-width: 92vw; text-align: center; }
+    .toast.show { display: block; animation: fadeIn 0.2s ease; }
+    .toast.warn { background: #b45309; }
+  </style>
+  <!-- Google Analytics 4 (GA4) — استبدل G-XXXXXXXXXX بمعرف القياس الخاص بموقعك -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX', { send_page_view: true });
+    function trackKidEvent(name, params = {}) {
+      try {
+        if (typeof gtag === 'function' && !document.documentElement.innerHTML.includes('G-XXXXXXXXXX')) {
+          gtag('event', name, params);
+        }
+      } catch (e) {}
+    }
+  </script>
+</head>
+<body data-scene="space" data-mode="day">
+  <div class="cartoon-layer" id="cartoonLayer" aria-hidden="true"></div>
+  <div class="toast" id="toastMsg">تم النسخ بنجاح!</div>
+
+  <div class="app-container">
+    <header class="top-bar">
+      <div class="brand" onclick="showScreen('screen-welcome')">
+        <div class="mascot-badge" id="headerMascot">🚀</div>
+        <div>
+          <div class="brand-title">صديقي الذكي للأطفال</div>
+          <div class="brand-sub" id="progressSummaryText">نسخة معاينة (Demo) • جاهزة للتخصيص والبيع</div>
+        </div>
+      </div>
+      <div class="top-controls">
+        <button type="button" class="btn btn-purple" onclick="openPaidLanguagesGate()">🔐 الألمانية والفرنسية</button>
+        <button type="button" class="btn btn-accent" onclick="showScreen('screen-support')">💝 الاشتراك</button>
+        <button type="button" class="btn btn-soft" id="dayNightBtn" onclick="toggleDayNight()">🌙 ليلي</button>
+        <button type="button" class="btn btn-soft" onclick="openParentGate()">🔒 الأهل</button>
+      </div>
+    </header>
+
+    <main class="main-card">
+      <!-- ==================== WELCOME ==================== -->
+      <section class="screen active" id="screen-welcome">
+        <div class="hero-box">
+          <div class="hero-character" id="welcomeAvatar">🤖</div>
+          <h1 class="hero-title">أهلاً بك يا بطل! أنا صديقك الذكي</h1>
+          <p class="hero-desc">
+            تعليم شامل للأطفال: <strong>الحروف بالتشكيل</strong>، <strong>جمع الأرقام</strong>، <strong>الأسرة والعائلة</strong>، <strong>الحيوانات</strong>، <strong>الألوان</strong>، <strong>أدوات المطبخ</strong>، و<strong>الأثاث والمنزل</strong> — مع <strong>جمل توضيحية</strong> و<strong>تكرار الكلمات (١، ٢، ٥، ١٠ مرات)</strong>!<br>
+            العربي والإنجليزي <strong>مجاني</strong>، والألمانية والفرنسية <strong>للمشتركين فقط</strong>.
+          </p>
+
+          <div class="section-label">الأقسام المجانية (عربي وإنجليزي):</div>
+          <div class="feature-hub-grid">
+            <div class="hub-card" onclick="openFreeVocab('ar','family')"><div class="hub-icon">👨‍👩‍👧‍👦</div><div class="hub-title">موسوعة الكلمات (عربي/EN)</div><div class="hub-sub">أسرة • عائلة • حيوانات • ألوان • مطبخ • أثاث</div></div>
+            <div class="hub-card" onclick="openTashkeelSection()"><div class="hub-icon">أَُِْ</div><div class="hub-title">الحروف بالتشكيل</div><div class="hub-sub">فتحة • ضمة • كسرة • سكون</div></div>
+            <div class="hub-card" onclick="openMathAddSection()"><div class="hub-icon">➕</div><div class="hub-title">جمع الأرقام</div><div class="hub-sub">تمارين جمع تفاعلية</div></div>
+            <div class="hub-card" onclick="openQuranSection()"><div class="hub-icon">🎙️</div><div class="hub-title">جزء عم المعلم</div><div class="hub-sub">الشيخ مشاري راشد</div></div>
+            <div class="hub-card vip" onclick="openPaidLanguagesGate()"><div class="hub-icon">🔐</div><div class="hub-title">الألمانية والفرنسية</div><div class="hub-sub">كل الأقسام + كتابة وتحدث (مشتركين)</div></div>
+            <div class="hub-card promo" onclick="showScreen('screen-support')"><div class="hub-icon">💝</div><div class="hub-title">الاشتراك والتواصل</div><div class="hub-sub">١٠٠ج / شهرين • حدوتة ٥٠ج</div></div>
+          </div>
+
+          <div class="section-label">اختر عالمك الكرتوني:</div>
+          <div class="scene-picker-row">
+            <button type="button" class="scene-choice selected" data-scene-btn="space" onclick="setScene('space')">🚀 الفضاء</button>
+            <button type="button" class="scene-choice" data-scene-btn="forest" onclick="setScene('forest')">🦋 الغابة</button>
+            <button type="button" class="scene-choice" data-scene-btn="ocean" onclick="setScene('ocean')">🐠 البحر</button>
+            <button type="button" class="scene-choice" data-scene-btn="candy" onclick="setScene('candy')">🍭 الحلوى</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== FREE VOCABULARY (AR & EN) ==================== -->
+      <section class="screen" id="screen-vocab-free">
+        <div class="level-top">
+          <span class="status-pill">📚 موسوعة الكلمات والجمل (عربي & English — مجاني)</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+
+        <div class="repeat-bar">
+          <div style="font-size:0.86rem; font-weight:900; color:var(--purple);">🔁 عدد مرات تكرار النطق:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="repeat-btn active" data-rep="1" onclick="setRepeatCount(1)">١ مرة</button>
+            <button type="button" class="repeat-btn" data-rep="2" onclick="setRepeatCount(2)">٢ مرتين</button>
+            <button type="button" class="repeat-btn" data-rep="5" onclick="setRepeatCount(5)">٥ مرات</button>
+            <button type="button" class="repeat-btn" data-rep="10" onclick="setRepeatCount(10)">١٠ مرات</button>
+            <button type="button" class="btn btn-soft" style="min-height:32px; padding:2px 10px; font-size:0.78rem;" onclick="stopSpeaking()">⏹️ إيقاف</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chips">
+            <button type="button" class="filter-chip active" id="fvLang-ar" onclick="setFreeVocabLang('ar')">🇸🇦 عربي</button>
+            <button type="button" class="filter-chip" id="fvLang-en" onclick="setFreeVocabLang('en')">🇺🇸 English</button>
+          </div>
+          <div class="filter-chips" id="freeVocabCatChips"></div>
+        </div>
+
+        <div class="filter-bar">
+          <label class="auto-toggle"><input type="checkbox" id="showSentenceModeFree" checked onchange="renderFreeVocabGrid()" /> إظهار كل كلمة داخل جملة</label>
+          <span class="status-pill" id="freeVocabCountPill">0 كلمة</span>
+        </div>
+
+        <div class="vocab-grid" id="freeVocabGrid"></div>
+      </section>
+
+      <!-- ==================== ARABIC TASHKEEL ==================== -->
+      <section class="screen" id="screen-tashkeel">
+        <div class="level-top">
+          <span class="status-pill">أَُِْ الحروف العربية بالتشكيل (مجاني)</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+
+        <div class="repeat-bar">
+          <div style="font-size:0.86rem; font-weight:900; color:var(--purple);">🔁 عدد مرات التكرار:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="repeat-btn active" data-rep="1" onclick="setRepeatCount(1)">١ مرة</button>
+            <button type="button" class="repeat-btn" data-rep="2" onclick="setRepeatCount(2)">٢ مرتين</button>
+            <button type="button" class="repeat-btn" data-rep="5" onclick="setRepeatCount(5)">٥ مرات</button>
+            <button type="button" class="repeat-btn" data-rep="10" onclick="setRepeatCount(10)">١٠ مرات</button>
+            <button type="button" class="btn btn-soft" style="min-height:32px; padding:2px 10px; font-size:0.78rem;" onclick="stopSpeaking()">⏹️ إيقاف</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chips" id="tashkeelLetterChips" style="max-height:110px; overflow-y:auto;"></div>
+        </div>
+
+        <div class="tashkeel-grid" id="tashkeelCardsGrid"></div>
+      </section>
+
+      <!-- ==================== MATH ADDITION ==================== -->
+      <section class="screen" id="screen-math-add">
+        <div class="level-top">
+          <span class="status-pill">➕ قسم جمع الأرقام للأطفال (مجاني)</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+        <div class="filter-bar">
+          <div class="filter-chips">
+            <button type="button" class="filter-chip active" id="mathDiff-10" onclick="setMathMax(10)">سهل (حتى ١٠)</button>
+            <button type="button" class="filter-chip" id="mathDiff-20" onclick="setMathMax(20)">متوسط (حتى ٢٠)</button>
+            <button type="button" class="filter-chip" id="mathDiff-50" onclick="setMathMax(50)">متقدم (حتى ٥٠)</button>
+          </div>
+          <span class="status-pill" id="mathScorePill">النتيجة: ٠</span>
+        </div>
+        <div class="math-card">
+          <div style="font-weight:800; color:var(--muted);">احسب ناتج الجمع التالي:</div>
+          <div class="math-eq" id="mathEquationText">2 + 3 = ?</div>
+          <div id="mathVisualDots" style="font-size:1.3rem; margin-bottom:10px; min-height:28px;"></div>
+          <div class="options-row" id="mathOptionsRow"></div>
+          <div id="mathFeedback" style="font-weight:900; margin-top:8px; min-height:26px;"></div>
+          <div style="margin-top:10px;">
+            <button type="button" class="btn btn-primary" onclick="nextMathQuestion()">سؤال جديد ➡️</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== QURAN ==================== -->
+      <section class="screen" id="screen-quran">
+        <div class="level-top">
+          <span class="status-pill">📖 جزء عم المعلم • الشيخ مشاري راشد العفاسي</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+        <div class="quran-player-card">
+          <div style="font-size:2.4rem;">🎙️📖</div>
+          <h2 id="currentSurahTitle" style="font-size:1.35rem; font-weight:900; color:var(--success); margin:4px 0;">سورة النبأ</h2>
+          <audio id="quranAudioPlayer" controls preload="none"></audio>
+          <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:8px;">
+            <button type="button" class="btn btn-soft" onclick="prevSurah()">⬅️ السابقة</button>
+            <button type="button" class="btn btn-accent" onclick="repeatCurrentSurah()">🔁 تكرار السورة</button>
+            <button type="button" class="btn btn-success" onclick="nextSurah()">التالية ➡️</button>
+          </div>
+        </div>
+        <div class="surah-grid" id="surahGrid"></div>
+      </section>
+
+      <!-- ==================== PAID LANGUAGES: GERMAN & FRENCH ==================== -->
+      <section class="screen" id="screen-paid-langs">
+        <div class="level-top">
+          <span class="status-pill">🔐 قسم المشتركين — الألمانية والفرنسية (كل الأقسام + كتابة وتحدث)</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+
+        <div class="audio-tip">
+          💡 <strong>ملاحظة للصوت والميكروفون على الآيفون (iOS):</strong> تأكد من إيقاف وضع الصامت ورفع صوت الوسائط. ولو لم يفتح زر <strong>🎤 تحدث</strong> في Safari، اضغط داخل خانة الكتابة واستخدم <strong>ميكروفون الإملاء في لوحة مفاتيح الآيفون</strong> ثم اضغط «إرسال ونطق».
+        </div>
+
+        <div class="repeat-bar">
+          <div style="font-size:0.86rem; font-weight:900; color:var(--purple);">🔁 عدد مرات تكرار النطق:</div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+            <button type="button" class="repeat-btn active" data-rep="1" onclick="setRepeatCount(1)">١ مرة</button>
+            <button type="button" class="repeat-btn" data-rep="2" onclick="setRepeatCount(2)">٢ مرتين</button>
+            <button type="button" class="repeat-btn" data-rep="5" onclick="setRepeatCount(5)">٥ مرات</button>
+            <button type="button" class="repeat-btn" data-rep="10" onclick="setRepeatCount(10)">١٠ مرات</button>
+            <button type="button" class="btn btn-soft" style="min-height:32px; padding:2px 10px; font-size:0.78rem;" onclick="stopSpeaking()">⏹️ إيقاف</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chips">
+            <button type="button" class="filter-chip active" id="paidLangDeBtn" onclick="setPaidLang('de')">🇩🇪 الألمانية (Deutsch)</button>
+            <button type="button" class="filter-chip" id="paidLangFrBtn" onclick="setPaidLang('fr')">🇫🇷 الفرنسية (Français)</button>
+          </div>
+          <button type="button" class="btn btn-soft" style="min-height:34px; padding:4px 10px; font-size:0.8rem;" onclick="logoutPaidLangs()">🚪 خروج</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-chips" id="paidModeChips">
+            <button type="button" class="filter-chip active" id="paidCat-family" onclick="setPaidCat('family')">الأسرة</button>
+            <button type="button" class="filter-chip" id="paidCat-extended" onclick="setPaidCat('extended')">العائلة</button>
+            <button type="button" class="filter-chip" id="paidCat-animals" onclick="setPaidCat('animals')">الحيوانات</button>
+            <button type="button" class="filter-chip" id="paidCat-colors" onclick="setPaidCat('colors')">الألوان</button>
+            <button type="button" class="filter-chip" id="paidCat-kitchen" onclick="setPaidCat('kitchen')">أدوات المطبخ</button>
+            <button type="button" class="filter-chip" id="paidCat-home" onclick="setPaidCat('home')">الأثاث والمنزل</button>
+            <button type="button" class="filter-chip" id="paidCat-sentences" onclick="setPaidCat('sentences')">كل كلمة في جملة</button>
+          </div>
+        </div>
+
+        <!-- Write or Speak box for the child -->
+        <div class="chat-feed">
+          <div class="chat-bubble child-bubble" id="paidChildBubble" style="display:none;">
+            <div class="bubble-avatar">🧒</div>
+            <div class="bubble-content">
+              <div class="bubble-tag">رد الطفل (<span id="paidChildLangTag">DE</span>)</div>
+              <div id="paidChildText" style="font-weight:800; direction:ltr; text-align:left;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="voice-input-row" style="margin-bottom:14px;">
+          <input type="text" id="paidChildInput" placeholder="اكتب كلمة أو جملة بالألمانية أو الفرنسية..." onkeydown="if(event.key==='Enter') submitPaidChildText()" style="direction:ltr; text-align:left;" />
+          <button type="button" class="btn btn-success" onclick="submitPaidChildText()">➤ إرسال ونطق</button>
+          <button type="button" class="btn btn-purple" id="paidMicBtn" onclick="togglePaidSpeechRecognition()">🎤 تحدث</button>
+        </div>
+
+        <div class="vocab-grid" id="paidVocabGrid"></div>
+      </section>
+
+      <!-- ==================== SUPPORT ==================== -->
+      <section class="screen" id="screen-support">
+        <div class="level-top">
+          <span class="status-pill">💝 الاشتراكات، أرقام التواصل</span>
+          <button type="button" class="btn btn-soft" onclick="showScreen('screen-welcome')">🏠 الرئيسية</button>
+        </div>
+        <div class="support-banner">
+          <h2 style="font-size:1.3rem; font-weight:900; color:var(--primary); text-align:center;">باقات الاشتراك والدعم</h2>
+          <div class="contact-number-box" style="flex-direction:column; align-items:stretch; background:rgba(37,99,235,0.06);">
+            <div style="font-weight:900; color:var(--primary);">📊 تفعيل إحصاءات الزوار الدقيقة (GA4)</div>
+            <div style="font-size:0.82rem; color:var(--muted); font-weight:700; margin:4px 0 8px;">
+              الرابط المختصر <code>share.google</code> لا يسمح بتعديل الكود أو تتبع الزوار بدقة. ارفع هذا الملف على استضافة HTTPS (مثل GitHub Pages أو Cloudflare Pages أو Netlify)، ثم أدخل معرف GA4 (مثال: <code>G-ABC1234XYZ</code>) لتوليد نسخة جاهزة للرفع.
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <input type="text" id="gaMeasurementInput" class="form-field" placeholder="أدخل Measurement ID مثل G-XXXXXXXXXX" style="flex:1 1 220px; width:auto; direction:ltr; text-align:left;" />
+              <button type="button" class="btn btn-primary" onclick="applyGaIdAndDownload()">⬇️ تحميل نسخة مفعّلة بـ GA4</button>
+            </div>
+          </div>
+          <div class="pricing-grid">
+            <div class="price-card"><div style="font-size:1.6rem;">🎁📚</div><div style="font-weight:900;">حدوتة باسم طفلك</div><div style="font-size:1.3rem; font-weight:900; color:var(--danger); margin:6px 0;">٥٠ جنيه</div></div>
+            <div class="price-card"><div style="font-size:1.6rem;">🇩🇪🇫🇷</div><div style="font-weight:900;">اشتراك الألمانية والفرنسية</div><div style="font-size:0.82rem; color:var(--muted); font-weight:700;">كل الأقسام + الجمل + التكرار + الكتابة والتحدث (شهرين)</div><div style="font-size:1.3rem; font-weight:900; color:var(--purple); margin:6px 0;">١٠٠ جنيه / لغة</div></div>
+          </div>
+          <div class="contact-number-box">
+            <div><div style="font-size:0.8rem; font-weight:800; color:var(--muted);">💳 محفظة وخدمة العملاء:</div><div class="phone-num">010XXXXXXXX</div></div>
+            <button type="button" class="btn btn-success" onclick="copyText('010XXXXXXXX', 'تم نسخ 010XXXXXXXX')">📋 نسخ الرقم</button>
+          </div>
+          <div class="contact-number-box">
+            <div><div style="font-size:0.8rem; font-weight:800; color:var(--muted);">📲 إدارة الموقع (واتساب):</div><div class="phone-num">011XXXXXXXX</div></div>
+            <div style="display:flex; gap:6px;"><button type="button" class="btn btn-soft" onclick="copyText('011XXXXXXXX', 'تم نسخ 011XXXXXXXX')">📋 نسخ</button><a class="btn btn-primary" href="https://wa.me/2011XXXXXXXX" target="_blank" rel="noopener">💬 واتساب</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== PAID LOGIN MODAL ==================== -->
+  <div class="modal-backdrop" id="paidLoginModal">
+    <div class="modal-card">
+      <h3>🔐 دخول المشتركين — الألمانية والفرنسية</h3>
+      <p style="color:var(--muted); font-size:0.86rem; font-weight:700; margin:6px 0 12px;">
+        للمشتركين فقط: جميع الأقسام (الأسرة، العائلة، الحيوانات، الألوان، المطبخ، الأثاث والمنزل)، الجمل، التكرار، وخانة الكتابة والتحدث.
+      </p>
+      <input type="text" class="form-field" id="paidUserInput" placeholder="اسم المستخدم للمعاينة (demo)" style="margin-bottom:8px;" />
+      <input type="password" class="form-field" id="paidPassInput" placeholder="كلمة المرور" style="margin-bottom:10px;" onkeydown="if(event.key==='Enter') verifyPaidLogin()" />
+      <div id="paidLoginError" style="color:var(--danger); font-size:0.84rem; font-weight:800; margin-bottom:8px;"></div>
+      <div style="display:flex; justify-content:space-between; gap:8px;">
+        <button type="button" class="btn btn-soft" onclick="closePaidLoginModal()">إلغاء</button>
+        <button type="button" class="btn btn-purple" onclick="verifyPaidLogin()">دخول القسم</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PARENT GATE MODAL ==================== -->
+  <div class="modal-backdrop" id="parentModal">
+    <div class="modal-card">
+      <h3>🔒 بوابة الأهل</h3>
+      <p style="color:var(--muted); font-size:0.88rem; font-weight:700; margin-bottom:10px;">ما ناتج ٣ + ٢؟</p>
+      <div id="parentChallengeBox" style="display:flex; gap:8px; margin-bottom:12px;">
+        <input type="number" id="parentMathInput" placeholder="٥" style="flex:1; padding:9px; border-radius:10px; border:2px solid var(--border); font-weight:800; background:var(--surface-soft); color:var(--text);" />
+        <button type="button" class="btn btn-primary" onclick="verifyParentGate()">دخول</button>
+      </div>
+      <div id="parentSettingsBox" style="display:none;">
+        <div class="setting-row"><span>النظام النهاري / الليلي</span><button type="button" class="btn btn-soft" onclick="toggleDayNight()">تبديل</button></div>
+        <div class="setting-row"><span>فتح قسم الألمانية والفرنسية</span><button type="button" class="btn btn-purple" onclick="paidAuthenticated=true;closeParentGate();openPaidLanguagesGate();">تفعيل</button></div>
+      </div>
+      <div style="margin-top:10px; text-align:left;"><button type="button" class="btn btn-soft" onclick="closeParentGate()">إغلاق</button></div>
+    </div>
+  </div>
+
+  <script>
+    const CARTOON_SCENES = {
+      space: { mascot: "🚀", avatar: "🤖", stickers: [{ emoji: "🪐", top: "7%", left: "5%", delay: "0s" }, { emoji: "⭐", top: "18%", right: "6%", delay: "1.1s" }] },
+      forest: { mascot: "🦋", avatar: "🦊", stickers: [{ emoji: "🌸", top: "8%", left: "5%", delay: "0.3s" }, { emoji: "🌿", top: "20%", right: "6%", delay: "1.2s" }] },
+      ocean: { mascot: "🐠", avatar: "🐬", stickers: [{ emoji: "🐙", top: "8%", left: "5%", delay: "0.2s" }, { emoji: "🐚", top: "20%", right: "6%", delay: "1.4s" }] },
+      candy: { mascot: "🍭", avatar: "🦄", stickers: [{ emoji: "🧁", top: "8%", left: "5%", delay: "0.4s" }, { emoji: "🌈", top: "18%", right: "6%", delay: "1.2s" }] }
+    };
+
+    const VOCAB_CATEGORIES = [
+      { id: "family", label: "الأسرة", emoji: "👨‍👩‍👧‍👦" },
+      { id: "extended", label: "العائلة", emoji: "🌳" },
+      { id: "animals", label: "الحيوانات", emoji: "🦁" },
+      { id: "colors", label: "الألوان", emoji: "🎨" },
+      { id: "kitchen", label: "أدوات المطبخ", emoji: "🍳" },
+      { id: "home", label: "الأثاث والمنزل", emoji: "🛋️" }
+    ];
+
+    const VOCAB_DB = {
+      family: [
+        { e: "👨", ar: "الأب", ars: "أنا أحب أبي كثيراً.", en: "Father", ens: "I love my father very much.", de: "der Vater", des: "Ich liebe meinen Vater sehr.", fr: "le père", frs: "J'aime beaucoup mon père." },
+        { e: "👩", ar: "الأم", ars: "أمي تطبخ طعاماً لذيذاً.", en: "Mother", ens: "My mother cooks delicious food.", de: "die Mutter", des: "Meine Mutter kocht leckeres Essen.", fr: "la mère", frs: "Ma mère prépare de bons plats." },
+        { e: "👦", ar: "الأخ", ars: "أخي يلعب معي بالكرة.", en: "Brother", ens: "My brother plays ball with me.", de: "der Bruder", des: "Mein Bruder spielt Ball mit mir.", fr: "le frère", frs: "Mon frère joue au ballon avec moi." },
+        { e: "👧", ar: "الأخت", ars: "أختي تحب الرسم والتلوين.", en: "Sister", ens: "My sister loves drawing.", de: "die Schwester", des: "Meine Schwester malt sehr gern.", fr: "la sœur", frs: "Ma sœur aime beaucoup dessiner." }
+      ],
+      extended: [
+        { e: "👴", ar: "الجد", ars: "جدي يحكي لي قصصاً جميلة.", en: "Grandfather", ens: "My grandfather tells nice stories.", de: "der Opa", des: "Mein Opa erzählt schöne Geschichten.", fr: "le grand-père", frs: "Mon grand-père raconte de belles histoires." },
+        { e: "👵", ar: "الجدة", ars: "جدتي حنونة وطيبة.", en: "Grandmother", ens: "My grandmother is very kind.", de: "die Oma", des: "Meine Oma ist sehr lieb.", fr: "la grand-mère", frs: "Ma grand-mère est très gentille." },
+        { e: "🧔", ar: "الخال", ars: "خالي يزورنا يوم الجمعة.", en: "Uncle (maternal)", ens: "My uncle visits us on Friday.", de: "der Onkel (mütterlicherseits)", des: "Mein Onkel besucht uns am Freitag.", fr: "l'oncle (maternel)", frs: "Mon oncle nous rend visite vendredi." },
+        { e: "👩", ar: "الخالة", ars: "خالتي تبتسم دائماً.", en: "Aunt (maternal)", ens: "My aunt always smiles.", de: "die Tante (mütterlicherseits)", des: "Meine Tante lächelt immer.", fr: "la tante (maternelle)", frs: "Ma tante sourit toujours." },
+        { e: "👨", ar: "العم", ars: "عمي يعمل طبيباً.", en: "Uncle (paternal)", ens: "My uncle is a doctor.", de: "der Onkel (väterlicherseits)", des: "Mein Onkel ist Arzt.", fr: "l'oncle (paternel)", frs: "Mon oncle est médecin." },
+        { e: "👩", ar: "العمة", ars: "عمتي تحضر لي هدايا.", en: "Aunt (paternal)", ens: "My aunt brings me gifts.", de: "die Tante (väterlicherseits)", des: "Meine Tante bringt mir Geschenke.", fr: "la tante (paternelle)", frs: "Ma tante m'apporte des cadeaux." },
+        { e: "👦", ar: "ابن الخال", ars: "ابن خالي صديقي المفضل.", en: "Cousin (uncle's son)", ens: "My cousin is my best friend.", de: "der Cousin (Sohn des Onkels)", des: "Mein Cousin ist mein bester Freund.", fr: "le cousin (fils de l'oncle)", frs: "Mon cousin est mon meilleur ami." },
+        { e: "👦", ar: "ابن الخالة", ars: "ابن خالتي يدرس معي.", en: "Cousin (aunt's son)", ens: "My cousin studies with me.", de: "der Cousin (Sohn der Tante)", des: "Mein Cousin lernt mit mir.", fr: "le cousin (fils de la tante)", frs: "Mon cousin étudie avec moi." },
+        { e: "👧", ar: "ابنة الخال", ars: "ابنة خالي ترسم وردة.", en: "Cousin (uncle's daughter)", ens: "My cousin draws a flower.", de: "die Cousine (Tochter des Onkels)", des: "Meine Cousine malt eine Blume.", fr: "la cousine (fille de l'oncle)", frs: "Ma cousine dessine une fleur." },
+        { e: "👧", ar: "ابنة الخالة", ars: "ابنة خالتي تقرأ قصة.", en: "Cousin (aunt's daughter)", ens: "My cousin reads a story.", de: "die Cousine (Tochter der Tante)", des: "Meine Cousine liest eine Geschichte.", fr: "la cousine (fille de la tante)", frs: "Ma cousine lit une histoire." },
+        { e: "👦", ar: "ابن العم", ars: "ابن عمي يجري بسرعة.", en: "Cousin (paternal uncle's son)", ens: "My cousin runs fast.", de: "der Cousin (Vetter)", des: "Mein Cousin läuft schnell.", fr: "le cousin (paternel)", frs: "Mon cousin court vite." },
+        { e: "👦", ar: "ابن العمة", ars: "ابن عمتي يحب كرة القدم.", en: "Cousin (paternal aunt's son)", ens: "My cousin loves football.", de: "der Cousin", des: "Mein Cousin mag Fußball.", fr: "le cousin", frs: "Mon cousin aime le football." },
+        { e: "👧", ar: "ابنة العم", ars: "ابنة عمي ذكية جداً.", en: "Cousin (paternal uncle's daughter)", ens: "My cousin is very smart.", de: "die Cousine", des: "Meine Cousine ist sehr klug.", fr: "la cousine", frs: "Ma cousine est très intelligente." },
+        { e: "👧", ar: "ابنة العمة", ars: "ابنة عمتي تحب الموسيقى.", en: "Cousin (paternal aunt's daughter)", ens: "My cousin loves music.", de: "die Cousine", des: "Meine Cousine mag Musik.", fr: "la cousine", frs: "Ma cousine aime la musique." }
+      ],
+      animals: [
+        { e: "🐱", ar: "قطة", ars: "القطة تشرب الحليب.", en: "Cat", ens: "The cat drinks milk.", de: "die Katze", des: "Die Katze trinkt Milch.", fr: "le chat", frs: "Le chat boit du lait." },
+        { e: "🐶", ar: "كلب", ars: "الكلب يحرس البيت.", en: "Dog", ens: "The dog guards the house.", de: "der Hund", des: "Der Hund bewacht das Haus.", fr: "le chien", frs: "Le chien garde la maison." },
+        { e: "🦁", ar: "أسد", ars: "الأسد هو ملك الغابة.", en: "Lion", ens: "The lion is the king of the jungle.", de: "der Löwe", des: "Der Löwe ist der König der Tiere.", fr: "le lion", frs: "Le lion est le roi de la jungle." },
+        { e: "🐯", ar: "نمر", ars: "النمر يجري بسرعة كبيرة.", en: "Tiger", ens: "The tiger runs very fast.", de: "der Tiger", des: "Der Tiger läuft sehr schnell.", fr: "le tigre", frs: "Le tigre court très vite." },
+        { e: "🐻", ar: "دب", ars: "الدب يحب أكل العسل.", en: "Bear", ens: "The bear likes to eat honey.", de: "der Bär", des: "Der Bär isst gern Honig.", fr: "l'ours", frs: "L'ours aime manger du miel." },
+        { e: "🐊", ar: "تمساح", ars: "التمساح يعيش في النهر.", en: "Crocodile", ens: "The crocodile lives in the river.", de: "das Krokodil", des: "Das Krokodil lebt im Fluss.", fr: "le crocodile", frs: "Le crocodile vit dans la rivière." },
+        { e: "🐘", ar: "فيل", ars: "الفيل حيوان كبير جداً.", en: "Elephant", ens: "The elephant is a big animal.", de: "der Elefant", des: "Der Elefant ist ein großes Tier.", fr: "l'éléphant", frs: "L'éléphant est un grand animal." },
+        { e: "🦒", ar: "زرافة", ars: "الزرافة لها رقبة طويلة.", en: "Giraffe", ens: "The giraffe has a long neck.", de: "die Giraffe", des: "Die Giraffe hat einen langen Hals.", fr: "la girafe", frs: "La girafe a un long cou." },
+        { e: "🐵", ar: "قرد", ars: "القرد يقفز على الشجرة.", en: "Monkey", ens: "The monkey jumps on the tree.", de: "der Affe", des: "Der Affe klettert auf den Baum.", fr: "le singe", frs: "Le singe grimpe à l'arbre." },
+        { e: "🐴", ar: "حصان", ars: "الحصان يركض في الحقل.", en: "Horse", ens: "The horse runs in the field.", de: "das Pferd", des: "Das Pferd läuft auf dem Feld.", fr: "le cheval", frs: "Le cheval court dans le champ." },
+        { e: "🐰", ar: "أرنب", ars: "الأرنب يأكل الجزر.", en: "Rabbit", ens: "The rabbit eats carrots.", de: "der Hase", des: "Der Hase frisst Karotten.", fr: "le lapin", frs: "Le lapin mange des carottes." },
+        { e: "🐑", ar: "خروف", ars: "الخروف يعطينا الصوف.", en: "Sheep", ens: "The sheep gives us wool.", de: "das Schaf", des: "Das Schaf gibt uns Wolle.", fr: "le mouton", frs: "Le mouton nous donne de la laine." },
+        { e: "🐮", ar: "بقرة", ars: "البقرة تعطينا الحليب.", en: "Cow", ens: "The cow gives us milk.", de: "die Kuh", des: "Die Kuh gibt uns Milch.", fr: "la vache", frs: "La vache nous donne du lait." },
+        { e: "🦊", ar: "ثعلب", ars: "الثعلب حيوان ذكي.", en: "Fox", ens: "The fox is a clever animal.", de: "der Fuchs", des: "Der Fuchs ist ein kluges Tier.", fr: "le renard", frs: "Le renard est un animal malin." },
+        { e: "🐺", ar: "ذئب", ars: "الذئب يعيش في الجبل.", en: "Wolf", ens: "The wolf lives in the mountain.", de: "der Wolf", des: "Der Wolf lebt im Wald.", fr: "le loup", frs: "Le loup vit dans la forêt." },
+        { e: "🐧", ar: "بطريق", ars: "البطريق يحب الثلج والماء.", en: "Penguin", ens: "The penguin loves snow and water.", de: "der Pinguin", des: "Der Pinguin liebt Schnee und Wasser.", fr: "le pingouin", frs: "Le pingouin aime la neige et l'eau." }
+      ],
+      colors: [
+        { c: "#ef4444", ar: "أحمر", ars: "التفاحة لونها أحمر.", en: "Red", ens: "The apple is red.", de: "Rot", des: "Der Apfel ist rot.", fr: "Rouge", frs: "La pomme est rouge." },
+        { c: "#3b82f6", ar: "أزرق", ars: "السماء لونها أزرق.", en: "Blue", ens: "The sky is blue.", de: "Blau", des: "Der Himmel ist blau.", fr: "Bleu", frs: "Le ciel est bleu." },
+        { c: "#22c55e", ar: "أخضر", ars: "أوراق الشجر خضراء.", en: "Green", ens: "The tree leaves are green.", de: "Grün", des: "Die Blätter sind grün.", fr: "Vert", frs: "Les feuilles sont vertes." },
+        { c: "#eab308", ar: "أصفر", ars: "الشمس لونها أصفر.", en: "Yellow", ens: "The sun is yellow.", de: "Gelb", des: "Die Sonne ist gelb.", fr: "Jaune", frs: "Le soleil est jaune." },
+        { c: "#f97316", ar: "برتقالي", ars: "البرتقالة لونها برتقالي.", en: "Orange", ens: "The orange is orange.", de: "Orange", des: "Die Orange ist orange.", fr: "Orange", frs: "L'orange est orange." },
+        { c: "#ec4899", ar: "وردي", ars: "الوردة لونها وردي.", en: "Pink", ens: "The flower is pink.", de: "Rosa", des: "Die Blume ist rosa.", fr: "Rose", frs: "La fleur est rose." },
+        { c: "#8b5cf6", ar: "بنفسجي", ars: "العنب لونه بنفسجي.", en: "Purple", ens: "The grapes are purple.", de: "Lila", des: "Die Trauben sind lila.", fr: "Violet", frs: "Le raisin est violet." },
+        { c: "#111827", ar: "أسود", ars: "الليل لونه أسود.", en: "Black", ens: "The night is black.", de: "Schwarz", des: "Die Nacht ist schwarz.", fr: "Noir", frs: "La nuit est noire." },
+        { c: "#f8fafc", ar: "أبيض", ars: "الثلج لونه أبيض.", en: "White", ens: "The snow is white.", de: "Weiß", des: "Der Schnee ist weiß.", fr: "Blanc", frs: "La neige est blanche." },
+        { c: "#92400e", ar: "بني", ars: "الدب لونه بني.", en: "Brown", ens: "The bear is brown.", de: "Braun", des: "Der Bär ist braun.", fr: "Marron", frs: "L'ours est marron." }
+      ],
+      kitchen: [
+        { e: "🍽️", ar: "طبق", ars: "أضع الطعام في الطبق.", en: "Plate", ens: "I put food on the plate.", de: "der Teller", des: "Ich lege Essen auf den Teller.", fr: "l'assiette", frs: "Je mets la nourriture dans l'assiette." },
+        { e: "🥤", ar: "كوب", ars: "أشرب الماء في الكوب.", en: "Cup / Glass", ens: "I drink water from the cup.", de: "die Tasse", des: "Ich trinke Wasser aus der Tasse.", fr: "la tasse", frs: "Je bois de l'eau dans la tasse." },
+        { e: "🥄", ar: "ملعقة", ars: "آكل الشوربة بالملعقة.", en: "Spoon", ens: "I eat soup with a spoon.", de: "der Löffel", des: "Ich esse Suppe mit dem Löffel.", fr: "la cuillère", frs: "Je mange la soupe avec une cuillère." },
+        { e: "🍴", ar: "شوكة", ars: "أستخدم الشوكة في الأكل.", en: "Fork", ens: "I use a fork to eat.", de: "die Gabel", des: "Ich esse mit der Gabel.", fr: "la fourchette", frs: "J'utilise une fourchette pour manger." },
+        { e: "🔪", ar: "سكين", ars: "نقطع الفاكهة بالسكين بحذر.", en: "Knife", ens: "We cut fruit carefully with a knife.", de: "das Messer", des: "Wir schneiden Obst mit dem Messer.", fr: "le couteau", frs: "On coupe les fruits avec le couteau." },
+        { e: "🍲", ar: "حلة / قدر", ars: "ماما تطبخ في الحلة.", en: "Pot", ens: "Mom cooks in the pot.", de: "der Topf", des: "Mama kocht im Topf.", fr: "la casserole", frs: "Maman cuisine dans la casserole." },
+        { e: "🍳", ar: "مقلاة", ars: "نقلي البيض في المقلاة.", en: "Pan", ens: "We fry eggs in the pan.", de: "die Pfanne", des: "Wir braten Eier in der Pfanne.", fr: "la poêle", frs: "On fait cuire des œufs dans la poêle." },
+        { e: "🫖", ar: "إبريق", ars: "الإبريق على الطاولة.", en: "Teapot", ens: "The teapot is on the table.", de: "die Kanne", des: "Die Kanne steht auf dem Tisch.", fr: "la théière", frs: "La théière est sur la table." }
+      ],
+      home: [
+        { e: "🛏️", ar: "سرير", ars: "أنام في سريري المريح.", en: "Bed", ens: "I sleep in my comfortable bed.", de: "das Bett", des: "Ich schlafe in meinem Bett.", fr: "le lit", frs: "Je dors dans mon lit confortable." },
+        { e: "🪑", ar: "كرسي", ars: "أجلس على الكرسي.", en: "Chair", ens: "I sit on the chair.", de: "der Stuhl", des: "Ich sitze auf dem Stuhl.", fr: "la chaise", frs: "Je m'assois sur la chaise." },
+        { e: "🛋️", ar: "أريكة / كنبة", ars: "نجلس على الأريكة في الصالة.", en: "Sofa", ens: "We sit on the sofa.", de: "das Sofa", des: "Wir sitzen auf dem Sofa.", fr: "le canapé", frs: "Nous sommes assis sur le canapé." },
+        { e: "🚪", ar: "باب", ars: "أغلق الباب بهدوء.", en: "Door", ens: "I close the door quietly.", de: "die Tür", des: "Ich schließe die Tür leise.", fr: "la porte", frs: "Je ferme la porte doucement." },
+        { e: "🪟", ar: "شباك / نافذة", ars: "أفتح الشباك للهواء النقي.", en: "Window", ens: "I open the window for fresh air.", de: "das Fenster", des: "Ich öffne das Fenster.", fr: "la fenêtre", frs: "J'ouvre la fenêtre pour l'air frais." },
+        { e: "💡", ar: "مصباح", ars: "المصباح ينير الغرفة.", en: "Lamp", ens: "The lamp lights the room.", de: "die Lampe", des: "Die Lampe macht Licht.", fr: "la lampe", frs: "La lampe éclaire la chambre." },
+        { e: "⏰", ar: "ساعة", ars: "الساعة على الحائط.", en: "Clock", ens: "The clock is on the wall.", de: "die Uhr", des: "Die Uhr hängt an der Wand.", fr: "l'horloge", frs: "L'horloge est sur le mur." },
+        { e: "🪞", ar: "مرآة", ars: "أنظر في المرآة صباحاً.", en: "Mirror", ens: "I look in the mirror in the morning.", de: "der Spiegel", des: "Ich schaue in den Spiegel.", fr: "le miroir", frs: "Je me regarde dans le miroir." }
+      ]
+    };
+
+    const AR_LETTERS_BASE = ["أ","ب","ت","ث","ج","ح","خ","د","ذ","ر","ز","س","ش","ص","ض","ط","ظ","ع","غ","ف","ق","ك","ل","م","ن","ه","و","ي"];
+    const TASHKEEL_MARKS = [
+      { mark: "\u064E", label: "فتحة (أَ)" },
+      { mark: "\u064F", label: "ضمة (أُ)" },
+      { mark: "\u0650", label: "كسرة (إِ)" },
+      { mark: "\u0652", label: "سكون (أْ)" },
+      { mark: "\u064B", label: "تنوين بالفتح" },
+      { mark: "\u064C", label: "تنوين بالضم" },
+      { mark: "\u064D", label: "تنوين بالكسر" },
+      { mark: "\u0651\u064E", label: "شدة مع فتحة" }
+    ];
+
+    const JUZ_AMMA_SURAHS = [
+      { n: 78, name: "النبأ", a: 40 }, { n: 79, name: "النازعات", a: 46 }, { n: 80, name: "عبس", a: 42 }, { n: 81, name: "التكوير", a: 29 }, { n: 82, name: "الانفطار", a: 19 }, { n: 83, name: "المطففين", a: 36 },
+      { n: 84, name: "الانشقاق", a: 25 }, { n: 85, name: "البروج", a: 22 }, { n: 86, name: "الطارق", a: 17 }, { n: 87, name: "الأعلى", a: 19 }, { n: 88, name: "الغاشية", a: 26 }, { n: 89, name: "الفجر", a: 30 },
+      { n: 90, name: "البلد", a: 20 }, { n: 91, name: "الشمس", a: 15 }, { n: 92, name: "الليل", a: 21 }, { n: 93, name: "الضحى", a: 11 }, { n: 94, name: "الشرح", a: 8 }, { n: 95, name: "التين", a: 8 },
+      { n: 96, name: "العلق", a: 19 }, { n: 97, name: "القدر", a: 5 }, { n: 98, name: "البينة", a: 8 }, { n: 99, name: "الزلزلة", a: 8 }, { n: 100, name: "العاديات", a: 11 }, { n: 101, name: "القارعة", a: 11 },
+      { n: 102, name: "التكاثر", a: 8 }, { n: 103, name: "العصر", a: 3 }, { n: 104, name: "الهمزة", a: 9 }, { n: 105, name: "الفيل", a: 5 }, { n: 106, name: "قريش", a: 4 }, { n: 107, name: "الماعون", a: 7 },
+      { n: 108, name: "الكوثر", a: 3 }, { n: 109, name: "الكافرون", a: 6 }, { n: 110, name: "النصر", a: 3 }, { n: 111, name: "المسد", a: 5 }, { n: 112, name: "الإخلاص", a: 4 }, { n: 113, name: "الفلق", a: 5 },
+      { n: 114, name: "الناس", a: 6 }
+    ];
+
+    let repeatCount = 1, cachedVoices = [];
+    let freeVocabLang = "ar", freeVocabCat = "family";
+    let paidAuthenticated = false, paidLang = "de", paidCat = "family";
+    let tashkeelLetterIdx = 0;
+    let mathMax = 10, mathScore = 0, mathA = 2, mathB = 3;
+    let currentSurahIdx = 0;
+    let paidRec = null, paidListening = false;
+
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        cachedVoices = window.speechSynthesis.getVoices() || [];
+      }
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      if (window.speechSynthesis.onvoiceschanged !== undefined) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+      }
+    }
+
+    function showToast(t, isWarn = false) {
+      const el = document.getElementById("toastMsg");
+      el.textContent = t;
+      el.classList.toggle("warn", isWarn);
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 3200);
+    }
+    function copyText(txt, msg) { if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => showToast(msg)); else showToast(msg); }
+    function setScene(k) { const cfg = CARTOON_SCENES[k] || CARTOON_SCENES.space; document.body.setAttribute("data-scene", k); document.querySelectorAll("[data-scene-btn]").forEach((b) => b.classList.toggle("selected", b.getAttribute("data-scene-btn") === k)); document.getElementById("headerMascot").textContent = cfg.mascot; document.getElementById("welcomeAvatar").textContent = cfg.avatar; }
+    function toggleDayNight() { const m = document.body.getAttribute("data-mode") === "day" ? "night" : "day"; document.body.setAttribute("data-mode", m); document.getElementById("dayNightBtn").textContent = m === "day" ? "🌙 ليلي" : "☀️ نهاري"; }
+    function showScreen(id) {
+      stopSpeaking(); stopPaidSpeech();
+      if (id !== "screen-quran") { const qa = document.getElementById("quranAudioPlayer"); if (qa) qa.pause(); }
+      document.querySelectorAll(".screen").forEach((s) => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+
+    function setRepeatCount(n) {
+      repeatCount = n;
+      document.querySelectorAll(".repeat-btn").forEach((b) => b.classList.toggle("active", Number(b.getAttribute("data-rep")) === n));
+      showToast(`تم ضبط التكرار: ${n} ${n === 1 ? "مرة" : n === 2 ? "مرتين" : "مرات"}`);
+    }
+
+    function stopSpeaking() {
+      if ("speechSynthesis" in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+    }
+
+    function speakRepeated(text, lang = "ar") {
+      if (!text) return;
+      if (!("speechSynthesis" in window)) {
+        showToast("المتصفح لا يدعم خاصية النطق الصوتي.", true);
+        return;
+      }
+      stopSpeaking();
+      loadVoices();
+      const map = { ar: "ar-SA", en: "en-US", de: "de-DE", fr: "fr-FR" };
+      const fullLang = map[lang] || lang;
+      const prefix = lang.toLowerCase().slice(0, 2);
+      const matchedVoice = cachedVoices.find((v) => (v.lang || "").toLowerCase().startsWith(prefix));
+
+      try {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      } catch (e) {}
+
+      for (let i = 0; i < repeatCount; i++) {
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = fullLang;
+        if (matchedVoice) u.voice = matchedVoice;
+        u.rate = prefix === "ar" ? 0.92 : 0.85;
+        u.pitch = 1;
+        u.volume = 1;
+        window.speechSynthesis.speak(u);
+      }
+
+      if (cachedVoices.length > 0 && !matchedVoice) {
+        showToast(`قد لا يتوفر صوت مثبت للغة (${fullLang}) على جهازك.`, true);
+      }
+    }
+
+    /* ==================== FREE VOCABULARY (AR & EN) ==================== */
+    function openFreeVocab(lang = "ar", cat = "family") {
+      freeVocabLang = lang; freeVocabCat = cat;
+      showScreen("screen-vocab-free");
+      renderFreeVocabChips();
+      renderFreeVocabGrid();
+    }
+    function setFreeVocabLang(lang) {
+      freeVocabLang = lang;
+      document.getElementById("fvLang-ar").classList.toggle("active", lang === "ar");
+      document.getElementById("fvLang-en").classList.toggle("active", lang === "en");
+      renderFreeVocabGrid();
+    }
+    function setFreeVocabCat(cat) {
+      freeVocabCat = cat;
+      renderFreeVocabChips();
+      renderFreeVocabGrid();
+    }
+    function renderFreeVocabChips() {
+      document.getElementById("freeVocabCatChips").innerHTML = VOCAB_CATEGORIES.map((c) =>
+        `<button type="button" class="filter-chip ${c.id === freeVocabCat ? 'active' : ''}" onclick="setFreeVocabCat('${c.id}')">${c.emoji} ${c.label}</button>`
+      ).join("");
+    }
+    function renderFreeVocabGrid() {
+      const list = VOCAB_DB[freeVocabCat] || [];
+      const showSent = document.getElementById("showSentenceModeFree").checked;
+      const isEn = freeVocabLang === "en";
+      document.getElementById("freeVocabCountPill").textContent = `${list.length} كلمة`;
+      document.getElementById("freeVocabGrid").innerHTML = list.map((it) => {
+        const w = isEn ? it.en : it.ar;
+        const s = isEn ? it.ens : it.ars;
+        const safeW = w.replace(/'/g, "\\'");
+        const safeS = s.replace(/'/g, "\\'");
+        const visual = it.c ? `<div class="color-swatch" style="background:${it.c};"></div>` : `<div class="vocab-emoji">${it.e}</div>`;
+        return `<div class="vocab-card">
+          ${visual}
+          <div class="vocab-word">${w}</div>
+          ${isEn ? `<div class="vocab-ar-hint">${it.ar}</div>` : ""}
+          ${showSent ? `<div class="vocab-sentence ${isEn ? 'ltr' : ''}">${s}</div>` : ""}
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:4px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeW}','${freeVocabLang}')">🔊 الكلمة (×${repeatCount})</button>
+            <button type="button" class="btn btn-accent" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeS}','${freeVocabLang}')">📖 الجملة</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    /* ==================== ARABIC TASHKEEL ==================== */
+    function openTashkeelSection() {
+      showScreen("screen-tashkeel");
+      renderTashkeelChips();
+      renderTashkeelGrid();
+    }
+    function selectTashkeelLetter(i) { tashkeelLetterIdx = i; renderTashkeelChips(); renderTashkeelGrid(); }
+    function renderTashkeelChips() {
+      document.getElementById("tashkeelLetterChips").innerHTML = AR_LETTERS_BASE.map((ch, i) =>
+        `<button type="button" class="filter-chip ${i === tashkeelLetterIdx ? 'active' : ''}" onclick="selectTashkeelLetter(${i})">${ch}</button>`
+      ).join("");
+    }
+    function renderTashkeelGrid() {
+      const ch = AR_LETTERS_BASE[tashkeelLetterIdx];
+      document.getElementById("tashkeelCardsGrid").innerHTML = TASHKEEL_MARKS.map((m) => {
+        const combo = ch + m.mark;
+        return `<div class="tashkeel-card" onclick="speakRepeated('${combo}','ar')">
+          <div class="tashkeel-char">${combo}</div>
+          <div class="tashkeel-label">${m.label}</div>
+        </div>`;
+      }).join("");
+    }
+
+    /* ==================== MATH ADDITION ==================== */
+    function openMathAddSection() { showScreen("screen-math-add"); nextMathQuestion(); }
+    function setMathMax(m) {
+      mathMax = m;
+      [10, 20, 50].forEach((x) => document.getElementById(`mathDiff-${x}`).classList.toggle("active", x === m));
+      nextMathQuestion();
+    }
+    function nextMathQuestion() {
+      const half = Math.max(1, Math.floor(mathMax / 2));
+      mathA = Math.floor(Math.random() * half) + 1;
+      mathB = Math.floor(Math.random() * half) + 1;
+      const ans = mathA + mathB;
+      document.getElementById("mathEquationText").textContent = `${mathA} + ${mathB} = ?`;
+      document.getElementById("mathVisualDots").textContent = (mathA <= 10 && mathB <= 10) ? `${"🍎".repeat(mathA)}  +  ${"🍊".repeat(mathB)}` : "";
+      document.getElementById("mathFeedback").textContent = "";
+      const opts = [ans];
+      while (opts.length < 4) {
+        const r = Math.max(1, ans + Math.floor(Math.random() * 7) - 3);
+        if (!opts.includes(r)) opts.push(r);
+      }
+      opts.sort(() => 0.5 - Math.random());
+      document.getElementById("mathOptionsRow").innerHTML = opts.map((o) =>
+        `<button type="button" class="choice-chip" onclick="checkMathAnswer(${o},${ans},this)">${o}</button>`
+      ).join("");
+    }
+    function checkMathAnswer(picked, ans, btn) {
+      if (picked === ans) {
+        btn.classList.add("correct");
+        mathScore++;
+        document.getElementById("mathScorePill").textContent = `النتيجة: ${mathScore}`;
+        document.getElementById("mathFeedback").textContent = "🎉 ممتاز يا بطل! إجابة صحيحة";
+        speakRepeated(`ممتاز! الإجابة ${ans}`, "ar");
+      } else {
+        btn.classList.add("wrong");
+        document.getElementById("mathFeedback").textContent = "حاول مرة أخرى!";
+        speakRepeated("حاول مرة أخرى", "ar");
+      }
+    }
+
+    /* ==================== QURAN ==================== */
+    function openQuranSection() { showScreen("screen-quran"); renderSurahGrid(); playSurahByIndex(currentSurahIdx, false); }
+    function renderSurahGrid() {
+      document.getElementById("surahGrid").innerHTML = JUZ_AMMA_SURAHS.map((s, i) => `<button type="button" class="surah-btn ${i === currentSurahIdx ? 'active' : ''}" onclick="playSurahByIndex(${i}, true)"><span>${s.n}. ${s.name}</span><small>${s.a} آية</small></button>`).join("");
+    }
+    function playSurahByIndex(idx, autoPlay = true) {
+      currentSurahIdx = ((idx % JUZ_AMMA_SURAHS.length) + JUZ_AMMA_SURAHS.length) % JUZ_AMMA_SURAHS.length;
+      const s = JUZ_AMMA_SURAHS[currentSurahIdx], a = document.getElementById("quranAudioPlayer");
+      a.src = `https://server8.mp3quran.net/afs/${String(s.n).padStart(3, "0")}.mp3`;
+      document.getElementById("currentSurahTitle").textContent = `سورة ${s.name}`;
+      renderSurahGrid();
+      if (autoPlay) a.play().catch(() => {});
+    }
+    function repeatCurrentSurah() { const a = document.getElementById("quranAudioPlayer"); a.currentTime = 0; a.play().catch(() => {}); }
+    function nextSurah() { playSurahByIndex(currentSurahIdx + 1, true); }
+    function prevSurah() { playSurahByIndex(currentSurahIdx - 1, true); }
+
+    /* ==================== PAID LANGUAGES (DE & FR) ==================== */
+    function openPaidLanguagesGate() {
+      if (paidAuthenticated) { showScreen("screen-paid-langs"); renderPaidVocabGrid(); return; }
+      document.getElementById("paidUserInput").value = "";
+      document.getElementById("paidPassInput").value = "";
+      document.getElementById("paidLoginError").textContent = "";
+      document.getElementById("paidLoginModal").classList.add("open");
+    }
+    function closePaidLoginModal() { document.getElementById("paidLoginModal").classList.remove("open"); }
+    function verifyPaidLogin() {
+      const u = (document.getElementById("paidUserInput").value || "").trim();
+      const p = (document.getElementById("paidPassInput").value || "").trim();
+      if (u === "demo" && p === "demo") {
+        paidAuthenticated = true;
+        document.getElementById("paidLoginModal").classList.remove("open");
+        showToast("تم فتح قسم الألمانية والفرنسية بنجاح");
+        showScreen("screen-paid-langs");
+        renderPaidVocabGrid();
+      } else {
+        document.getElementById("paidLoginError").textContent = "للمعاينة (Demo): استخدم demo كاسم مستخدم وكلمة مرور.";
+      }
+    }
+    function logoutPaidLangs() { paidAuthenticated = false; stopPaidSpeech(); showScreen("screen-welcome"); showToast("تم تسجيل الخروج"); }
+    function setPaidLang(l) {
+      paidLang = l;
+      document.getElementById("paidLangDeBtn").classList.toggle("active", l === "de");
+      document.getElementById("paidLangFrBtn").classList.toggle("active", l === "fr");
+      document.getElementById("paidChildLangTag").textContent = l.toUpperCase();
+      renderPaidVocabGrid();
+    }
+    function setPaidCat(c) {
+      paidCat = c;
+      document.querySelectorAll("#paidModeChips .filter-chip").forEach((b) => b.classList.toggle("active", b.id === `paidCat-${c}`));
+      renderPaidVocabGrid();
+    }
+    function renderPaidVocabGrid() {
+      const isDe = paidLang === "de";
+      let list = [];
+      if (paidCat === "sentences") {
+        Object.keys(VOCAB_DB).forEach((k) => { list = list.concat(VOCAB_DB[k]); });
+      } else {
+        list = VOCAB_DB[paidCat] || [];
+      }
+      document.getElementById("paidVocabGrid").innerHTML = list.map((it) => {
+        const w = isDe ? it.de : it.fr;
+        const s = isDe ? it.des : it.frs;
+        const safeW = w.replace(/'/g, "\\'");
+        const safeS = s.replace(/'/g, "\\'");
+        const visual = it.c ? `<div class="color-swatch" style="background:${it.c};"></div>` : `<div class="vocab-emoji">${it.e}</div>`;
+        return `<div class="vocab-card">
+          ${visual}
+          <div class="vocab-word" style="direction:ltr;">${w}</div>
+          <div class="vocab-ar-hint">${it.ar}</div>
+          <div class="vocab-sentence ltr">${s}</div>
+          <div style="display:flex; gap:6px; justify-content:center; margin-top:4px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeW}','${paidLang}')">🔊 الكلمة (×${repeatCount})</button>
+            <button type="button" class="btn btn-purple" style="min-height:34px; padding:4px 10px; font-size:0.78rem;" onclick="speakRepeated('${safeS}','${paidLang}')">📖 الجملة</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    function submitPaidChildText() {
+      const inp = document.getElementById("paidChildInput");
+      const val = (inp.value || "").trim();
+      if (!val) return;
+      inp.value = "";
+      document.getElementById("paidChildText").textContent = val;
+      document.getElementById("paidChildBubble").style.display = "flex";
+      speakRepeated(val, paidLang);
+    }
+    function stopPaidSpeech() {
+      if (paidRec) { try { paidRec.abort(); } catch (e) {} paidRec = null; }
+      paidListening = false;
+      const b = document.getElementById("paidMicBtn");
+      if (b) b.textContent = "🎤 تحدث";
+    }
+    function togglePaidSpeechRecognition() {
+      if (paidListening) return stopPaidSpeech();
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast("متصفحك لا يدعم التعرّف الصوتي المباشر — اضغط في خانة الكتابة واستخدم ميكروفون الكيبورد.", true);
+        const inp = document.getElementById("paidChildInput");
+        if (inp) inp.focus();
+        return;
+      }
+      if (location.protocol === "file:") {
+        showToast("الميكروفون يتطلب فتح الصفحة عبر HTTPS أو localhost.", true);
+      }
+      try {
+        const r = new SR();
+        r.lang = paidLang === "de" ? "de-DE" : "fr-FR";
+        r.interimResults = false;
+        r.maxAlternatives = 1;
+        paidRec = r; paidListening = true;
+        document.getElementById("paidMicBtn").textContent = "🎧 إيقاف";
+        r.onresult = (e) => {
+          const t = e.results?.[0]?.[0]?.transcript || "";
+          if (t.trim()) {
+            document.getElementById("paidChildInput").value = t.trim();
+            submitPaidChildText();
+          }
+        };
+        r.onerror = (ev) => {
+          stopPaidSpeech();
+          showToast("تعذر الوصول للميكروفون (" + (ev.error || "خطأ") + "). جرّب ميكروفون الكيبورد.", true);
+        };
+        r.onend = () => stopPaidSpeech();
+        r.start();
+      } catch (err) {
+        stopPaidSpeech();
+        showToast("تعذر تشغيل الميكروفون. استخدم ميكروفون الكيبورد داخل خانة الكتابة.", true);
+      }
+    }
+
+    /* ==================== PARENT GATE ==================== */
+    function openParentGate() { document.getElementById("parentChallengeBox").style.display = "flex"; document.getElementById("parentSettingsBox").style.display = "none"; document.getElementById("parentMathInput").value = ""; document.getElementById("parentModal").classList.add("open"); }
+    function verifyParentGate() { if (parseInt(document.getElementById("parentMathInput").value, 10) === 5) { document.getElementById("parentChallengeBox").style.display = "none"; document.getElementById("parentSettingsBox").style.display = "block"; } }
+    function closeParentGate() { document.getElementById("parentModal").classList.remove("open"); }
+  </script>
+
+  <!-- بديل خفيف للخصوصية: GoatCounter (يُفعّل بعد ربطه على استضافة HTTPS) -->
+  <!-- يمكنك إضافة رابط إحصاءات GoatCounter الخاص بك هنا -->
+  <script>
+    (function() {
+      const origShowScreen = window.showScreen;
+      if (typeof origShowScreen === 'function') {
+        window.showScreen = function(id) {
+          origShowScreen(id);
+          if (typeof trackKidEvent === 'function') trackKidEvent('screen_view', { screen_name: id });
+        };
+      }
+    })();
+  </script>
+<script>
+    function applyGaIdAndDownload() {
+      const inp = document.getElementById("gaMeasurementInput");
+      const id = (inp?.value || "").trim().toUpperCase();
+      if (!/^G-[A-Z0-9]+$/.test(id)) {
+        showToast("اكتب معرف GA4 صحيح يبدأ بـ G- مثل G-1A2B3C4D", true);
+        return;
+      }
+      const rawHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      const updated = rawHtml.replace(/G-XXXXXXXXXX/g, id);
+      const blob = new Blob([updated], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sadeeqi-al-thaki-ga4.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+      showToast("تم تجهيز وتحميل النسخة المفعّلة بـ " + id);
+    }
+</script>
+</body>
+</html>
